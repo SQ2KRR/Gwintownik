@@ -1,5 +1,7 @@
 # Thread Studio — Precision 01
 
+![Thread Studio — illustrative photograph of mechanical threads / fotografia poglądowa gwintów](grafiki/baner.webp)
+
 **A FreeCAD workbench for parametric threads and mechanical connections.**  
 **Dodatek FreeCAD do parametrycznego modelowania gwintów i połączeń mechanicznych.**
 
