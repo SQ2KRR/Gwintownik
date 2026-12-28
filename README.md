@@ -92,3 +92,10 @@ Fotografie mają charakter poglądowy. Autorzy i licencje: [atrybucja fotografii
 [Surface Studio](https://github.com/SQ2KRR/SurfaceStudio) · [TechDraw Studio](https://github.com/SQ2KRR/TechDrawStudio)
 
 *Free is a fair price. / Za darmo to uczciwa cena.*
+
+
+## Licencja / License
+
+Własny kod i dokumentacja projektu: [MIT](LICENSE). Zewnętrzne biblioteki i materiały zachowują własne licencje. / Original project code and documentation: MIT; third-party libraries and materials retain their own licences.
+
+Fotografie zachowują licencje wskazane w plikach atrybucji. / Photographs retain the licences listed in their attribution files.
