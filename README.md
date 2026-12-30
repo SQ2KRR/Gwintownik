@@ -1,101 +1,59 @@
-# Thread Studio — Precision 01
+<!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
+<p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-![Thread Studio — illustrative photograph of mechanical threads / fotografia poglądowa gwintów](grafiki/baner.webp)
+# Gwintownik 0.5.2
 
-**A FreeCAD workbench for parametric threads and mechanical connections.**  
-**Dodatek FreeCAD do parametrycznego modelowania gwintów i połączeń mechanicznych.**
+**Polski** · [English](README.en.md) · [Русский](README.ru.md)
 
-**0.5.2-dev-katalog1 · Development preview / Wersja rozwojowa**
+**Gwinty parametryczne w FreeCAD, także do druku 3D.**
 
-[Download ZIP / Pobierz ZIP](https://github.com/SQ2KRR/ThreadStudio/archive/refs/heads/main.zip) · [Instrukcja PL](INSTRUKCJA.md) · [Report an issue / Zgłoś błąd](https://github.com/SQ2KRR/ThreadStudio/issues)
+Wybierasz gwint z katalogu, a dodatek tworzy go jako nową bryłę albo na wskazanym walcu. Działa bez internetu. Dawniej Thread Studio.
 
-| Thread families / Rodziny | Sizes / Rozmiary | Catalogue / Katalog |
-|:---:|:---:|:---:|
-| 16 | 516 | 633 entries / pozycje |
-
-## Thread profiles / Zarysy gwintów
-
-| Unified / UNC | Trapezoidal / Tr | ACME | Round / Rd |
+| Wersja | Stan | Wymagania | Licencja |
 |:---:|:---:|:---:|:---:|
-| <img src="grafiki/profile/auto/UNC.svg" width="180" alt="UNC profile"> | <img src="grafiki/profile/tr.svg" width="180" alt="Tr profile"> | <img src="grafiki/profile/auto/ACME.svg" width="180" alt="ACME profile"> | <img src="grafiki/profile/auto/Rd.svg" width="180" alt="Rd profile"> |
+| 0.5.2 | rozwojowa | FreeCAD | [MIT](LICENSE) |
 
-| Whitworth / BSW | Buttress / S | Square / Kw | Stub ACME |
-|:---:|:---:|:---:|:---:|
-| <img src="grafiki/profile/auto/BSW.svg" width="180" alt="BSW profile"> | <img src="grafiki/profile/auto/S.svg" width="180" alt="S profile"> | <img src="grafiki/profile/auto/Kw.svg" width="180" alt="Square profile"> | <img src="grafiki/profile/auto/STUB.svg" width="180" alt="Stub ACME profile"> |
+### [⬇ Pobierz wersję 0.5.2](https://github.com/SQ2KRR/Gwintownik/archive/refs/heads/main.zip)
 
-## English
+<table>
+<tr>
+<td width="33%" align="center"><img src="grafiki/profile/auto/UNC.svg" alt="Zarys UNC"><br><sub>Zarys UNC</sub></td>
+<td width="33%" align="center"><img src="grafiki/profile/tr.svg" alt="Zarys Tr"><br><sub>Zarys Tr</sub></td>
+<td width="33%" align="center"><img src="grafiki/profile/auto/Rd.svg" alt="Zarys Rd"><br><sub>Zarys Rd</sub></td>
+</tr>
+</table>
 
-Thread Studio is an independent hobby project in the STUDIO — Precision 01 family. Its purpose is to make thread modelling in FreeCAD easier, including practical features for 3D printing. It works locally, without an online service.
+## Możliwości
 
-### Features
+- 16 rodzin i 516 rozmiarów: M, G, PG, Tr, UNC, UNF, BSW, ACME, Rd i inne
+- Gwinty wewnętrzne i zewnętrzne, uproszczone lub fizyczne
+- Regulowany luz i warianty otworów do druku FDM
+- Gniazda nakrętek i wkładek termicznych
+- Ilustrowany katalog zastosowań: 633 pozycje
 
-- Internal and external threads, new bodies and threading selected cylindrical faces.
-- 16 thread families: M/MF, G, PG, Tr, UNC, UNF, UNEF, UN, BSW, BSF, BA, ACME, Stub ACME, S, Rd and square.
-- Simplified and physical thread representations, adjustable radial clearance and FDM hole options.
-- Threaded holes from selected points or sketches, heat-set insert seats and hex nut pockets.
-- Editing and positioning existing features; Part Design patterns and mirrors for supported subtractive features.
-- Illustrated catalogue of threads and special applications, including camera mounts and bottle closures. Informational entries are not geometry generators.
+## Instalacja
 
-### Installation
+1. Pobierz ZIP, rozpakuj go i zmień nazwę folderu `Gwintownik-main` na `ThreadStudio`.
+2. Skopiuj folder do katalogu `Mod`. Katalog danych pokaże `App.getUserAppDataDir()` w konsoli Pythona FreeCAD.
+3. Uruchom FreeCAD ponownie. Na liście środowisk dodatek ma jeszcze starą nazwę **Thread Studio**.
 
-1. Download the [repository ZIP](https://github.com/SQ2KRR/ThreadStudio/archive/refs/heads/main.zip) and extract it.
-2. Rename the extracted folder `ThreadStudio-main` to `ThreadStudio`.
-3. Place that folder in the FreeCAD user `Mod` directory. Use FreeCAD's Python console command `App.getUserAppDataDir()` to find the user data directory if necessary.
-4. Restart FreeCAD and select the Thread Studio workbench.
+## Zanim użyjesz
 
-The folder must contain `InitGui.py` and `grafiki/` directly, not another nested copy of the repository.
+- To wersja rozwojowa. Żadna rodzina gwintów nie ma potwierdzonego pasowania ani pełnej zgodności z normą.
+- Przy zerowym luzie pary G i Tr kolidują ze sobą. Najpierw wydrukuj próbkę.
+- Nie używaj do połączeń ciśnieniowych, mających kontakt z żywnością ani odpowiadających za bezpieczeństwo.
 
-### Development status
+## Dokumentacja
 
-This is an experimental preview, not a certified thread-design tool. Nominal catalogue data and physical profiles do not establish standard compliance or fit. Some G and Tr pairs interfere at zero compensation; verify dimensions, clearance and physical samples before use. Camera bayonets, PET closures and ball-screw raceways are reference entries, not completed generators. Use copies of your models. No suitability for pressure-bearing, safety-critical or food-contact applications is claimed.
+- [Instrukcja i ograniczenia](INSTRUKCJA.md)
+- [Autorzy zdjęć](grafiki/zdjecia/ATRYBUCJA.txt)
+- [Szczegółowy opis](dokumentacja/OPIS_SZCZEGOLOWY.md)
+- [Zgłoś błąd](https://github.com/SQ2KRR/Gwintownik/issues)
 
-The Polish [technical documentation](INSTRUKCJA.md) includes detailed operation instructions, limitations and source references.
+## Licencja
 
-## Polski
+Kod i dokumentacja projektu: [MIT](LICENSE). Biblioteki i materiały innych autorów zachowują własne licencje.
 
-Thread Studio to niezależny projekt hobbystyczny z rodziny STUDIO — Precision 01. Ułatwia tworzenie i edycję gwintów w FreeCAD, również z myślą o druku 3D. Działa lokalnie, bez usługi internetowej.
+---
 
-### Najważniejsze możliwości
-
-- Gwinty wewnętrzne i zewnętrzne, nowe bryły oraz gwintowanie wybranych powierzchni walcowych.
-- 16 rodzin gwintów i 516 rozmiarów.
-- Reprezentacja uproszczona i fizyczna, regulowany luz, warianty otworów do druku FDM.
-- Otwory ze wskazanych punktów lub szkicu, gniazda nakrętek i wkładek termicznych.
-- Edycja, przesuwanie i obracanie brył oraz obsługa szyków i odbić dla odpowiednich cech Part Design.
-- Ilustrowany katalog zastosowań, w tym bagnety fotograficzne i zamknięcia opakowań jako pozycje informacyjne.
-
-### Instalacja
-
-1. Pobierz [ZIP](https://github.com/SQ2KRR/ThreadStudio/archive/refs/heads/main.zip) i rozpakuj.
-2. Zmień nazwę folderu `ThreadStudio-main` na `ThreadStudio`.
-3. Skopiuj folder do katalogu użytkownika FreeCAD `Mod`. Jego lokalizację można ustalić poleceniem `App.getUserAppDataDir()` w konsoli Pythona FreeCAD.
-4. Uruchom ponownie FreeCAD i wybierz Thread Studio.
-
-### Stan projektu
-
-Wersja rozwojowa do testowania. Dane nominalne nie są gwarancją zgodności normowej ani pasowania. W przypadku G i Tr występują kolizje przy zerowej kompensacji. Bagnety, szyjki PET i bieżnie kulowe pozostają pozycjami referencyjnymi. Pracuj na kopiach modeli i wykonuj próbki przed zastosowaniem praktycznym.
-
-**[Pełna instrukcja i ograniczenia techniczne](INSTRUKCJA.md)**
-
-## Catalogue / Katalog zastosowań
-
-| Power transmission / Napędy | Photography / Fotografia | Electrical / Elektrotechnika | Hydraulics / Hydraulika |
-|:---:|:---:|:---:|:---:|
-| <img src="grafiki/zdjecia/tr.jpg" width="150" alt="Lead screw"> | <img src="grafiki/zdjecia/canon_ef.jpg" width="150" alt="Camera mount"> | <img src="grafiki/zdjecia/elektro_m16.jpg" width="150" alt="Cable gland"> | <img src="grafiki/zdjecia/hydraulika.jpg" width="150" alt="Hydraulic fittings"> |
-
-Photographs are illustrative, not dimensional references. Authors and individual image licences: [photo credits](grafiki/zdjecia/ATRYBUCJA.txt), [additional examples](grafiki/przyklady/ATRYBUCJA.txt). The photographs retain their individual licences.
-
-Fotografie mają charakter poglądowy. Autorzy i licencje: [atrybucja fotografii](grafiki/zdjecia/ATRYBUCJA.txt), [pozostałe przykłady](grafiki/przyklady/ATRYBUCJA.txt).
-
-## STUDIO — Precision 01
-
-[Surface Studio](https://github.com/SQ2KRR/SurfaceStudio) · [TechDraw Studio](https://github.com/SQ2KRR/TechDrawStudio)
-
-*Free is a fair price. / Za darmo to uczciwa cena.*
-
-
-## Licencja / License
-
-Własny kod i dokumentacja projektu: [MIT](LICENSE). Zewnętrzne biblioteki i materiały zachowują własne licencje. / Original project code and documentation: MIT; third-party libraries and materials retain their own licences.
-
-Fotografie zachowują licencje wskazane w plikach atrybucji. / Photographs retain the licences listed in their attribution files.
+<p align="center"><a href="https://github.com/SQ2KRR">Wszystkie projekty</a> · <a href="https://github.com/SQ2KRR/SQ2KRR/blob/main/KONSTYTUCJA.md">Zasady projektów</a></p>
