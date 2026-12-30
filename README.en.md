@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik 0.6
+# Gwintownik 0.7
 
 [Polski](README.md) · **English** · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Choose a thread from the catalogue and the add-on creates it as a new body or on
 
 | Version | Status | Requires | Licence |
 |:---:|:---:|:---:|:---:|
-| 0.6 | in development | FreeCAD 26.3 | [MIT](LICENSE) |
+| 0.7 | in development | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Download version 0.6](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-0.6.zip)
+### [⬇ Download version 0.7](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-0.7.zip)
 
 <table>
 <tr>
@@ -32,6 +32,10 @@ Choose a thread from the catalogue and the add-on creates it as a new body or on
 - Illustrated catalogue of applications with 633 entries
 
 ## Installation
+
+**From the FreeCAD Addon Manager.** Remove any copy you installed by hand from the `Mod` folder. In the manager settings, under **Custom repositories**, add `https://github.com/SQ2KRR/Gwintownik` with the branch `main`. Then find the add-on in the list and install it.
+
+**By hand from the package:**
 
 1. Remove the old `ThreadStudio` folder from `Mod` if it is there. Run `App.getUserAppDataDir()` in the FreeCAD Python console to find the data folder.
 2. Extract the package into `Mod`. You should get `Mod/Gwintownik/InitGui.py`.

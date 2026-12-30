@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik 0.6
+# Gwintownik 0.7
 
 **Polski** · [English](README.en.md) · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Wybierasz gwint z katalogu, a dodatek tworzy go jako nową bryłę albo na wskaz
 
 | Wersja | Stan | Wymagania | Licencja |
 |:---:|:---:|:---:|:---:|
-| 0.6 | rozwojowa | FreeCAD 26.3 | [MIT](LICENSE) |
+| 0.7 | rozwojowa | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Pobierz wersję 0.6](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-0.6.zip)
+### [⬇ Pobierz wersję 0.7](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-0.7.zip)
 
 <table>
 <tr>
@@ -32,6 +32,10 @@ Wybierasz gwint z katalogu, a dodatek tworzy go jako nową bryłę albo na wskaz
 - Ilustrowany katalog zastosowań: 633 pozycje
 
 ## Instalacja
+
+**Z menedżera dodatków FreeCAD.** Usuń z katalogu `Mod` kopię zainstalowaną ręcznie. W ustawieniach menedżera, w tabeli **Custom repositories**, dodaj adres `https://github.com/SQ2KRR/Gwintownik` i gałąź `main`. Potem znajdź dodatek na liście i zainstaluj go.
+
+**Ręcznie z paczki:**
 
 1. Usuń z katalogu `Mod` stary folder `ThreadStudio`, jeśli tam jest. Katalog danych pokaże `App.getUserAppDataDir()` w konsoli Pythona FreeCAD.
 2. Rozpakuj paczkę do `Mod`. Ma powstać `Mod/Gwintownik/InitGui.py`.

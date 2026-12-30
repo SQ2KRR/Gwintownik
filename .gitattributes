@@ -1,0 +1,7 @@
+# Tego nie pobiera menedżer dodatków FreeCAD ani „Download ZIP”. Program działa bez tych plików.
+/wydania export-ignore
+# Reszta folderu grafiki to ilustracje panelu, więc musi zostać.
+/grafiki/naglowek.webp export-ignore
+/grafiki/baner.webp export-ignore
+/dokumentacja export-ignore
+/testy export-ignore

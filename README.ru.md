@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik 0.6
+# Gwintownik 0.7
 
 [Polski](README.md) · [English](README.en.md) · **Русский**
 
@@ -11,9 +11,9 @@
 
 | Версия | Состояние | Требования | Лицензия |
 |:---:|:---:|:---:|:---:|
-| 0.6 | в разработке | FreeCAD 26.3 | [MIT](LICENSE) |
+| 0.7 | в разработке | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Скачать версию 0.6](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-0.6.zip)
+### [⬇ Скачать версию 0.7](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-0.7.zip)
 
 <table>
 <tr>
@@ -32,6 +32,10 @@
 - Иллюстрированный каталог применений: 633 позиции
 
 ## Установка
+
+**Через менеджер дополнений FreeCAD.** Удалите из папки `Mod` копию, установленную вручную. В настройках менеджера, в таблице **Custom repositories**, добавьте адрес `https://github.com/SQ2KRR/Gwintownik` и ветку `main`. Затем найдите дополнение в списке и установите его.
+
+**Вручную из пакета:**
 
 1. Удалите из каталога `Mod` старую папку `ThreadStudio`, если она есть. Каталог данных покажет `App.getUserAppDataDir()` в консоли Python FreeCAD.
 2. Распакуйте архив в `Mod`. Должен появиться `Mod/Gwintownik/InitGui.py`.

@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 0.7 — 30.12.2026
+
+- Dodatek można zainstalować i aktualizować z menedżera dodatków FreeCAD. Adres repozytorium podajesz raz w ustawieniach menedżera.
+
 ## 0.6 — 30.12.2026
 
 - Dodatek nazywa się teraz **Gwintownik** (dawniej Thread Studio).
