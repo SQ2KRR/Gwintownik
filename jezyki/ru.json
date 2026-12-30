@@ -27,6 +27,7 @@
  "Body · nieprawidłowa ostatnia cecha. Sprawdź Tip w drzewie.": "Body: последний элемент неверен. Проверьте Tip в дереве.",
  "Brak miejsca na dno profilu.": "Нет места для дна профиля.",
  "Brak miejsca na podcięcie. Pogłęb otwór do {0:g} mm.": "Нет места для проточки. Углубите отверстие до {0:g} мм.",
+ "Brak normy": "Стандарта нет",
  "Brak normy: głębokość i szerokość rowka 0,5 P, zwyczajowo w napędach.": "Стандарта нет: глубина и ширина канавки 0,5 P, как принято в передачах.",
  "Brak normy; wartości zwyczajowe.": "Стандарта нет; общепринятые значения.",
  "Brak otworu. Zmniejsz ściankę do maks. {0:.5f} mm lub wybierz większy gwint.": "Отверстия не остаётся. Уменьшите стенку до {0:.5f} мм или выберите большую резьбу.",

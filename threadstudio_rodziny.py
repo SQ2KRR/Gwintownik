@@ -92,4 +92,4 @@ def ostrzezenie(rodzina, rozmiar):
     if status == "potwierdzone":
         return ""
     return T("{0} · dane: {1}. {2} {3}").format(
-        r.norma, T(status.replace("_", " ")), T(opis), T(r.uwaga)).strip()
+        T(r.norma), T(status.replace("_", " ")), T(opis), T(r.uwaga)).strip()

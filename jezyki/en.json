@@ -27,6 +27,7 @@
  "Body · nieprawidłowa ostatnia cecha. Sprawdź Tip w drzewie.": "Body: the last feature is invalid. Check the Tip in the tree.",
  "Brak miejsca na dno profilu.": "There is no room for the profile root.",
  "Brak miejsca na podcięcie. Pogłęb otwór do {0:g} mm.": "There is no room for the relief. Make the hole {0:g} mm deep.",
+ "Brak normy": "No standard",
  "Brak normy: głębokość i szerokość rowka 0,5 P, zwyczajowo w napędach.": "No standard: groove depth and width 0.5 P, as is usual in screw drives.",
  "Brak normy; wartości zwyczajowe.": "No standard; customary values.",
  "Brak otworu. Zmniejsz ściankę do maks. {0:.5f} mm lub wybierz większy gwint.": "No bore is left. Reduce the wall to at most {0:.5f} mm or choose a larger thread.",

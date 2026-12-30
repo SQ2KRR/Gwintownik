@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 0.9 — 30.12.2026
+
+- Napis „Brak normy” przy gwincie prostokątnym jest przetłumaczony na angielski i rosyjski.
+
 ## 0.8 — 30.12.2026
 
 - Interfejs po angielsku i rosyjsku. Dodatek bierze język z FreeCAD, a w menu **Gwintownik → Język / Language** możesz wybrać inny.

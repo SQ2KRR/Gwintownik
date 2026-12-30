@@ -52,7 +52,7 @@ def svg_profilu(rodzina, rozmiar):
 </g>
 <text x="20" y="34" fill="{MIEDZ}" font-family="sans-serif" font-size="17" font-weight="bold">{_xml(tytul)}</text>
 <text x="20" y="248" fill="{TEKST}" font-family="sans-serif" font-size="14">{_xml(rozmiar)}</text>
-<text x="20" y="268" fill="{TEKST}" font-family="sans-serif" font-size="13">P {p:.3f} mm · {w.kat_deg:g}°{' · ' + (r.norma if r else '')}</text>
+<text x="20" y="268" fill="{TEKST}" font-family="sans-serif" font-size="13">P {p:.3f} mm · {w.kat_deg:g}°{' · ' + (T(r.norma) if r else '')}</text>
 <text x="20" y="287" fill="#9FB0C0" font-family="sans-serif" font-size="12">{_xml(status)}</text>
 </svg>
 """
