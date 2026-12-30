@@ -1,0 +1,12 @@
+# Historia zmian
+
+## 0.6 — 30.12.2026
+
+- Dodatek nazywa się teraz **Gwintownik** (dawniej Thread Studio).
+- Numer wersji ma postać X.Y.
+- Poprawka: otwory gwintowane ze szkicu znowu się tworzą.
+- Poprawka: otwory przelotowe i szyki działają w FreeCAD 26.3. Program przerywał pracę po pierwszej nieudanej próbie nacięcia zwojów.
+- Doszedł plik `package.xml` dla menedżera dodatków FreeCAD.
+- Nazwy modułów, poleceń i ustawienia użytkownika zostają bez zmian, więc wcześniejsze projekty się otwierają. Edycja starszego gwintu zmienia też nazwę jego bryły na nową.
+
+Wcześniejsze zmiany opisuje [INSTRUKCJA.md](INSTRUKCJA.md).

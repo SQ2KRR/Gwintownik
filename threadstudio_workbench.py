@@ -6,7 +6,7 @@ POLECENIA = ("ThreadStudio_GwintWewnetrzny", "ThreadStudio_GwintZewnetrzny",
 
 
 class ThreadStudioWorkbench(Gui.Workbench):
-    MenuText = "Thread Studio"
+    MenuText = "Gwintownik"
     ToolTip = "Parametryczne gwinty — STUDIO Precision 01"
     Icon = os.path.join(os.path.dirname(__file__), "thread.svg")
 
@@ -20,8 +20,8 @@ class ThreadStudioWorkbench(Gui.Workbench):
         Gui.addCommand("ThreadStudio_NowyGwint", panel.PolecenieZewnetrzny())
         Gui.addCommand("ThreadStudio_GwintujPowierzchnie", panel.PolecenieZaznaczenia())
         Gui.addCommand("ThreadStudio_OtworGwintowany", panel.PolecenieWewnetrzny())
-        self.appendToolbar("Thread Studio", list(POLECENIA[:2]))
-        self.appendMenu("Thread Studio", list(POLECENIA))
+        self.appendToolbar("Gwintownik", list(POLECENIA[:2]))
+        self.appendMenu("Gwintownik", list(POLECENIA))
 
     def Activated(self):
         # Gwint wewnętrzny metodą punktów jest domyślnym startem.

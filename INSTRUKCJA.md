@@ -1,5 +1,5 @@
-# Thread Studio 0.5.2-dev-katalog1
-Skopiuj katalog ThreadStudio z archiwum instalacyjnego do folderu Mod użytkownika FreeCAD. Uruchom ponownie FreeCAD i wybierz Thread Studio. Pracuj na kopiach dokumentów.
+# Gwintownik 0.6
+Skopiuj katalog Gwintownik z archiwum instalacyjnego do folderu Mod użytkownika FreeCAD. Uruchom ponownie FreeCAD i wybierz Gwintownik. Pracuj na kopiach dokumentów.
 
 Dostępne są 43 rozmiary M/MF, 10 G, 10 PG i 73 Tr. Tryb uproszczony tworzy gładką bryłę z metadanymi. Fizyczne zarysy są próbne. Przy zerowej kompensacji pary G i Tr wykazują kolizje w przekroju. Żadna rodzina nie ma potwierdzonego pasowania ani pełnej zgodności normowej.
 
@@ -52,7 +52,7 @@ Tylko w katalogu, bez generatora:
 - **Śruby kulowe:** Posuw bez średnicy kulki i promieni bieżni nie określa geometrii.
 
 ## Menu
-Pasek ma trzy przyciski: „Gwint wewnętrzny”, „Gwint zewnętrzny” i „Edytuj”. Te same polecenia są w menu i na pasku narzędzi Thread Studio.
+Pasek ma trzy przyciski: „Gwint wewnętrzny”, „Gwint zewnętrzny” i „Edytuj”. Te same polecenia są w menu i na pasku narzędzi Gwintownik.
 
 - **Gwint wewnętrzny** jest domyślny i otwiera się po wybraniu środowiska. Działa metodą punktów opisaną niżej. Gdy zaznaczysz ścianę istniejącego otworu, gwint powstaje na niej.
 - **Gwint zewnętrzny** nacina gwint na zaznaczonym wałku. Bez zaznaczenia tworzy nową bryłę: wałek albo rurę.
@@ -97,5 +97,5 @@ Przykłady dotyczą samego gwintu. Nie oznaczają zgodności z osprzętem ani do
 - RF 4.3-10 https://fairviewmicrowave.com/content/dam/infinite-electronics/product-assets/fairview-microwave/olcc-datasheets/FMC03547.pdf
 - Manometr https://wika.com/media/Data-sheets/Pressure/Pressure-gauges/ds_pm0101_en_co.pdf
 
-## Nakładka katalogowa — 0.5.2-dev-katalog1
+## Nakładka katalogowa — 0.5.2
 W panelu gwintu zewnętrznego, zakładka Katalog, włącz „Także pozycje informacyjne (bez modelowania)”. Są dostępne bagnety fotograficzne, butelki i zamknięcia oraz pozostałe wpisy bez generatora. Informacje pochodzą z wcześniejszych badań i są niepełne; odnośniki do źródeł wyświetla podpowiedź opisu. Wykorzystano istniejące fotografie i dwa własne schematy. Nie pobrano nowych modeli ani zdjęć. Wpis INFO nie może uruchomić operacji. Nie zmieniono silnika, właściwości obiektów ani interfejsu otworów. Próby offline są w testy/test_katalog_offline.py. Odbiór Qt/FreeCAD pozostaje otwarty.

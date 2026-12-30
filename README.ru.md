@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik 0.5.2
+# Gwintownik 0.6
 
 [Polski](README.md) · [English](README.en.md) · **Русский**
 
@@ -11,14 +11,14 @@
 
 | Версия | Состояние | Требования | Лицензия |
 |:---:|:---:|:---:|:---:|
-| 0.5.2 | в разработке | FreeCAD | [MIT](LICENSE) |
+| 0.6 | в разработке | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Скачать версию 0.5.2](https://github.com/SQ2KRR/Gwintownik/archive/refs/heads/main.zip)
+### [⬇ Скачать версию 0.6](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-0.6.zip)
 
 <table>
 <tr>
 <td width="33%" align="center"><img src="grafiki/profile/auto/UNC.svg" alt="Профиль UNC"><br><sub>Профиль UNC</sub></td>
-<td width="33%" align="center"><img src="grafiki/profile/tr.svg" alt="Профиль Tr"><br><sub>Профиль Tr</sub></td>
+<td width="33%" align="center"><img src="grafiki/profile/auto/ACME.svg" alt="Профиль ACME"><br><sub>Профиль ACME</sub></td>
 <td width="33%" align="center"><img src="grafiki/profile/auto/Rd.svg" alt="Профиль Rd"><br><sub>Профиль Rd</sub></td>
 </tr>
 </table>
@@ -33,9 +33,16 @@
 
 ## Установка
 
-1. Скачайте и распакуйте ZIP, затем переименуйте папку `Gwintownik-main` в `ThreadStudio`.
-2. Скопируйте папку в каталог `Mod`. Каталог данных покажет `App.getUserAppDataDir()` в консоли Python FreeCAD.
-3. Перезапустите FreeCAD. В списке верстаков пока осталось старое имя **Thread Studio**.
+1. Удалите из каталога `Mod` старую папку `ThreadStudio`, если она есть. Каталог данных покажет `App.getUserAppDataDir()` в консоли Python FreeCAD.
+2. Распакуйте архив в `Mod`. Должен появиться `Mod/Gwintownik/InitGui.py`.
+3. Перезапустите FreeCAD и выберите верстак **Gwintownik**.
+
+## Первые шаги
+
+1. Откройте модель с телом. Панель откроется на вкладке **Gwint wewnętrzny** (внутренняя резьба).
+2. Щёлкните место отверстия на грани или выберите эскиз с окружностями.
+3. Выберите семейство, размер и модель. Для 3D-печати используйте модель **Ze zwojami FDM** (резьба для FDM).
+4. Нажмите **Utwórz otwór** (создать отверстие). Напечатайте небольшой образец и проверьте его винтом, прежде чем печатать всю деталь.
 
 ## Перед использованием
 
@@ -46,6 +53,7 @@
 ## Документация
 
 - [Инструкция и ограничения (на польском)](INSTRUKCJA.md)
+- [История изменений (на польском)](CHANGELOG.md)
 - [Авторы фотографий](grafiki/zdjecia/ATRYBUCJA.txt)
 - [Подробное описание (на польском)](dokumentacja/OPIS_SZCZEGOLOWY.md)
 - [Сообщить об ошибке](https://github.com/SQ2KRR/Gwintownik/issues)

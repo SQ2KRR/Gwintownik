@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik 0.5.2
+# Gwintownik 0.6
 
 **Polski** · [English](README.en.md) · [Русский](README.ru.md)
 
@@ -11,14 +11,14 @@ Wybierasz gwint z katalogu, a dodatek tworzy go jako nową bryłę albo na wskaz
 
 | Wersja | Stan | Wymagania | Licencja |
 |:---:|:---:|:---:|:---:|
-| 0.5.2 | rozwojowa | FreeCAD | [MIT](LICENSE) |
+| 0.6 | rozwojowa | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Pobierz wersję 0.5.2](https://github.com/SQ2KRR/Gwintownik/archive/refs/heads/main.zip)
+### [⬇ Pobierz wersję 0.6](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-0.6.zip)
 
 <table>
 <tr>
 <td width="33%" align="center"><img src="grafiki/profile/auto/UNC.svg" alt="Zarys UNC"><br><sub>Zarys UNC</sub></td>
-<td width="33%" align="center"><img src="grafiki/profile/tr.svg" alt="Zarys Tr"><br><sub>Zarys Tr</sub></td>
+<td width="33%" align="center"><img src="grafiki/profile/auto/ACME.svg" alt="Zarys ACME"><br><sub>Zarys ACME</sub></td>
 <td width="33%" align="center"><img src="grafiki/profile/auto/Rd.svg" alt="Zarys Rd"><br><sub>Zarys Rd</sub></td>
 </tr>
 </table>
@@ -33,9 +33,16 @@ Wybierasz gwint z katalogu, a dodatek tworzy go jako nową bryłę albo na wskaz
 
 ## Instalacja
 
-1. Pobierz ZIP, rozpakuj go i zmień nazwę folderu `Gwintownik-main` na `ThreadStudio`.
-2. Skopiuj folder do katalogu `Mod`. Katalog danych pokaże `App.getUserAppDataDir()` w konsoli Pythona FreeCAD.
-3. Uruchom FreeCAD ponownie. Na liście środowisk dodatek ma jeszcze starą nazwę **Thread Studio**.
+1. Usuń z katalogu `Mod` stary folder `ThreadStudio`, jeśli tam jest. Katalog danych pokaże `App.getUserAppDataDir()` w konsoli Pythona FreeCAD.
+2. Rozpakuj paczkę do `Mod`. Ma powstać `Mod/Gwintownik/InitGui.py`.
+3. Uruchom FreeCAD ponownie i wybierz środowisko **Gwintownik**.
+
+## Pierwsze kroki
+
+1. Otwórz model z bryłą. Panel z zakładką **Gwint wewnętrzny** pojawi się sam.
+2. Kliknij miejsce otworu na ścianie albo zaznacz szkic z okręgami.
+3. Wybierz rodzinę, rozmiar i model. Do druku 3D służy model **Ze zwojami FDM**.
+4. Naciśnij **Utwórz otwór**. Wydrukuj małą próbkę i skręć ją ze śrubą, zanim wydrukujesz całą część.
 
 ## Zanim użyjesz
 
@@ -46,6 +53,7 @@ Wybierasz gwint z katalogu, a dodatek tworzy go jako nową bryłę albo na wskaz
 ## Dokumentacja
 
 - [Instrukcja i ograniczenia](INSTRUKCJA.md)
+- [Historia zmian](CHANGELOG.md)
 - [Autorzy zdjęć](grafiki/zdjecia/ATRYBUCJA.txt)
 - [Szczegółowy opis](dokumentacja/OPIS_SZCZEGOLOWY.md)
 - [Zgłoś błąd](https://github.com/SQ2KRR/Gwintownik/issues)

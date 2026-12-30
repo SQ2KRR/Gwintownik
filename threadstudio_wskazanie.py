@@ -194,7 +194,7 @@ def ze_szkicu(szkic, podelementy):
     opis = f"Szkic {szkic.Label} · {ile} {'otwór' if ile == 1 else 'otwory' if ile < 5 else 'otworów'}"
     if srednica:
         opis += f" · okrąg Ø {srednica:.3f}".replace(".", ",")
-    return Wskazanie(_body(szkic), szkic, szkic, indeksy, None, srednica, opis)
+    return Wskazanie(_body(szkic), szkic, szkic, indeksy, (), srednica, opis)
 
 
 def _ze_sciany(obj, nazwa, punkty):

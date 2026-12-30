@@ -22,7 +22,7 @@ OPCJE = {
 def dodaj_opcje(obj, p):
     for nazwa,(typ,klucz,opis) in OPCJE.items():
         if nazwa not in obj.PropertiesList:
-            obj.addProperty("App::Property"+typ,nazwa,"Thread Studio",opis)
+            obj.addProperty("App::Property"+typ,nazwa,"Gwintownik",opis)
             setattr(obj,nazwa,getattr(p,klucz))
 
 
@@ -193,7 +193,7 @@ def _bryla(p,podzial):
 
 class CechaGwintu:
     def __init__(self, obj, p):
-        grupa = "Thread Studio"
+        grupa = "Gwintownik"
         def dodaj(typ, nazwa, wartosc, opis=""):
             obj.addProperty(typ, nazwa, grupa, opis)
             setattr(obj, nazwa, wartosc)
@@ -233,12 +233,12 @@ class CechaGwintu:
 def utworz(p, dokument=None, polozenie=None):
     rozwiaz(p)
     doc = dokument or App.ActiveDocument or App.newDocument("ThreadStudio")
-    doc.openTransaction("Thread Studio: " + p.rozmiar)
+    doc.openTransaction("Gwintownik: " + p.rozmiar)
     try:
         body = doc.addObject("PartDesign::Body", "BrylaGwintowana")
         if polozenie is not None:
             body.Placement = polozenie
-        body.Label = "Thread Studio — " + p.rozmiar
+        body.Label = "Gwintownik — " + p.rozmiar
         obj = body.newObject("PartDesign::FeaturePython", "Gwint")
         obj.Label = "Gwint " + p.rozmiar
         CechaGwintu(obj, p)

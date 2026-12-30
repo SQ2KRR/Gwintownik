@@ -6,7 +6,7 @@ def raport(p, status: str, wersja: str, powierzchnia: bool) -> str:
         "Walek": "Walec zewnętrzny", "Rurka": "Rura zewnętrzna",
         "Tuleja": "Rura wewnętrzna", "Otwor slepy": "Walec z otworem ślepym"
     }[p.operacja]
-    wiersze = [f"Thread Studio 0.5.2-dev-katalog1 · FreeCAD {wersja}", status,
+    wiersze = [f"Gwintownik 0.6 · FreeCAD {wersja}", status,
                f"{zrodlo} · {p.rozmiar} · {p.reprezentacja}",
                f"Długość gwintu {p.dlugosc_mm:g} mm · luz {p.luz_promieniowy_mm:g} mm",
                "Kierunek lewy" if p.lewy else "Kierunek prawy"]

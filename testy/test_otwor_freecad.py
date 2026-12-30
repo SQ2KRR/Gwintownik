@@ -47,7 +47,9 @@ def otwor_ze_szkicu(doc):
     sprawdz("M5 nieprzelotowy ze szkicu", obj.Shape.isValid() and obj.Shape.Volume < przed,
             f"ubytek {przed - obj.Shape.Volume:.2f} mm³")
     sprawdz("Tip na otworze", body.Tip == obj)
-    szkic.movePoint(0, 3, V(15, 20, 0))
+    # Od FreeCAD 1.1 metoda nazywa się moveGeometry.
+    przesun = getattr(szkic, "moveGeometry", None) or szkic.movePoint
+    przesun(0, 3, V(15, 20, 0))
     doc.recompute()
     srodki = sorted(round(s.punkt.x, 3) for s in stanowiska(pudlo.Shape, ze_szkicu(szkic, [])))
     sprawdz("otwór podąża za okręgiem", "Invalid" not in obj.State and srodki == [15.0, 30.0], str(srodki))
@@ -136,7 +138,7 @@ def uruchom():
         except Exception as blad:
             sprawdz(test.__name__, False, repr(blad))
     bledy = [n for n, ok in wyniki if not ok]
-    print(f"\nThread Studio · otwór: {len(wyniki) - len(bledy)}/{len(wyniki)} OK")
+    print(f"\nGwintownik · otwór: {len(wyniki) - len(bledy)}/{len(wyniki)} OK")
     return not bledy
 
 

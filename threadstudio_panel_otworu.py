@@ -528,7 +528,7 @@ class PanelOtworu(QtWidgets.QWidget):
             # Ruch myszy nie może przerywać pracy w widoku, ale błąd nie może zniknąć bez śladu.
             if str(blad) != self._ostatni_blad_ruchu:
                 self._ostatni_blad_ruchu = str(blad)
-                App.Console.PrintWarning(f"Thread Studio · ruch myszy: {blad}\n")
+                App.Console.PrintWarning(f"Gwintownik · ruch myszy: {blad}\n")
 
     def _wcisniecie(self, info, pozycja):
         """True = zdarzenie nasze. Chwytamy punkt; w trybie dodawania stawiamy nowy."""

@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik 0.5.2
+# Gwintownik 0.6
 
 [Polski](README.md) · **English** · [Русский](README.ru.md)
 
@@ -11,14 +11,14 @@ Choose a thread from the catalogue and the add-on creates it as a new body or on
 
 | Version | Status | Requires | Licence |
 |:---:|:---:|:---:|:---:|
-| 0.5.2 | in development | FreeCAD | [MIT](LICENSE) |
+| 0.6 | in development | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Download version 0.5.2](https://github.com/SQ2KRR/Gwintownik/archive/refs/heads/main.zip)
+### [⬇ Download version 0.6](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-0.6.zip)
 
 <table>
 <tr>
 <td width="33%" align="center"><img src="grafiki/profile/auto/UNC.svg" alt="UNC profile"><br><sub>UNC profile</sub></td>
-<td width="33%" align="center"><img src="grafiki/profile/tr.svg" alt="Tr profile"><br><sub>Tr profile</sub></td>
+<td width="33%" align="center"><img src="grafiki/profile/auto/ACME.svg" alt="ACME profile"><br><sub>ACME profile</sub></td>
 <td width="33%" align="center"><img src="grafiki/profile/auto/Rd.svg" alt="Rd profile"><br><sub>Rd profile</sub></td>
 </tr>
 </table>
@@ -33,9 +33,16 @@ Choose a thread from the catalogue and the add-on creates it as a new body or on
 
 ## Installation
 
-1. Download and extract the ZIP, then rename the `Gwintownik-main` folder to `ThreadStudio`.
-2. Copy the folder into `Mod`. Run `App.getUserAppDataDir()` in the FreeCAD Python console to find the data folder.
-3. Restart FreeCAD. The workbench list still shows the old name, **Thread Studio**.
+1. Remove the old `ThreadStudio` folder from `Mod` if it is there. Run `App.getUserAppDataDir()` in the FreeCAD Python console to find the data folder.
+2. Extract the package into `Mod`. You should get `Mod/Gwintownik/InitGui.py`.
+3. Restart FreeCAD and select the **Gwintownik** workbench.
+
+## First steps
+
+1. Open a model with a solid. The panel opens on the **Gwint wewnętrzny** (internal thread) tab.
+2. Click the hole position on a face, or select a sketch with circles.
+3. Choose the family, size and model. For 3D printing use the **Ze zwojami FDM** (FDM thread) model.
+4. Press **Utwórz otwór** (create hole). Print a small sample and try it with a screw before printing the whole part.
 
 ## Before you use it
 
@@ -46,6 +53,7 @@ Choose a thread from the catalogue and the add-on creates it as a new body or on
 ## Documentation
 
 - [User guide and limitations (Polish)](INSTRUKCJA.md)
+- [Changelog (Polish)](CHANGELOG.md)
 - [Photo credits](grafiki/zdjecia/ATRYBUCJA.txt)
 - [Detailed description (Polish)](dokumentacja/OPIS_SZCZEGOLOWY.md)
 - [Report a problem](https://github.com/SQ2KRR/Gwintownik/issues)

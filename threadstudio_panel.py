@@ -29,7 +29,7 @@ class Panel(QtWidgets.QWidget):
     def __init__(self, zaznaczenie=None, wewnetrzny=False):
         super().__init__(Gui.getMainWindow())
         self.zaznaczenie = zaznaczenie
-        self.setWindowTitle("Thread Studio — Precision 01")
+        self.setWindowTitle("Gwintownik")
         self.setMinimumWidth(330)
         self.ostatni_wynik = None
         self.edytowany = None
@@ -694,7 +694,7 @@ class Panel(QtWidgets.QWidget):
 
     def pokaz_diagnostyke(self):
         dialog=QtWidgets.QDialog(self)
-        dialog.setWindowTitle("Thread Studio — diagnostyka")
+        dialog.setWindowTitle("Gwintownik — diagnostyka")
         dialog.resize(720,460)
         layout=QtWidgets.QVBoxLayout(dialog)
         opis=QtWidgets.QLabel("Tylko bieżące ustawienia. Dodatek nie zapisuje historii ani nie wysyła raportu.")
@@ -807,7 +807,7 @@ def _dok():
     global _DOK
     okno = Gui.getMainWindow()
     if _DOK is None:
-        _DOK = QtWidgets.QDockWidget("Thread Studio · Precision 01", okno)
+        _DOK = QtWidgets.QDockWidget("Gwintownik", okno)
         _DOK.setObjectName("ThreadStudioDock")
         # Prawy inspektor STUDIO; drzewo modelu pozostaje po lewej.
         _DOK.setAllowedAreas(QtCore.Qt.RightDockWidgetArea)

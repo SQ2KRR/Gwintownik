@@ -169,15 +169,15 @@ def gwintuj(w,ksztalt,rodzina,rozmiar,dlugosc,luz,lewy,modelowany,odsuniecie=0.0
 
 def dodaj_zakres(obj):
     if "Odsuniecie" not in obj.PropertiesList:
-        obj.addProperty("App::PropertyLength","Odsuniecie","Thread Studio","Odległość od wybranego końca walca")
+        obj.addProperty("App::PropertyLength","Odsuniecie","Gwintownik","Odległość od wybranego końca walca")
     if "OdPoczatku" not in obj.PropertiesList:
-        obj.addProperty("App::PropertyBool","OdPoczatku","Thread Studio","Od początku osi zamiast od końca")
+        obj.addProperty("App::PropertyBool","OdPoczatku","Gwintownik","Od początku osi zamiast od końca")
 
 
 class CechaNaWalcu:
     def __init__(self,obj,zrodlo,nazwa,w,rodzina,rozmiar,dlugosc,luz,lewy,modelowany):
         def dodaj(typ,n,v):
-            obj.addProperty(typ,n,"Thread Studio")
+            obj.addProperty(typ,n,"Gwintownik")
             setattr(obj,n,v)
         dodaj("App::PropertyLink","Zrodlo",zrodlo)
         dodaj("App::PropertyString","Powierzchnia",nazwa)
@@ -216,7 +216,7 @@ def utworz_na_walcu(zaznaczenie,rodzina,rozmiar,dlugosc,luz,lewy,modelowany,odsu
         raise ValueError("Zaznaczenie zmieniło się przed wykonaniem.")
     sprawdz(w,rodzina,rozmiar,dlugosc,luz,modelowany,odsuniecie)
     doc=body.Document
-    doc.openTransaction("Thread Studio: "+rozmiar)
+    doc.openTransaction("Gwintownik: "+rozmiar)
     try:
         obj=body.newObject("PartDesign::FeatureSubtractivePython","GwintPowierzchni")
         obj.Label="Gwint "+rozmiar

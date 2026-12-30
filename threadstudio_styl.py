@@ -1,6 +1,6 @@
 """Wspólny wygląd paneli STUDIO · Precision 01.
 
-Jeden arkusz i te same fabryki kontrolek dla wszystkich paneli Thread Studio,
+Jeden arkusz i te same fabryki kontrolek dla wszystkich paneli Gwintownik,
 żeby gwint na bryle, na powierzchni i otwór gwintowany wyglądały jednakowo.
 """
 try:

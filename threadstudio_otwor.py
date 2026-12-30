@@ -18,7 +18,7 @@ from threadstudio_otwor_wymiary import (
 from threadstudio_wskazanie import Wskazanie, stanowiska, uklad, osie_sciany
 
 V = App.Vector
-GRUPA = "Thread Studio"
+GRUPA = "Gwintownik"
 TYP = "PartDesign::FeatureSubtractivePython"
 # Do 0.5.x: bez AddSubShape, więc szyki Part Design nie miały czego powielać.
 TYP_DAWNY = "PartDesign::FeaturePython"
@@ -89,6 +89,10 @@ def bryla_zwojow(g, rodzina, lewy):
     return narzedzie
 
 
+# FreeCAD 26.3 zgłasza pusty kształt jako ValueError, a starsze wersje jako OCCError.
+NIEUDANA_PROBA = (Part.OCCError, ValueError)
+
+
 # ── wycinanie ───────────────────────────────────────────────────
 
 def _poprawna(ksztalt):
@@ -119,7 +123,7 @@ def _natnij_zwoje(ksztalt, zwoje, wiercenie, polozenie, minimum):
     for kat in (0, 45, 90, 217):
         try:
             proba = ksztalt.cut(_ustaw(zwoje, polozenie, kat)).cut(wiercenie)
-        except Part.OCCError:
+        except NIEUDANA_PROBA:
             continue
         if _poprawna(proba) and tylko_wiercenie - proba.Volume >= minimum:
             return proba, kat
@@ -144,7 +148,7 @@ def _narzedzie_laczne(ksztalt, zwoje, wiercenie, polozenie, kat, wynik):
             narzedzie = _ustaw(zwoje, polozenie, proba_kat).fuse(wiercenie).removeSplitter()
             if _poprawna(narzedzie) and abs(ksztalt.cut(narzedzie).Volume - wynik.Volume) <= 1e-4 * ksztalt.Volume:
                 return narzedzie
-        except Part.OCCError:
+        except NIEUDANA_PROBA:
             continue
     return ksztalt.cut(wynik)
 
@@ -301,7 +305,7 @@ def utworz_otwor(wsk: Wskazanie, p: ParametryOtworu, du=0.0, dv=0.0):
     body = wsk.body
     baza = sprawdz_zrodlo(wsk)
     doc = body.Document
-    doc.openTransaction("Thread Studio: otwór " + p.rozmiar)
+    doc.openTransaction("Gwintownik: otwór " + p.rozmiar)
     try:
         obj = body.newObject(TYP, "OtworGwintowany")
         obj.Label = "Otwór " + p.rozmiar

@@ -86,8 +86,9 @@ def zapisz(obj, stan: dict, p: Parametry, poczatkowe: Parametry, polozenie=None,
             setattr(obj, k, v)
         if obj.Label == "Gwint " + stan["Rozmiar"]:
             obj.Label = "Gwint " + p.rozmiar
-        if not wybor and body.Label == "Thread Studio — " + stan["Rozmiar"]:
-            body.Label = "Thread Studio — " + p.rozmiar
+        # Druga nazwa pochodzi z wersji do 0.5.2, kiedy dodatek nazywał się Thread Studio.
+        if not wybor and body.Label in ("Gwintownik — " + stan["Rozmiar"], "Thread Studio — " + stan["Rozmiar"]):
+            body.Label = "Gwintownik — " + p.rozmiar
         if przelicz:
             obj.touch()
         doc.recompute()
