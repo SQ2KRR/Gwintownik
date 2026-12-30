@@ -1,4 +1,5 @@
 """Natywny formularz Qt, bez globalnego stylowania FreeCAD."""
+from threadstudio_jezyk import T, przecinek
 import os
 import FreeCADGui as Gui
 import FreeCAD as App
@@ -41,7 +42,7 @@ class Panel(QtWidgets.QWidget):
         uklad = QtWidgets.QVBoxLayout(self)
         uklad.setContentsMargins(12,8,12,10)
         uklad.setSpacing(7)
-        self.opis = opis = QtWidgets.QLabel("Gwintowanie powierzchni" if zaznaczenie else "")
+        self.opis = opis = QtWidgets.QLabel(T("Gwintowanie powierzchni") if zaznaczenie else "")
         # Rodzaj wybiera pasek nawigacji, panel pokazuje tylko jego warianty.
         opis.setObjectName("naglowek")
         opis.setWordWrap(True)
@@ -49,7 +50,7 @@ class Panel(QtWidgets.QWidget):
         przewijanie = QtWidgets.QScrollArea()
         przewijanie.setFrameShape(QtWidgets.QFrame.NoFrame)
         przewijanie.setWidgetResizable(True)
-        przewijanie.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
+        przewijanie.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAsNeeded)
         przewijanie.setMinimumHeight(300)
         tresc = QtWidgets.QWidget()
         przewijanie.setWidget(tresc)
@@ -64,47 +65,47 @@ class Panel(QtWidgets.QWidget):
         uklad.addLayout(formularz)
         lista, liczba = styl.lista, styl.liczba
         self.operacja = lista(zip(
-            ("Wałek — zewnętrzny", "Rurka — zewnętrzny",
-             "Tuleja — wewnętrzny", "Walec — otwór ślepy"), OPERACJE))
+            (T("Wałek — zewnętrzny"), T("Rurka — zewnętrzny"),
+             T("Tuleja — wewnętrzny"), T("Walec — otwór ślepy")), OPERACJE))
         self.operacja.setCurrentIndex(1)
         self.rodzina = lista(NAZWY_RODZIN)
-        self.rozmiar = QtWidgets.QComboBox()
+        self.rozmiar = styl.zwezaj(QtWidgets.QComboBox())
         self.wysokosc = liczba(12)
         self.dlugosc = liczba(12)
         self.dlugosc.setDecimals(5)
         self.dodatkowa = liczba(6)
         self.glebokosc = liczba(15)
         sekcja = styl.sekcja
-        self.dobor = lista((("Automatycznie","auto"),("Ścianka 1 mm","1"),
-                            ("Ścianka 1,5 mm","1.5"),("Ścianka 2 mm","2"),
-                            ("Ścianka 3 mm","3"),("Własna ścianka","scianka"),
-                            ("Własna średnica","reczny")))
-        self.dobor.setToolTip("Ścianka jest mierzona promieniowo od dna zwoju. To wymiar geometryczny, bez oceny wytrzymałości.")
+        self.dobor = lista(((T("Automatycznie"),"auto"),(T("Ścianka 1 mm"),"1"),
+                            (T("Ścianka 1,5 mm"),"1.5"),(T("Ścianka 2 mm"),"2"),
+                            (T("Ścianka 3 mm"),"3"),(T("Własna ścianka"),"scianka"),
+                            (T("Własna średnica"),"reczny")))
+        self.dobor.setToolTip(T("Ścianka jest mierzona promieniowo od dna zwoju. To wymiar geometryczny, bez oceny wytrzymałości."))
         self.scianka = liczba(2)
         self.scianka.setSingleStep(.25)
         self.procent = liczba(55,1,99.9)
         self.procent.setDecimals(1)
         self.procent.setSuffix(" %")
         self.procent.setSingleStep(5)
-        self.etykieta_doboru = QtWidgets.QLabel("Dobór")
-        self.etykieta_scianki = QtWidgets.QLabel("Ścianka")
-        self.etykieta_procentu = QtWidgets.QLabel("Ø otworu / rdzeń")
-        self.zapamietaj = QtWidgets.QPushButton("Zapisz dobór jako domyślny")
+        self.etykieta_doboru = QtWidgets.QLabel(T("Dobór"))
+        self.etykieta_scianki = QtWidgets.QLabel(T("Ścianka"))
+        self.etykieta_procentu = QtWidgets.QLabel(T("Ø otworu / rdzeń"))
+        self.zapamietaj = QtWidgets.QPushButton(T("Zapisz dobór jako domyślny"))
         self.zapamietaj.clicked.connect(self.zapisz_dobor)
         self.preferencje = App.ParamGet("User parameter:BaseApp/Preferences/Mod/ThreadStudio")
         self.ostatnia_grupa = None
         self.reguly = {}
-        self.faza = QtWidgets.QCheckBox("Faza wejściowa 45°")
-        self.faza.setToolTip("Górne czoło bryły. Wielkość zależy od głębokości zwoju i dostępnej ścianki.")
-        self.rowek = QtWidgets.QCheckBox("Rowek za gwintem")
-        self.rowek.setToolTip("Pierścieniowe podcięcie pomiędzy końcem gwintu i dnem otworu ślepego.")
+        self.faza = QtWidgets.QCheckBox(T("Faza wejściowa 45°"))
+        self.faza.setToolTip(T("Górne czoło bryły. Wielkość zależy od głębokości zwoju i dostępnej ścianki."))
+        self.rowek = QtWidgets.QCheckBox(T("Rowek za gwintem"))
+        self.rowek.setToolTip(T("Pierścieniowe podcięcie pomiędzy końcem gwintu i dnem otworu ślepego."))
         self.szerokosc = liczba(1)
         self.luz_rowka = liczba(.1)
         self.luz_rowka.setSingleStep(.05)
         self.szerokosc.setSingleStep(.25)
-        self.etykieta_szerokosci = QtWidgets.QLabel("Szerokość rowka")
-        self.etykieta_luzu = QtWidgets.QLabel("Pod dnem zwoju")
-        self.etykieta_dodatkowa = QtWidgets.QLabel("Średnica otworu")
+        self.etykieta_szerokosci = QtWidgets.QLabel(T("Szerokość rowka"))
+        self.etykieta_luzu = QtWidgets.QLabel(T("Pod dnem zwoju"))
+        self.etykieta_dodatkowa = QtWidgets.QLabel(T("Średnica otworu"))
         self.operacja.setParent(self)
         self.operacja.hide()
         self.wybory = []
@@ -115,7 +116,7 @@ class Panel(QtWidgets.QWidget):
             rzad.setSpacing(4)
             para = []
             for nazwa in nazwy:
-                przycisk = QtWidgets.QPushButton(nazwa)
+                przycisk = QtWidgets.QPushButton(T(nazwa))
                 przycisk.setObjectName("wybor")
                 przycisk.setCheckable(True)
                 przycisk.setAutoExclusive(True)
@@ -133,21 +134,21 @@ class Panel(QtWidgets.QWidget):
         self.zakladki.setSizePolicy(QtWidgets.QSizePolicy.Expanding,QtWidgets.QSizePolicy.Fixed)
         standard = QtWidgets.QWidget()
         standard_form = QtWidgets.QFormLayout(standard)
-        standard_form.addRow("Rodzina", self.rodzina)
-        standard_form.addRow("Rozmiar", self.rozmiar)
-        self.zakladki.addTab(standard, "Standardowe")
+        standard_form.addRow(T("Rodzina"), self.rodzina)
+        standard_form.addRow(T("Rozmiar"), self.rozmiar)
+        self.zakladki.addTab(standard, T("Standardowe"))
         specjalne = QtWidgets.QWidget()
         specjalne_uklad = QtWidgets.QVBoxLayout(specjalne)
         self.grupy, self.wpisy = menu_generatora()
         self.grupy_info, self.wpisy_info = menu_informacyjne()
-        self.pokaz_informacje = QtWidgets.QCheckBox("Także pozycje informacyjne (bez modelowania)")
-        self.pokaz_informacje.setToolTip("Bagnety, butelki i inne połączenia bez gotowego generatora. Nie zmienia parametrów modelu.")
-        self.grupa = QtWidgets.QComboBox()
-        self.grupa.addItem("Wszystkie zastosowania", "")
+        self.pokaz_informacje = QtWidgets.QCheckBox(T("Także pozycje informacyjne (bez modelowania)"))
+        self.pokaz_informacje.setToolTip(T("Bagnety, butelki i inne połączenia bez gotowego generatora. Nie zmienia parametrów modelu."))
+        self.grupa = styl.zwezaj(QtWidgets.QComboBox())
+        self.grupa.addItem(T("Wszystkie zastosowania"), "")
         for klucz, nazwy in self.grupy.items():
-            self.grupa.addItem(nazwy["pl"], klucz)
+            self.grupa.addItem(T(nazwy["pl"]), klucz)
         self.szukaj = QtWidgets.QLineEdit()
-        self.szukaj.setPlaceholderText("Szukaj: PG16, M42, Tr16x4…")
+        self.szukaj.setPlaceholderText(T("Szukaj: PG16, M42, Tr16x4…"))
         self.lista_specjalna = QtWidgets.QListWidget()
         self.lista_specjalna.setFixedHeight(74)
         self.opis_specjalny = QtWidgets.QLabel()
@@ -155,12 +156,12 @@ class Panel(QtWidgets.QWidget):
         self.miniatura = QtWidgets.QLabel()
         self.miniatura.setAlignment(QtCore.Qt.AlignCenter)
         self.miniatura.setMaximumHeight(100)
-        self.miniatura.setToolTip('Zdjęcie poglądowe; nie potwierdza konkretnego rozmiaru ani normy.')
-        self.wybierz_specjalny = QtWidgets.QPushButton("Użyj wybranej pozycji")
+        self.miniatura.setToolTip(T('Zdjęcie poglądowe; nie potwierdza konkretnego rozmiaru ani normy.'))
+        self.wybierz_specjalny = QtWidgets.QPushButton(T("Użyj wybranej pozycji"))
         for pole in (self.pokaz_informacje, self.grupa, self.szukaj, self.lista_specjalna, self.miniatura,
                      self.opis_specjalny, self.wybierz_specjalny):
             specjalne_uklad.addWidget(pole)
-        self.zakladki.addTab(specjalne, "Katalog")
+        self.zakladki.addTab(specjalne, T("Katalog"))
         formularz.addRow(self.zakladki)
         self.pokaz_informacje.toggled.connect(self.zmien_zakres_katalogu)
         self.grupa.currentIndexChanged.connect(self.odswiez_katalog)
@@ -168,14 +169,14 @@ class Panel(QtWidgets.QWidget):
         self.lista_specjalna.itemDoubleClicked.connect(lambda *_: self.uzyj_katalogu())
         self.lista_specjalna.currentRowChanged.connect(self.opis_katalogu)
         self.wybierz_specjalny.clicked.connect(self.uzyj_katalogu)
-        formularz.addRow("Wysokość bryły", self.wysokosc)
-        self.etykieta_dlugosci = QtWidgets.QLabel("Długość gwintu")
+        formularz.addRow(T("Wysokość bryły"), self.wysokosc)
+        self.etykieta_dlugosci = QtWidgets.QLabel(T("Długość gwintu"))
         formularz.addRow(self.etykieta_dlugosci, self.dlugosc)
         formularz.addRow(self.etykieta_doboru,self.dobor)
         formularz.addRow(self.etykieta_scianki,self.scianka)
         formularz.addRow(self.etykieta_procentu,self.procent)
         formularz.addRow(self.etykieta_dodatkowa, self.dodatkowa)
-        self.etykieta_glebokosci = QtWidgets.QLabel("Głębokość otworu")
+        self.etykieta_glebokosci = QtWidgets.QLabel(T("Głębokość otworu"))
         formularz.addRow(self.etykieta_glebokosci, self.glebokosc)
         formularz.addRow(self.faza)
         formularz.addRow(self.rowek)
@@ -184,26 +185,26 @@ class Panel(QtWidgets.QWidget):
         self.odsuniecie = liczba(0,0,100000)
         self.odsuniecie.setDecimals(5)
         self.odsuniecie.setMaximum(1000000)
-        self.strona = lista((("Od końca osi", False), ("Od początku osi", True)))
+        self.strona = lista(((T("Od końca osi"), False), (T("Od początku osi"), True)))
         self.osie = []
         self.baza_polozenia = App.Placement()
         if zaznaczenie:
-            formularz.addRow("Początek", self.strona)
-            formularz.addRow("Odsunięcie", self.odsuniecie)
+            formularz.addRow(T("Początek"), self.strona)
+            formularz.addRow(T("Odsunięcie"), self.odsuniecie)
             self.odsuniecie.valueChanged.connect(self.odswiez)
             self.strona.currentIndexChanged.connect(self.odswiez)
             w = zaznaczenie[3]
             koniec = w.poczatek + w.os*w.dlugosc_mm
             for i, punkt in enumerate((koniec,w.poczatek)):
                 xyz = ", ".join(f"{x:.3f}" for x in punkt)
-                self.strona.setItemData(i, f"XYZ w Body [mm] · {xyz}", QtCore.Qt.ToolTipRole)
-            self.strona.setToolTip("Współrzędne końców w układzie Body są dostępne po rozwinięciu listy.")
+                self.strona.setItemData(i, T("XYZ w Body [mm] · {0}").format(xyz), QtCore.Qt.ToolTipRole)
+            self.strona.setToolTip(T("Współrzędne końców w układzie Body są dostępne po rozwinięciu listy."))
         else:
-            pokaz = sekcja("Położenie Body")
+            pokaz = sekcja(T("Położenie Body"))
             pokaz.setCheckable(True)
             grupa = QtWidgets.QWidget()
             pola = QtWidgets.QFormLayout(grupa)
-            for i,nazwa in enumerate(("X","Y","Z","Obrót Z","Obrót Y","Obrót X")):
+            for i,nazwa in enumerate(("X","Y","Z",T("Obrót Z"),T("Obrót Y"),T("Obrót X"))):
                 limit = 1000000 if i<3 else 360
                 pole = liczba(0,-limit,limit)
                 pole.setDecimals(5)
@@ -211,10 +212,10 @@ class Panel(QtWidgets.QWidget):
                     pole.setSuffix("°")
                 self.osie.append(pole)
                 pola.addRow(nazwa,pole)
-            reset = QtWidgets.QPushButton("Wyzeruj położenie")
+            reset = QtWidgets.QPushButton(T("Wyzeruj położenie"))
             reset.clicked.connect(self.wyzeruj)
             pola.addRow(reset)
-            opis_osi = QtWidgets.QLabel("Względem rodzica Body. Obrót Z–Y–X według konwencji FreeCAD (yaw, pitch, roll).")
+            opis_osi = QtWidgets.QLabel(T("Względem rodzica Body. Obrót Z–Y–X według konwencji FreeCAD (yaw, pitch, roll)."))
             opis_osi.setWordWrap(True)
             pola.addRow(opis_osi)
             pokaz.toggled.connect(grupa.setVisible)
@@ -222,26 +223,26 @@ class Panel(QtWidgets.QWidget):
             formularz.addRow(grupa)
             grupa.hide()
         self.rozszerzone = QtWidgets.QWidget()
-        self.przelacz_rozszerzone = sekcja("Ustawienia i diagnostyka")
+        self.przelacz_rozszerzone = sekcja(T("Ustawienia i diagnostyka"))
         self.przelacz_rozszerzone.setCheckable(True)
         self.przelacz_rozszerzone.setChecked(False)
         self.przelacz_rozszerzone.toggled.connect(self.rozszerzone.setVisible)
         rozszerzone = QtWidgets.QFormLayout(self.rozszerzone)
         self.luz = liczba(0,0,10)
-        self.luz.setToolTip("Luz promieniowy jednej strony. Nie zastępuje tolerancji normowej.")
-        self.cala = QtWidgets.QCheckBox("Gwint na całej długości rury")
+        self.luz.setToolTip(T("Luz promieniowy jednej strony. Nie zastępuje tolerancji normowej."))
+        self.cala = QtWidgets.QCheckBox(T("Gwint na całej długości rury"))
         self.cala.setChecked(True)
         self.cala.toggled.connect(self.odswiez)
         rozszerzone.addRow(self.zapamietaj)
         rozszerzone.addRow(self.cala)
-        self.lewy = QtWidgets.QCheckBox("Lewy")
+        self.lewy = QtWidgets.QCheckBox(T("Lewy"))
         self.reprezentacja = lista((
-            ("Bez zwojów", REPREZENTACJE[0]),
-            ("Ze zwojami", REPREZENTACJE[2])))
+            (T("Bez zwojów"), REPREZENTACJE[0]),
+            (T("Ze zwojami"), REPREZENTACJE[2])))
         self.reprezentacja.setCurrentIndex(1)
-        rozszerzone.addRow("Luz promieniowy", self.luz)
-        rozszerzone.addRow("Kierunek", self.lewy)
-        formularz.addRow("Model", self.reprezentacja)
+        rozszerzone.addRow(T("Luz promieniowy"), self.luz)
+        rozszerzone.addRow(T("Kierunek"), self.lewy)
+        formularz.addRow(T("Model"), self.reprezentacja)
         uklad.addWidget(self.przelacz_rozszerzone)
         uklad.addWidget(self.rozszerzone)
         self.rozszerzone.hide()
@@ -254,8 +255,8 @@ class Panel(QtWidgets.QWidget):
         self.status.setTextFormat(QtCore.Qt.PlainText)
         self.status.setWordWrap(True)
         self.status.setMinimumHeight(34)
-        self.przesun = QtWidgets.QPushButton("Przesuń / obróć myszą")
-        self.przesun.setToolTip("Uruchom uchwyty FreeCAD dla całego Body. Zatwierdź lub anuluj w panelu zadań.")
+        self.przesun = QtWidgets.QPushButton(T("Przesuń / obróć myszą"))
+        self.przesun.setToolTip(T("Uruchom uchwyty FreeCAD dla całego Body. Zatwierdź lub anuluj w panelu zadań."))
         self.przesun.clicked.connect(self.przesun_mysza)
         self.przesun.hide()
         self.kontrola_ruchu = QtCore.QTimer(self)
@@ -268,12 +269,12 @@ class Panel(QtWidgets.QWidget):
         self.postep.setTextVisible(False)
         self.postep.hide()
         glowny.addWidget(self.postep)
-        self.raport = QtWidgets.QPushButton("Sprawdź bieżące ustawienia")
+        self.raport = QtWidgets.QPushButton(T("Sprawdź bieżące ustawienia"))
         rozszerzone.addRow(self.raport)
         self.raport.clicked.connect(self.pokaz_diagnostyke)
         przyciski = QtWidgets.QHBoxLayout()
-        anuluj = QtWidgets.QPushButton("Zamknij panel")
-        self.przycisk = QtWidgets.QPushButton("Utwórz gwint")
+        anuluj = QtWidgets.QPushButton(T("Zamknij panel"))
+        self.przycisk = QtWidgets.QPushButton(T("Utwórz gwint"))
         self.przycisk.setObjectName("utworz")
         przyciski.addWidget(anuluj)
         przyciski.addWidget(self.przycisk)
@@ -327,7 +328,7 @@ class Panel(QtWidgets.QWidget):
                 _,rodzina,nazwa = min(mozliwe)
                 self.rodzina.setCurrentIndex(self.rodzina.findData(rodzina))
                 self.rozmiar.setCurrentText(nazwa)
-            self.przycisk.setText("Gwintuj powierzchnię")
+            self.przycisk.setText(T("Gwintuj powierzchnię"))
             self.odswiez()
 
     def wyzeruj(self):
@@ -353,7 +354,7 @@ class Panel(QtWidgets.QWidget):
         if self.edytowany is not None:
             obecne = sprawdz_body(self.edytowany).Placement
             if (obecne.Base-baza.Base).Length > 1e-8 or not obecne.Rotation.isSame(baza.Rotation,1e-9):
-                raise ValueError("Body przesunięto poza panelem. Ponownie wybierz Edytuj.")
+                raise ValueError(T("Body przesunięto poza panelem. Ponownie wybierz Edytuj."))
         xyz = [wart[i] if wart[i]!=stare[i] else v for i,v in enumerate(baza.Base)]
         obrot = baza.Rotation if wart[3:]==stare[3:] else App.Rotation(*wart[3:])
         return App.Placement(App.Vector(*xyz), obrot)
@@ -365,12 +366,12 @@ class Panel(QtWidgets.QWidget):
         self.stan = stan
         self.opis.show()
         self.opis.setTextFormat(QtCore.Qt.PlainText)
-        self.opis.setText("Edycja · " + obj.Label)
-        self.przycisk.setText("Zapisz zmiany")
+        self.opis.setText(T("Edycja · ") + obj.Label)
+        self.przycisk.setText(T("Zapisz zmiany"))
         self.rodzina.setCurrentIndex(self.rodzina.findData(obj.Rodzina))
         self.rozmiar.setCurrentText(obj.Rozmiar)
         if self.rozmiar.currentText() != obj.Rozmiar:
-            raise ValueError("Nieobsługiwany rozmiar. Użyj zakładki Dane.")
+            raise ValueError(T("Nieobsługiwany rozmiar. Użyj zakładki Dane."))
         if not self.zaznaczenie:
             self.wstaw_polozenie(sprawdz_body(obj))
             self.cala.setChecked(stan["DlugoscGwintu"] == stan["Wysokosc"])
@@ -416,9 +417,9 @@ class Panel(QtWidgets.QWidget):
         self.grupa.blockSignals(True)
         try:
             self.grupa.clear()
-            self.grupa.addItem("Wszystkie zastosowania", "")
+            self.grupa.addItem(T("Wszystkie zastosowania"), "")
             for klucz, nazwy in grupy.items():
-                self.grupa.addItem(nazwy["pl"], klucz)
+                self.grupa.addItem(T(nazwy["pl"]), klucz)
             self.grupa.setCurrentIndex(max(0, self.grupa.findData(poprzednia)))
         finally:
             self.grupa.blockSignals(False)
@@ -430,7 +431,7 @@ class Panel(QtWidgets.QWidget):
         self.widoczne = filtruj(wpisy, self.grupa.currentData(), self.szukaj.text())
         self.lista_specjalna.clear()
         for w in self.widoczne:
-            self.lista_specjalna.addItem(w["nazwa"] + ("" if w["cel"] else " · INFO"))
+            self.lista_specjalna.addItem(T(w["nazwa"]) + ("" if w["cel"] else " · INFO"))
         if self.widoczne:
             self.lista_specjalna.setCurrentRow(0)
         else:
@@ -443,21 +444,21 @@ class Panel(QtWidgets.QWidget):
         self.wybierz_specjalny.setEnabled(bool(w and w["cel"]))
         if hasattr(self, 'przycisk') and self.zakladki.currentIndex()==1:
             self.przycisk.setEnabled(False)
-            self.status.setText('Najpierw użyj wybranej pozycji katalogowej.')
+            self.status.setText(T('Najpierw użyj wybranej pozycji katalogowej.'))
         if w is None:
-            self.opis_specjalny.setText("Brak wyników.")
+            self.opis_specjalny.setText(T("Brak wyników."))
             return
-        uwaga = {"gazy":"Tylko model odniesienia. Bez uszczelnienia i dopuszczenia ciśnieniowego.",
-                 "radio":"Tylko gwint sprzęgający, bez styków RF.",
-                 "auto":"Tylko gwint, bez gniazda sondy.",
-                 "rowery":"Tylko gwint osi. Zweryfikuj skok przed doborem."}
+        uwaga = {"gazy":T("Tylko model odniesienia. Bez uszczelnienia i dopuszczenia ciśnieniowego."),
+                 "radio":T("Tylko gwint sprzęgający, bez styków RF."),
+                 "auto":T("Tylko gwint, bez gniazda sondy."),
+                 "rowery":T("Tylko gwint osi. Zweryfikuj skok przed doborem.")}
         if w["cel"]:
-            self.opis_specjalny.setText(uwaga.get(w["grupa"], f'{w["cel"][1]} · Profil próbny'))
+            self.opis_specjalny.setText(uwaga.get(w["grupa"], T("{0} · Profil próbny").format(w["cel"][1])))
         else:
             self.opis_specjalny.setText(opis_informacyjny(w))
             zrodla = w.get("dane", {}).get("zrodla", [])
             self.opis_specjalny.setToolTip("\n".join(str(z) for z in zrodla))
-            self.status.setText("Pozycja informacyjna. Modelowanie niedostępne.")
+            self.status.setText(T("Pozycja informacyjna. Modelowanie niedostępne."))
         for katalog in (Path(__file__).parent / "grafiki", Path(__file__).parent.parent / "grafiki"):
             for sciezka in ilustracje(w):
                 plik = katalog / sciezka
@@ -513,17 +514,17 @@ class Panel(QtWidgets.QWidget):
     def _opisz_rodzaj(self, wewnetrzny):
         walec, rura = self.wybory[1]
         if wewnetrzny:
-            walec.setText("Otwór ślepy")
-            rura.setText("Tuleja")
-            walec.setToolTip("Walec z gwintowanym otworem ślepym")
-            rura.setToolTip("Tuleja lub nakrętka: gwint na wylot")
+            walec.setText(T("Otwór ślepy"))
+            rura.setText(T("Tuleja"))
+            walec.setToolTip(T("Walec z gwintowanym otworem ślepym"))
+            rura.setToolTip(T("Tuleja lub nakrętka: gwint na wylot"))
         else:
-            walec.setText("Wałek")
-            rura.setText("Rura")
-            walec.setToolTip("Pełny wałek z gwintem zewnętrznym")
-            rura.setToolTip("Rura z gwintem zewnętrznym i otworem na wylot")
+            walec.setText(T("Wałek"))
+            rura.setText(T("Rura"))
+            walec.setToolTip(T("Pełny wałek z gwintem zewnętrznym"))
+            rura.setToolTip(T("Rura z gwintem zewnętrznym i otworem na wylot"))
         if self.zaznaczenie is None and self.edytowany is None:
-            self.opis.setText("Tuleja z gwintem wewnętrznym" if wewnetrzny else "Gwint zewnętrzny · nowa bryła")
+            self.opis.setText(T("Tuleja z gwintem wewnętrznym") if wewnetrzny else T("Gwint zewnętrzny · nowa bryła"))
 
     def zmien_operacje(self, *_):
         op = self.operacja.currentData()
@@ -572,7 +573,7 @@ class Panel(QtWidgets.QWidget):
         self.preferencje.SetFloat(grupa+"Scianka",grubosc)
         self.preferencje.SetFloat(grupa+"Procent",procent)
         self.preferencje.SetFloat(grupa+"Srednica",srednica)
-        self.status.setText("Zapisano dobór dla nowych rur zewnętrznych." if grupa=="Rura" else "Zapisano dobór dla nowych gwintów wewnętrznych.")
+        self.status.setText(T("Zapisano dobór dla nowych rur zewnętrznych.") if grupa=="Rura" else T("Zapisano dobór dla nowych gwintów wewnętrznych."))
 
     def parametry(self):
         op=self.operacja.currentData()
@@ -596,8 +597,8 @@ class Panel(QtWidgets.QWidget):
             self.przycisk.setEnabled(False)
             i = self.lista_specjalna.currentRow()
             w = self.widoczne[i] if 0 <= i < len(self.widoczne) else None
-            self.status.setText("Pozycja informacyjna. Modelowanie niedostępne." if w and not w["cel"]
-                                else "Wybierz pozycję i naciśnij „Użyj wybranej pozycji”.")
+            self.status.setText(T("Pozycja informacyjna. Modelowanie niedostępne.") if w and not w["cel"]
+                                else T("Wybierz pozycję i naciśnij „Użyj wybranej pozycji”."))
             return
         op = self.operacja.currentData()
         self.przekroj.ustaw(self.parametry(), bool(self.zaznaczenie))
@@ -607,8 +608,8 @@ class Panel(QtWidgets.QWidget):
         pelny = pelny or (tuleja and self.cala.isChecked())
         self.etykieta_dlugosci.setVisible(not pelny)
         self.dlugosc.setVisible(not pelny)
-        self.wysokosc.setToolTip("Gwint na całej wysokości. W ustawieniach możesz skrócić gwint." if tuleja else "Gwint na całej wysokości bryły." if pelny else "")
-        self.dlugosc.setToolTip("Gwint obejmuje całą wysokość bryły." if pelny else "")
+        self.wysokosc.setToolTip(T("Gwint na całej wysokości. W ustawieniach możesz skrócić gwint.") if tuleja else T("Gwint na całej wysokości bryły.") if pelny else "")
+        self.dlugosc.setToolTip(T("Gwint obejmuje całą wysokość bryły.") if pelny else "")
         if pelny:
             self.dlugosc.blockSignals(True)
             self.dlugosc.setValue(self.wysokosc.value())
@@ -627,11 +628,11 @@ class Panel(QtWidgets.QWidget):
                 (op=="Otwor slepy" and self.rowek.isChecked(),(self.szerokosc,self.luz_rowka,self.etykieta_szerokosci,self.etykieta_luzu))):
             for pole in pola:
                 pole.setVisible(widoczne)
-        self.etykieta_doboru.setText("Otwór" if op=="Rurka" else "Średnica bryły")
+        self.etykieta_doboru.setText(T("Otwór") if op=="Rurka" else T("Średnica bryły"))
         self.glebokosc.setVisible(op == "Otwor slepy")
         self.etykieta_glebokosci.setVisible(op == "Otwor slepy")
         self.etykieta_dodatkowa.setText(
-            "Średnica otworu" if op == "Rurka" else "Średnica zewnętrzna")
+            T("Średnica otworu") if op == "Rurka" else T("Średnica zewnętrzna"))
         try:
             if self.zaznaczenie:
                 w = self.zaznaczenie[3]
@@ -640,12 +641,10 @@ class Panel(QtWidgets.QWidget):
                 cel = rdzen if w.wewnetrzny else granica
                 start = self.odsuniecie.value() if self.strona.currentData() else w.dlugosc_mm-self.dlugosc.value()-self.odsuniecie.value()
                 self.podglad.setText(
-                    f"Powierzchnia Ø {2*w.promien_mm:.3f} → Ø {cel:.3f} mm\n"
-                    f"Zakres osi {max(0,start):.3f} – {start+self.dlugosc.value():.3f} mm\n"
-                    f"Dostępna długość: {w.dlugosc_mm:.3f} mm · Podziałka: {v.podzialka_mm:.3f} mm")
-                self.status.setText("Dopasowanie tylko przez usunięcie materiału. "
-                    + ("Model bez zwojów." if self.reprezentacja.currentIndex()==0 else
-                       "Zarys próbny. Możliwa kolizja pary gwintów."))
+                    T("Powierzchnia Ø {0:.3f} → Ø {1:.3f} mm\nZakres osi {2:.3f} – {3:.3f} mm\nDostępna długość: {4:.3f} mm · Podziałka: {5:.3f} mm").format(2*w.promien_mm, cel, max(0,start), start+self.dlugosc.value(), w.dlugosc_mm, v.podzialka_mm))
+                self.status.setText(T("Dopasowanie tylko przez usunięcie materiału. ")
+                    + (T("Model bez zwojów.") if self.reprezentacja.currentIndex()==0 else
+                       T("Zarys próbny. Możliwa kolizja pary gwintów.")))
                 self.przycisk.setEnabled(True)
                 return
             w = wymiary(self.rodzina.currentData(), self.rozmiar.currentText())
@@ -654,20 +653,20 @@ class Panel(QtWidgets.QWidget):
                 self.dodatkowa.blockSignals(True)
                 self.dodatkowa.setValue(g.otwor_mm if op=="Rurka" else g.zew_mm)
                 self.dodatkowa.blockSignals(False)
-            fmt=lambda v: f"{v:.3f}".replace(".",",")
-            opis=[f"Bryła Ø {fmt(g.zew_mm)} mm"]
+            fmt=lambda v: przecinek(f"{v:.3f}")
+            opis=[T("Bryła Ø {0} mm").format(fmt(g.zew_mm))]
             if g.otwor_mm:
-                opis[0]+=f"   ·   Otwór Ø {fmt(g.otwor_mm)} mm"
-                opis.append(f"Ścianka pod gwintem   {fmt(g.scianka_mm)} mm")
+                opis[0]+=T("   ·   Otwór Ø {0} mm").format(fmt(g.otwor_mm))
+                opis.append(T("Ścianka pod gwintem   {0} mm").format(fmt(g.scianka_mm)))
             if g.faza_mm:
-                opis.append(f"Faza wejściowa   {fmt(g.faza_mm)} × 45°")
+                opis.append(T("Faza wejściowa   {0} × 45°").format(fmt(g.faza_mm)))
             if g.srednica_rowka_mm:
-                opis.append(f"Rowek Ø {fmt(g.srednica_rowka_mm)} mm   ·   ścianka {fmt((g.zew_mm-g.srednica_rowka_mm)/2)} mm")
+                opis.append(T("Rowek Ø {0} mm   ·   ścianka {1} mm").format(fmt(g.srednica_rowka_mm), fmt((g.zew_mm-g.srednica_rowka_mm)/2)))
             self.podglad.setText("\n".join(opis))
-            stan = ("Uproszczony model bez zwojów."
+            stan = (T("Uproszczony model bez zwojów.")
                 if self.reprezentacja.currentIndex() == 0 else
-                "Zarys próbny. Możliwa kolizja pary G lub Tr." if self.rodzina.currentData() in ("G", "Tr") else
-                "Zarys próbny. Sprawdź pasowanie pary.")
+                T("Zarys próbny. Możliwa kolizja pary G lub Tr.") if self.rodzina.currentData() in ("G", "Tr") else
+                T("Zarys próbny. Sprawdź pasowanie pary."))
             uwaga = ostrzezenie(self.rodzina.currentData(), self.rozmiar.currentText())
             self.status.setText(stan + ("\n" + uwaga if uwaga else ""))
             self.przycisk.setEnabled(True)
@@ -689,21 +688,21 @@ class Panel(QtWidgets.QWidget):
         opis = raport(self.parametry(), self.status.text(), ".".join(App.Version()[:3]), bool(self.zaznaczenie))
 
         if self.zaznaczenie:
-            return opis + f"\n{self.strona.currentText()} · odsunięcie {self.odsuniecie.value():g} mm"
+            return opis + T("\n{0} · odsunięcie {1:g} mm").format(self.strona.currentText(), self.odsuniecie.value())
         return opis + "\nXYZ [mm], ZYX [°] · " + ", ".join(f"{p.value():g}" for p in self.osie)
 
     def pokaz_diagnostyke(self):
         dialog=QtWidgets.QDialog(self)
-        dialog.setWindowTitle("Gwintownik — diagnostyka")
+        dialog.setWindowTitle(T("Gwintownik — diagnostyka"))
         dialog.resize(720,460)
         layout=QtWidgets.QVBoxLayout(dialog)
-        opis=QtWidgets.QLabel("Tylko bieżące ustawienia. Dodatek nie zapisuje historii ani nie wysyła raportu.")
+        opis=QtWidgets.QLabel(T("Tylko bieżące ustawienia. Dodatek nie zapisuje historii ani nie wysyła raportu."))
         opis.setWordWrap(True)
         layout.addWidget(opis)
         log=QtWidgets.QPlainTextEdit(self.raport_biezacy())
         log.setReadOnly(True)
         layout.addWidget(log)
-        kopiuj=QtWidgets.QPushButton("Kopiuj raport")
+        kopiuj=QtWidgets.QPushButton(T("Kopiuj raport"))
         kopiuj.clicked.connect(lambda: QtWidgets.QApplication.clipboard().setText(log.toPlainText()))
         layout.addWidget(kopiuj)
         dialog.exec() if hasattr(dialog,"exec") else dialog.exec_()
@@ -712,24 +711,24 @@ class Panel(QtWidgets.QWidget):
         try:
             body = sprawdz_body(self.edytowany)
             if body.Document != App.ActiveDocument:
-                raise ValueError("Wróć do dokumentu z gwintem.")
+                raise ValueError(T("Wróć do dokumentu z gwintem."))
             gui = Gui.getDocument(body.Document.Name)
             if gui.getInEdit() or Gui.Control.activeDialog():
-                raise ValueError("Najpierw zakończ otwartą operację FreeCAD.")
+                raise ValueError(T("Najpierw zakończ otwartą operację FreeCAD."))
             if self.polozenie() is not None:
-                raise ValueError("Najpierw zapisz zmiany położenia wpisane w panelu.")
+                raise ValueError(T("Najpierw zapisz zmiany położenia wpisane w panelu."))
             if any(k.startswith("Placement") for k,_ in body.ExpressionEngine):
-                raise ValueError("Położenie Body jest sterowane wyrażeniem.")
+                raise ValueError(T("Położenie Body jest sterowane wyrażeniem."))
             Gui.Selection.clearSelection()
             gui.setEdit(body.Name, 1)
             aktywny = gui.getInEdit()
             if not aktywny or aktywny.Object != body:
-                raise RuntimeError("FreeCAD nie uruchomił uchwytów Body.")
+                raise RuntimeError(T("FreeCAD nie uruchomił uchwytów Body."))
             self.kontrola_ruchu.start()
             self.setEnabled(False)
-            self.status.setText("Przeciągnij strzałkę lub łuk. Zatwierdź w zadaniach FreeCAD.")
+            self.status.setText(T("Przeciągnij strzałkę lub łuk. Zatwierdź w zadaniach FreeCAD."))
         except Exception as blad:
-            self.status.setText(f"Przesuwanie · {blad}")
+            self.status.setText(T("Przesuwanie · {0}").format(blad))
 
     def koniec_ruchu(self):
         try:
@@ -738,9 +737,9 @@ class Panel(QtWidgets.QWidget):
             if gui.getInEdit():
                 return
             self.wstaw_polozenie(body)
-            self.status.setText("Położenie Body odczytane. Możesz dalej zmieniać gwint.")
+            self.status.setText(T("Położenie Body odczytane. Możesz dalej zmieniać gwint."))
         except Exception:
-            self.status.setText("Nie odnaleziono Body. Wybierz bryłę ponownie.")
+            self.status.setText(T("Nie odnaleziono Body. Wybierz bryłę ponownie."))
         self.kontrola_ruchu.stop()
         self.setEnabled(True)
 
@@ -750,12 +749,12 @@ class Panel(QtWidgets.QWidget):
         self.wykonuje=True
         self.ostatni_wynik=None
         self.przycisk.setEnabled(False)
-        self.status.setText("Trwa tworzenie geometrii…")
+        self.status.setText(T("Trwa tworzenie geometrii…"))
         self.postep.show()
         self.repaint()
         try:
             if App.ActiveDocument and Gui.activeDocument().getInEdit():
-                raise ValueError("Najpierw zakończ edycję w zadaniach FreeCAD.")
+                raise ValueError(T("Najpierw zakończ edycję w zadaniach FreeCAD."))
             if self.edytowany is not None:
                 obj = zapisz(self.edytowany, self.stan, self.parametry(), self.poczatkowe,
                              self.polozenie(), self.odsuniecie.value(), self.strona.currentData())
@@ -783,14 +782,14 @@ class Panel(QtWidgets.QWidget):
                 if not self.zaznaczenie:
                     self.wstaw_polozenie(sprawdz_body(obj))
                     self.przesun.show()
-                self.przycisk.setText("Zmień gwint")
-            komunikat = ("Utworzono: " if nowy else "Zapisano zmiany · ") + obj.Label
+                self.przycisk.setText(T("Zmień gwint"))
+            komunikat = (T("Utworzono: ") if nowy else T("Zapisano zmiany · ")) + obj.Label
             ostrzezenia = zakoncz(Gui, obj, nowy)
             if not nowy and self.biezaca_operacja and not self.zaznaczenie:
                 try:
                     Gui.getDocument(obj.Document.Name).activeView().fitAll()
                 except Exception as blad:
-                    ostrzezenia.append(f"Widok · {blad}")
+                    ostrzezenia.append(T("Widok · {0}").format(blad))
             self.status.setText("\n".join([komunikat] + ostrzezenia))
         finally:
             self.wykonuje=False
@@ -823,14 +822,14 @@ def _edytuj(panel):
     from threadstudio_panel_otworu import pokaz_panel_otworu
     wybor = Gui.Selection.getSelection()
     if len(wybor) > 1:
-        raise ValueError("Wybierz tylko jeden gwint.")
+        raise ValueError(T("Wybierz tylko jeden gwint."))
     obj = wybor[0] if wybor else getattr(panel, "ostatni_wynik", None)
     if obj is None:
-        raise ValueError("Zaznacz cechę Gwint lub Otwór w drzewie modelu.")
+        raise ValueError(T("Zaznacz cechę Gwint lub Otwór w drzewie modelu."))
     if obj.TypeId == "PartDesign::Body":
         gwinty = [o for o in obj.Group if hasattr(o, "DlugoscGwintu") and hasattr(o, "Rodzina")]
         if len(gwinty) != 1:
-            raise ValueError("Zaznacz konkretną cechę gwintu w drzewie Body.")
+            raise ValueError(T("Zaznacz konkretną cechę gwintu w drzewie Body."))
         obj = gwinty[0]
     if czy_otwor(obj):
         pokaz_panel_otworu(edytowany=obj)
@@ -884,14 +883,14 @@ def _nawigacja(panel):
     pasek.setSpacing(4)
     rodzaj = _rodzaj_panelu(panel)
     przyciski = (
-        ("Gwint wewnętrzny", "wew", "Otwory gwintowane: kliknij punkty na ścianach lub zaznacz szkic z okręgami. "
-                                    "Zaznaczona ściana istniejącego otworu: gwint na niej.", gwint_wewnetrzny),
-        ("Gwint zewnętrzny", "zew", "Zaznaczony wałek: gwint na nim. Bez zaznaczenia: nowa bryła z gwintem.",
+        (T("Gwint wewnętrzny"), "wew", T("Otwory gwintowane: kliknij punkty na ścianach lub zaznacz szkic z okręgami. "
+                                    "Zaznaczona ściana istniejącego otworu: gwint na niej."), gwint_wewnetrzny),
+        (T("Gwint zewnętrzny"), "zew", T("Zaznaczony wałek: gwint na nim. Bez zaznaczenia: nowa bryła z gwintem."),
          gwint_zewnetrzny),
-        ("Edytuj", "", "Zaznacz cechę Gwint lub Otwór w drzewie albo edytuj ostatni wynik.", lambda: _edytuj(panel)),
+        (T("Edytuj"), "", T("Zaznacz cechę Gwint lub Otwór w drzewie albo edytuj ostatni wynik."), lambda: _edytuj(panel)),
     )
     for nazwa, klucz, podpowiedz, dzialanie in przyciski:
-        guzik = QtWidgets.QPushButton(nazwa)
+        guzik = QtWidgets.QPushButton(T(nazwa))
         guzik.setObjectName("wybor")
         guzik.setCheckable(bool(klucz))
         guzik.setChecked(klucz == rodzaj)
@@ -952,31 +951,31 @@ class _Polecenie:
 
 
 class PolecenieWewnetrzny(_Polecenie):
-    nazwa, ikona = "Gwint wewnętrzny", "gwint_wewnetrzny.svg"
-    opis = "Otwory gwintowane w punktach klikniętych na ścianach lub w okręgach szkicu"
+    nazwa, ikona = T("Gwint wewnętrzny"), "gwint_wewnetrzny.svg"
+    opis = T("Otwory gwintowane w punktach klikniętych na ścianach lub w okręgach szkicu")
 
     def Activated(self):
         gwint_wewnetrzny()
 
 
 class PolecenieZewnetrzny(_Polecenie):
-    nazwa, ikona = "Gwint zewnętrzny", "gwint_zewnetrzny.svg"
-    opis = "Gwint na zaznaczonym wałku albo nowa bryła z gwintem"
+    nazwa, ikona = T("Gwint zewnętrzny"), "gwint_zewnetrzny.svg"
+    opis = T("Gwint na zaznaczonym wałku albo nowa bryła z gwintem")
 
     def Activated(self):
         gwint_zewnetrzny()
 
 
 class PolecenieTulei(_Polecenie):
-    nazwa, ikona = "Tuleja z gwintem wewnętrznym", "tuleja.svg"
-    opis = "Nowa bryła: tuleja, nakrętka lub walec z gwintowanym otworem ślepym"
+    nazwa, ikona = T("Tuleja z gwintem wewnętrznym"), "tuleja.svg"
+    opis = T("Nowa bryła: tuleja, nakrętka lub walec z gwintowanym otworem ślepym")
 
     def Activated(self):
         pokaz_panel(wewnetrzny=True)
 
 
 class PolecenieEdycji(_Polecenie):
-    nazwa, opis = "Edytuj gwint", "Wczytaj zaznaczoną cechę Gwint lub Otwór do panelu"
+    nazwa, opis = T("Edytuj gwint"), T("Wczytaj zaznaczoną cechę Gwint lub Otwór do panelu")
 
     def Activated(self):
         try:
@@ -987,7 +986,7 @@ class PolecenieEdycji(_Polecenie):
 
 class PolecenieZaznaczenia(_Polecenie):
     """Zgodność z 0.2: dawne „Gwintuj powierzchnię”, poza menu."""
-    nazwa, opis = "Gwintuj zaznaczoną ścianę", "Gwint na zaznaczonej ścianie walcowej"
+    nazwa, opis = T("Gwintuj zaznaczoną ścianę"), T("Gwint na zaznaczonej ścianie walcowej")
 
     def Activated(self):
         walec = _zaznaczony_walec()

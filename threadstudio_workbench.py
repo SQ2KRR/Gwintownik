@@ -1,13 +1,15 @@
 import FreeCADGui as Gui
 import os
 
+from threadstudio_jezyk import T, dodaj_menu_jezyka
+
 POLECENIA = ("ThreadStudio_GwintWewnetrzny", "ThreadStudio_GwintZewnetrzny",
              "ThreadStudio_Tuleja", "ThreadStudio_Edytuj")
 
 
 class ThreadStudioWorkbench(Gui.Workbench):
     MenuText = "Gwintownik"
-    ToolTip = "Parametryczne gwinty — STUDIO Precision 01"
+    ToolTip = T("Parametryczne gwinty — STUDIO Precision 01")
     Icon = os.path.join(os.path.dirname(__file__), "thread.svg")
 
     def Initialize(self):
@@ -22,6 +24,7 @@ class ThreadStudioWorkbench(Gui.Workbench):
         Gui.addCommand("ThreadStudio_OtworGwintowany", panel.PolecenieWewnetrzny())
         self.appendToolbar("Gwintownik", list(POLECENIA[:2]))
         self.appendMenu("Gwintownik", list(POLECENIA))
+        dodaj_menu_jezyka(self, "Gwintownik")
 
     def Activated(self):
         # Gwint wewnętrzny metodą punktów jest domyślnym startem.

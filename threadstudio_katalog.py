@@ -1,4 +1,5 @@
 """Lokalny indeks biblioteki; pozycja referencyjna nie jest generatorem."""
+from threadstudio_jezyk import T, przecinek
 import json
 import re
 import unicodedata
@@ -83,7 +84,7 @@ def _wpisy_rodzin(napedowy):
 def filtruj(wpisy, grupa="", tekst=""):
     q = normalizuj(tekst)
     return [w for w in wpisy if (not grupa or w["grupa"]==grupa)
-            and q in normalizuj(w["nazwa"]+" "+w["szukaj"]+" "+w["grupa"])]
+            and q in normalizuj(w["nazwa"]+" "+T(w["nazwa"])+" "+w["szukaj"]+" "+w["grupa"])]
 
 
 def menu_generatora() -> tuple[dict, list]:
@@ -108,8 +109,8 @@ def menu_generatora() -> tuple[dict, list]:
         ("gazy","Manometr 111.10 / 111.12","G","G 1/4","gazy WIKA manometr G ¼ B"),
         ("foto","S-mount","M","M12x0.5","kamera fotografia obiektyw S mount")])
     for grupa,opis,rodzina,n,aliasy in zastosowania:
-        oznaczenie = "M12×1,75" if n=="M12" else n.replace("x","×").replace(".",",")
-        menu.append(dict(id=grupa+"."+n,nazwa=opis+" · "+oznaczenie,grupa=grupa,
+        oznaczenie = przecinek("M12×1.75") if n=="M12" else przecinek(n.replace("x","×"))
+        menu.append(dict(id=grupa+"."+n,nazwa=T(opis)+" · "+oznaczenie,grupa=grupa,
                          szukaj=aliasy,cel=(rodzina,n),status="profil_przyblizony",
                          grafika="kategorie/"+("elektro" if grupa=="radio" else grupa)+".svg"))
     aktywne = {w["grupa"] for w in menu}
@@ -170,18 +171,18 @@ def menu_informacyjne():
 
 def opis_informacyjny(wpis):
     dane = wpis.get("dane", {})
-    pola = (("odleglosc_rejestrowa_mm", "Odległość rejestrowa", "mm"),
-            ("srednica_przeswitu_mm", "Prześwit", "mm"),
-            ("rozmiar_nominalny_mm", "Rozmiar nominalny", "mm"),
-            ("podzialka_mm", "Podziałka", "mm"),
-            ("wysokosc_szyjki_mm", "Wysokość szyjki", "mm"),
-            ("liczba_zaczepow", "Zaczepy", ""),
-            ("kat_montazu_deg", "Obrót montażowy", "°"),
-            ("zakres_deg", "Zakres kątowy", "°"))
-    linie = ["Informacje — bez generatora."]
+    pola = (("odleglosc_rejestrowa_mm", T("Odległość rejestrowa"), "mm"),
+            ("srednica_przeswitu_mm", T("Prześwit"), "mm"),
+            ("rozmiar_nominalny_mm", T("Rozmiar nominalny"), "mm"),
+            ("podzialka_mm", T("Podziałka"), "mm"),
+            ("wysokosc_szyjki_mm", T("Wysokość szyjki"), "mm"),
+            ("liczba_zaczepow", T("Zaczepy"), ""),
+            ("kat_montazu_deg", T("Obrót montażowy"), "°"),
+            ("zakres_deg", T("Zakres kątowy"), "°"))
+    linie = [T("Informacje — bez generatora.")]
     for klucz, etykieta, jednostka in pola:
         wartosc = dane.get(klucz)
         if wartosc is not None:
             linie.append(f"{etykieta}: {wartosc:g} {jednostka}".strip())
-    linie.append(dane.get("pewnosc", "Brak potwierdzonego kompletnego profilu."))
+    linie.append(T(dane.get("pewnosc", "Brak potwierdzonego kompletnego profilu.")))
     return "\n".join(linie)

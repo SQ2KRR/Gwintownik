@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik 0.7
+# Gwintownik 0.8
 
 [Polski](README.md) · **English** · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Choose a thread from the catalogue and the add-on creates it as a new body or on
 
 | Version | Status | Requires | Licence |
 |:---:|:---:|:---:|:---:|
-| 0.7 | in development | FreeCAD 26.3 | [MIT](LICENSE) |
+| 0.8 | in development | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Download version 0.7](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-0.7.zip)
+### [⬇ Download version 0.8](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-0.8.zip)
 
 <table>
 <tr>
@@ -43,10 +43,10 @@ Choose a thread from the catalogue and the add-on creates it as a new body or on
 
 ## First steps
 
-1. Open a model with a solid. The panel opens on the **Gwint wewnętrzny** (internal thread) tab.
+1. Open a model with a solid. The panel opens on the **Internal thread** tab.
 2. Click the hole position on a face, or select a sketch with circles.
-3. Choose the family, size and model. For 3D printing use the **Ze zwojami FDM** (FDM thread) model.
-4. Press **Utwórz otwór** (create hole). Print a small sample and try it with a screw before printing the whole part.
+3. Choose the family, size and model. For 3D printing use the **With turns · clearance for FDM printing** model.
+4. Press **Create hole**. Print a small sample and try it with a screw before printing the whole part.
 
 ## Before you use it
 

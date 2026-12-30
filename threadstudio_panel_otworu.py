@@ -1,4 +1,5 @@
 """Panel otworu gwintowanego. Ten sam dok, styl i kolejność co panel gwintu."""
+from threadstudio_jezyk import T, przecinek
 import FreeCAD as App
 import FreeCADGui as Gui
 try:
@@ -21,30 +22,30 @@ from threadstudio_otwor import (
     utworz_otwor, zapisz_otwor, parametry, wskazanie, podstawa, sprawdz_zrodlo, czy_otwor
 )
 
-CZEKAM = "Kliknij LPM na ścianie bryły w widoku 3D albo zaznacz w drzewie szkic z okręgami."
+CZEKAM = T("Kliknij LPM na ścianie bryły w widoku 3D albo zaznacz w drzewie szkic z okręgami.")
 NAZWY_MODELI = {
     "Ze zwojami": "Ze zwojami",
-    "Ze zwojami FDM": "Ze zwojami · luz pod druk FDM",
-    "Pod gwintownik": "Pod gwintownik (Ø d−P)",
-    "Pod wkręt w tworzywo": "Pod wkręt w tworzywo (≈ 0,85 d)",
-    "Wkładka termiczna": "Wkładka termiczna (ruthex)",
-    "Gniazdo nakrętki": "Gniazdo nakrętki ISO 4032",
+    "Ze zwojami FDM": T("Ze zwojami · luz pod druk FDM"),
+    "Pod gwintownik": T("Pod gwintownik (Ø d−P)"),
+    "Pod wkręt w tworzywo": T("Pod wkręt w tworzywo (≈ 0,85 d)"),
+    "Wkładka termiczna": T("Wkładka termiczna (ruthex)"),
+    "Gniazdo nakrętki": T("Gniazdo nakrętki ISO 4032"),
 }
 PODPOWIEDZI_MODELI = {
-    "Ze zwojami": "Zwoje w modelu, bez luzu. Do druku żywicą lub obróbki.",
-    "Ze zwojami FDM": "Zwoje z luzem 0,1–0,15 mm na stronę; druk FDM zwęża otwory.",
-    "Pod gwintownik": "Gładki otwór d−P; gwint nacinasz po wydruku lub wierceniu.",
-    "Pod wkręt w tworzywo": "Śruba metryczna wkręcana prosto w wydruk. Wartość orientacyjna, zrób próbkę.",
-    "Wkładka termiczna": "Otwór pod wkładkę wtapianą lutownicą. Wymiary ruthex M2–M6.",
-    "Gniazdo nakrętki": "Sześciokąt od czoła z luzem 0,15 mm i otwór przejściowy ISO 273.",
+    "Ze zwojami": T("Zwoje w modelu, bez luzu. Do druku żywicą lub obróbki."),
+    "Ze zwojami FDM": T("Zwoje z luzem 0,1–0,15 mm na stronę; druk FDM zwęża otwory."),
+    "Pod gwintownik": T("Gładki otwór d−P; gwint nacinasz po wydruku lub wierceniu."),
+    "Pod wkręt w tworzywo": T("Śruba metryczna wkręcana prosto w wydruk. Wartość orientacyjna, zrób próbkę."),
+    "Wkładka termiczna": T("Otwór pod wkładkę wtapianą lutownicą. Wymiary ruthex M2–M6."),
+    "Gniazdo nakrętki": T("Sześciokąt od czoła z luzem 0,15 mm i otwór przejściowy ISO 273."),
 }
 STATUS_MODELI = {
-    "Ze zwojami": "Zarys próbny. Sprawdź pasowanie ze śrubą.",
-    "Ze zwojami FDM": "Zarys próbny z luzem FDM. Wydrukuj próbkę przed serią.",
-    "Pod gwintownik": "Gładki otwór pod gwintownik.",
-    "Pod wkręt w tworzywo": "Średnica orientacyjna; zależy od tworzywa i ścianek.",
-    "Wkładka termiczna": "Wymiary wkładek ruthex. Inny producent: sprawdź kartę.",
-    "Gniazdo nakrętki": "Nakrętkę wsuwasz od czoła; płaska ścianka wzdłuż osi U.",
+    "Ze zwojami": T("Zarys próbny. Sprawdź pasowanie ze śrubą."),
+    "Ze zwojami FDM": T("Zarys próbny z luzem FDM. Wydrukuj próbkę przed serią."),
+    "Pod gwintownik": T("Gładki otwór pod gwintownik."),
+    "Pod wkręt w tworzywo": T("Średnica orientacyjna; zależy od tworzywa i ścianek."),
+    "Wkładka termiczna": T("Wymiary wkładek ruthex. Inny producent: sprawdź kartę."),
+    "Gniazdo nakrętki": T("Nakrętkę wsuwasz od czoła; płaska ścianka wzdłuż osi U."),
 }
 
 
@@ -53,8 +54,8 @@ def _nowa_tuleja():
     pokaz_panel(wewnetrzny=True)
 
 
-PODPOWIEDZ = ("LPM: dodaj punkt · przeciągnij czerwony punkt, aby go przesunąć · "
-              "klik w punkt bez ruchu: usuń · krawędź okręgu: jego środek")
+PODPOWIEDZ = (T("LPM: dodaj punkt · przeciągnij czerwony punkt, aby go przesunąć · "
+              "klik w punkt bez ruchu: usuń · krawędź okręgu: jego środek"))
 
 
 def _obiekt_z_info(info):
@@ -63,7 +64,7 @@ def _obiekt_z_info(info):
     if obj is not None and obj.TypeId == "PartDesign::Body":
         obj = podstawa(obj)
     if obj is None or not info.get("Component"):
-        raise ValueError("Kliknij ścianę bryły w Body Part Design.")
+        raise ValueError(T("Kliknij ścianę bryły w Body Part Design."))
     return obj, info["Component"]
 
 
@@ -148,7 +149,7 @@ def _widok_3d():
     dokument = Gui.activeDocument()
     widok = dokument.activeView() if dokument else None
     if widok is None or not hasattr(widok, "addEventCallbackPivy"):
-        raise ValueError("Przejdź do widoku 3D dokumentu z bryłą.")
+        raise ValueError(T("Przejdź do widoku 3D dokumentu z bryłą."))
     return widok
 
 
@@ -167,11 +168,11 @@ def _opis_wskazania(wsk):
         return wsk.opis
     if wsk.szkic is not None:
         ile = len(surowe_polozenia(wsk))
-        return f"Szkic {wsk.szkic.Label} · otwory: {ile}"
+        return T("Szkic {0} · otwory: {1}").format(wsk.szkic.Label, ile)
     if len(wsk.polozenia) == 1:
         xyz = ", ".join(f"{x:.2f}" for x in wsk.polozenia[0].Base)
-        return f"Punkt na ścianie · {xyz}"
-    return f"Punkty na ścianach: {len(wsk.polozenia)}"
+        return T("Punkt na ścianie · {0}").format(xyz)
+    return T("Punkty na ścianach: {0}").format(len(wsk.polozenia))
 
 
 class PanelOtworu(QtWidgets.QWidget):
@@ -205,7 +206,7 @@ class PanelOtworu(QtWidgets.QWidget):
         glowny = QtWidgets.QVBoxLayout(self)
         glowny.setContentsMargins(12, 8, 12, 10)
         glowny.setSpacing(7)
-        self.naglowek = QtWidgets.QLabel("Otwór gwintowany")
+        self.naglowek = QtWidgets.QLabel(T("Otwór gwintowany"))
         self.naglowek.setObjectName("naglowek")
         glowny.addWidget(self.naglowek)
         glowny.addWidget(self._przewijanie(), 1)
@@ -216,7 +217,7 @@ class PanelOtworu(QtWidgets.QWidget):
         przewijanie = QtWidgets.QScrollArea()
         przewijanie.setFrameShape(QtWidgets.QFrame.NoFrame)
         przewijanie.setWidgetResizable(True)
-        przewijanie.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
+        przewijanie.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAsNeeded)
         tresc = QtWidgets.QWidget()
         przewijanie.setWidget(tresc)
         uklad = QtWidgets.QVBoxLayout(tresc)
@@ -243,11 +244,11 @@ class PanelOtworu(QtWidgets.QWidget):
         self.opis_zrodla.setWordWrap(True)
         self.opis_zrodla.setTextFormat(QtCore.Qt.PlainText)
         rzad = QtWidgets.QHBoxLayout()
-        self.wskaz = QtWidgets.QPushButton("Zmień punkty")
-        self.wskaz.setToolTip("LPM na ścianie dodaje punkt, LPM na czerwonym punkcie go usuwa.")
-        self.cofnij = QtWidgets.QPushButton("Cofnij punkt")
-        self.edytuj_szkic = QtWidgets.QPushButton("Edytuj szkic")
-        self.edytuj_szkic.setToolTip("Przesuń okrąg w szkicu; otwór podąży za nim.")
+        self.wskaz = QtWidgets.QPushButton(T("Zmień punkty"))
+        self.wskaz.setToolTip(T("LPM na ścianie dodaje punkt, LPM na czerwonym punkcie go usuwa."))
+        self.cofnij = QtWidgets.QPushButton(T("Cofnij punkt"))
+        self.edytuj_szkic = QtWidgets.QPushButton(T("Edytuj szkic"))
+        self.edytuj_szkic.setToolTip(T("Przesuń okrąg w szkicu; otwór podąży za nim."))
         for przycisk in (self.wskaz, self.cofnij, self.edytuj_szkic):
             rzad.addWidget(przycisk)
         uklad.addWidget(self.opis_zrodla)
@@ -259,36 +260,36 @@ class PanelOtworu(QtWidgets.QWidget):
         self.typy[1].setChecked(True)
         f.addRow(pasek)
         self.rodzina = styl.lista(NAZWY_RODZIN)
-        self.rozmiar = QtWidgets.QComboBox()
-        f.addRow("Rodzina", self.rodzina)
-        f.addRow("Rozmiar", self.rozmiar)
+        self.rozmiar = styl.zwezaj(QtWidgets.QComboBox())
+        f.addRow(T("Rodzina"), self.rodzina)
+        f.addRow(T("Rozmiar"), self.rozmiar)
         self.model = styl.lista([(NAZWY_MODELI[m], m) for m in MODELE])
         for i, m in enumerate(MODELE):
             self.model.setItemData(i, PODPOWIEDZI_MODELI[m], QtCore.Qt.ToolTipRole)
-        f.addRow("Model", self.model)
-        self.na_wylot = QtWidgets.QCheckBox("Gwint na całej grubości")
+        f.addRow(T("Model"), self.model)
+        self.na_wylot = QtWidgets.QCheckBox(T("Gwint na całej grubości"))
         self.na_wylot.setChecked(True)
         f.addRow(self.na_wylot)
         self.dlugosc, self.glebokosc = styl.liczba(9), styl.liczba(12)
-        self.et_dlugosci = QtWidgets.QLabel("Długość gwintu")
-        self.et_glebokosci = QtWidgets.QLabel("Głębokość otworu")
+        self.et_dlugosci = QtWidgets.QLabel(T("Długość gwintu"))
+        self.et_glebokosci = QtWidgets.QLabel(T("Głębokość otworu"))
         f.addRow(self.et_dlugosci, self.dlugosc)
         f.addRow(self.et_glebokosci, self.glebokosc)
         self.dno = styl.lista(((DNA[0], DNA[0]), (DNA[1], DNA[1])))
-        self.et_dna = QtWidgets.QLabel("Dno")
+        self.et_dna = QtWidgets.QLabel(T("Dno"))
         f.addRow(self.et_dna, self.dno)
         self._wykonczenie(f)
 
     def _wykonczenie(self, f):
-        self.faza = QtWidgets.QCheckBox("Faza wejściowa 45°")
+        self.faza = QtWidgets.QCheckBox(T("Faza wejściowa 45°"))
         self.faza.setChecked(True)
-        self.faza.setToolTip("Pogłębienie 90° do ok. 1,05 średnicy gwintu.")
-        self.podciecie = QtWidgets.QCheckBox("Podcięcie za gwintem")
-        self.podciecie.setToolTip("Pierścieniowy rowek między końcem gwintu a dnem otworu.")
+        self.faza.setToolTip(T("Pogłębienie 90° do ok. 1,05 średnicy gwintu."))
+        self.podciecie = QtWidgets.QCheckBox(T("Podcięcie za gwintem"))
+        self.podciecie.setToolTip(T("Pierścieniowy rowek między końcem gwintu a dnem otworu."))
         self.szerokosc, self.luz_podciecia = styl.liczba(1), styl.liczba(.1, .01, 2)
         self.luz_podciecia.setSingleStep(.05)
-        self.et_szerokosci = QtWidgets.QLabel("Szerokość podcięcia")
-        self.et_luzu = QtWidgets.QLabel("Pod dnem zwoju")
+        self.et_szerokosci = QtWidgets.QLabel(T("Szerokość podcięcia"))
+        self.et_luzu = QtWidgets.QLabel(T("Pod dnem zwoju"))
         f.addRow(self.faza)
         f.addRow(self.podciecie)
         f.addRow(self.et_szerokosci, self.szerokosc)
@@ -304,27 +305,27 @@ class PanelOtworu(QtWidgets.QWidget):
         return przelacznik, QtWidgets.QFormLayout(zawartosc)
 
     def _sekcja_polozenia(self, uklad):
-        self.przelacznik_polozenia, f = self._sekcja(uklad, "Korekta położenia")
+        self.przelacznik_polozenia, f = self._sekcja(uklad, T("Korekta położenia"))
         self.du, self.dv = styl.liczba(0, -10000, 10000), styl.liczba(0, -10000, 10000)
         for pole in (self.du, self.dv):
             pole.setSingleStep(.5)
-        self.et_u, self.et_v = QtWidgets.QLabel("Wzdłuż U"), QtWidgets.QLabel("Wzdłuż V")
+        self.et_u, self.et_v = QtWidgets.QLabel(T("Wzdłuż U")), QtWidgets.QLabel(T("Wzdłuż V"))
         f.addRow(self.et_u, self.du)
         f.addRow(self.et_v, self.dv)
-        uwaga = QtWidgets.QLabel("Przesunięcie w płaszczyźnie ściany, w osiach Body. "
-                                 "Przy szkicu możesz też przesunąć sam okrąg.")
+        uwaga = QtWidgets.QLabel(T("Przesunięcie w płaszczyźnie ściany, w osiach Body. "
+                                 "Przy szkicu możesz też przesunąć sam okrąg."))
         uwaga.setWordWrap(True)
         f.addRow(uwaga)
 
     def _sekcja_ustawien(self, uklad):
-        _, f = self._sekcja(uklad, "Ustawienia")
+        _, f = self._sekcja(uklad, T("Ustawienia"))
         self.luz = styl.liczba(0, 0, 10)
-        self.luz.setToolTip("Luz promieniowy jednej strony. Nie zastępuje tolerancji normowej.")
-        self.lewy = QtWidgets.QCheckBox("Lewy")
-        f.addRow("Luz promieniowy", self.luz)
-        f.addRow("Kierunek", self.lewy)
-        tuleja = QtWidgets.QPushButton("Tuleja lub nakrętka jako nowa bryła")
-        tuleja.setToolTip("Osobna bryła z gwintem wewnętrznym, bez wskazywania ściany.")
+        self.luz.setToolTip(T("Luz promieniowy jednej strony. Nie zastępuje tolerancji normowej."))
+        self.lewy = QtWidgets.QCheckBox(T("Lewy"))
+        f.addRow(T("Luz promieniowy"), self.luz)
+        f.addRow(T("Kierunek"), self.lewy)
+        tuleja = QtWidgets.QPushButton(T("Tuleja lub nakrętka jako nowa bryła"))
+        tuleja.setToolTip(T("Osobna bryła z gwintem wewnętrznym, bez wskazywania ściany."))
         tuleja.clicked.connect(_nowa_tuleja)
         f.addRow(tuleja)
 
@@ -338,9 +339,9 @@ class PanelOtworu(QtWidgets.QWidget):
         self.postep.setTextVisible(False)
         self.postep.hide()
         rzad = QtWidgets.QHBoxLayout()
-        zamknij = QtWidgets.QPushButton("Zamknij panel")
+        zamknij = QtWidgets.QPushButton(T("Zamknij panel"))
         zamknij.clicked.connect(self.zamknij)
-        self.przycisk = QtWidgets.QPushButton("Utwórz otwór")
+        self.przycisk = QtWidgets.QPushButton(T("Utwórz otwór"))
         self.przycisk.setObjectName("utworz")
         self.przycisk.clicked.connect(self.utworz)
         rzad.addWidget(zamknij)
@@ -455,7 +456,7 @@ class PanelOtworu(QtWidgets.QWidget):
         self._przyciski_wskazywania()
 
     def _przyciski_wskazywania(self):
-        self.wskaz.setText("Zakończ wskazywanie" if self.wskazuje else "Zmień punkty")
+        self.wskaz.setText(T("Zakończ wskazywanie") if self.wskazuje else T("Zmień punkty"))
         self.cofnij.setVisible(self.wskazuje)
         self.cofnij.setEnabled(bool(self.punkty))
         wsk = self._wskazanie()
@@ -528,7 +529,7 @@ class PanelOtworu(QtWidgets.QWidget):
             # Ruch myszy nie może przerywać pracy w widoku, ale błąd nie może zniknąć bez śladu.
             if str(blad) != self._ostatni_blad_ruchu:
                 self._ostatni_blad_ruchu = str(blad)
-                App.Console.PrintWarning(f"Gwintownik · ruch myszy: {blad}\n")
+                App.Console.PrintWarning(T("Gwintownik · ruch myszy: {0}\n").format(blad))
 
     def _wcisniecie(self, info, pozycja):
         """True = zdarzenie nasze. Chwytamy punkt; w trybie dodawania stawiamy nowy."""
@@ -561,8 +562,8 @@ class PanelOtworu(QtWidgets.QWidget):
         lokalny = przyciagnij(gp.inverse().multVec(trafienie), os, 1.0 if shift else 0.1)
         self.punkty[self.przeciagany] = uklad(lokalny, os)
         self.przesunieto = True
-        xyz = ", ".join(f"{x:.2f}".replace(".", ",") for x in lokalny)
-        self.status.setText(f"Przesuwanie · {xyz} · Shift: skok 1 mm")
+        xyz = ", ".join(przecinek(f"{x:.2f}") for x in lokalny)
+        self.status.setText(T("Przesuwanie · {0} · Shift: skok 1 mm").format(xyz))
         _STAN["znaczniki"].pokaz_punkty([p for p, _ in self._punkty_z_osiami()])
         _STAN["znaczniki"].pokaz_kursor(None)
 
@@ -596,11 +597,11 @@ class PanelOtworu(QtWidgets.QWidget):
 
     def _dodaj(self, info):
         if not info:
-            raise ValueError("Kliknij na bryle. Obrót i przesuwanie widoku działają jak zwykle.")
+            raise ValueError(T("Kliknij na bryle. Obrót i przesuwanie widoku działają jak zwykle."))
         obj, nazwa = _obiekt_z_info(info)
         nowy = z_elementu(obj, nazwa, App.Vector(info["x"], info["y"], info["z"]))
         if self.punkty and nowy.body is not self.body_punktow:
-            raise ValueError("Wszystkie punkty jednego otworu muszą leżeć w tym samym Body.")
+            raise ValueError(T("Wszystkie punkty jednego otworu muszą leżeć w tym samym Body."))
         if not self.punkty:
             self.body_punktow, self.obiekt_punktow = nowy.body, nowy.obiekt
             self.srednica_punktow = nowy.srednica_mm
@@ -643,7 +644,7 @@ class PanelOtworu(QtWidgets.QWidget):
         if self.edytowany is not None:
             self.nowe_wskazanie = wsk
             if wsk is not None:
-                self.status.setText("Nowe położenie. Naciśnij „Zapisz zmiany”.")
+                self.status.setText(T("Nowe położenie. Naciśnij „Zapisz zmiany”."))
         else:
             self.wsk = wsk
             if wsk is not None and pierwszy:
@@ -673,7 +674,7 @@ class PanelOtworu(QtWidgets.QWidget):
         szkic = self._wskazanie().szkic
         if szkic is not None:
             Gui.getDocument(szkic.Document.Name).setEdit(szkic.Name)
-            self.status.setText("Po zamknięciu szkicu naciśnij „Zmień otwór”, aby odświeżyć podgląd.")
+            self.status.setText(T("Po zamknięciu szkicu naciśnij „Zmień otwór”, aby odświeżyć podgląd."))
 
     # ── podgląd ─────────────────────────────────────────────────
 
@@ -712,15 +713,15 @@ class PanelOtworu(QtWidgets.QWidget):
         os = (os_szkicu(wsk.szkic) if wsk.szkic is not None
               else wsk.polozenia[0].Rotation.multVec(App.Vector(0, 0, 1)))
         _, _, nazwa_u, nazwa_v = osie_sciany(os)
-        self.et_u.setText(f"Wzdłuż {nazwa_u}")
-        self.et_v.setText(f"Wzdłuż {nazwa_v}")
+        self.et_u.setText(T("Wzdłuż {0}").format(nazwa_u))
+        self.et_v.setText(T("Wzdłuż {0}").format(nazwa_v))
 
     def _srodki(self, lista):
         if len(lista) == 1:
-            xyz = ", ".join(f"{x:.2f}".replace(".", ",") for x in lista[0].punkt)
-            return f"\nŚrodek w Body   {xyz}   ·   materiał {lista[0].grubosc_mm:.2f} mm"
+            xyz = ", ".join(przecinek(f"{x:.2f}") for x in lista[0].punkt)
+            return T("\nŚrodek w Body   {0}   ·   materiał {1:.2f} mm").format(xyz, lista[0].grubosc_mm)
         najmniej = min(s.grubosc_mm for s in lista)
-        return f"\nOtworów: {len(lista)}   ·   najcieńszy materiał {najmniej:.2f} mm"
+        return T("\nOtworów: {0}   ·   najcieńszy materiał {1:.2f} mm").format(len(lista), najmniej)
 
     def odswiez(self, *_):
         if self.wykonuje:
@@ -781,8 +782,8 @@ class PanelOtworu(QtWidgets.QWidget):
 
     def _wczytaj(self, obj):
         self.wsk = wskazanie(obj)
-        self.naglowek.setText("Edycja · " + obj.Label)
-        self.przycisk.setText("Zapisz zmiany")
+        self.naglowek.setText(T("Edycja · ") + obj.Label)
+        self.przycisk.setText(T("Zapisz zmiany"))
         self._ustaw(parametry(obj))
         self.du.setValue(obj.PrzesuniecieU.Value)
         self.dv.setValue(obj.PrzesuniecieV.Value)
@@ -803,7 +804,7 @@ class PanelOtworu(QtWidgets.QWidget):
             return
         self.wykonuje = True
         self.przycisk.setEnabled(False)
-        self.status.setText("Trwa wycinanie otworu…")
+        self.status.setText(T("Trwa wycinanie otworu…"))
         self.postep.show()
         self.repaint()
         try:
@@ -818,10 +819,10 @@ class PanelOtworu(QtWidgets.QWidget):
             self.przycisk.setEnabled(True)
 
     def _po_zapisie(self, obj):
-        komunikat = ("Utworzono: " if self.edytowany is None else "Zapisano zmiany · ") + obj.Label
+        komunikat = (T("Utworzono: ") if self.edytowany is None else T("Zapisano zmiany · ")) + obj.Label
         self.edytowany = self.ostatni_wynik = obj
         self.wsk, self.nowe_wskazanie = wskazanie(obj), None
-        self.przycisk.setText("Zmień otwór")
+        self.przycisk.setText(T("Zmień otwór"))
         self.punkty = []
         self.zakoncz_wskazywanie()
         self._odswiez_znaczniki()

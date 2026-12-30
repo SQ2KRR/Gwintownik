@@ -1,7 +1,10 @@
-# Gwintownik 0.7
+# Gwintownik 0.8
 Skopiuj katalog Gwintownik z archiwum instalacyjnego do folderu Mod użytkownika FreeCAD. Uruchom ponownie FreeCAD i wybierz Gwintownik. Pracuj na kopiach dokumentów.
 
 Dostępne są 43 rozmiary M/MF, 10 G, 10 PG i 73 Tr. Tryb uproszczony tworzy gładką bryłę z metadanymi. Fizyczne zarysy są próbne. Przy zerowej kompensacji pary G i Tr wykazują kolizje w przekroju. Żadna rodzina nie ma potwierdzonego pasowania ani pełnej zgodności normowej.
+
+## Język
+Panel, polecenia i komunikaty są po polsku, angielsku i rosyjsku. Dodatek bierze język z ustawień FreeCAD; w innych językach pokazuje angielski. Stały wybór: menu Gwintownik → Język / Language, potem ponowne uruchomienie FreeCAD. Nazwy właściwości w zakładce Dane zostają po polsku, bo są zapisane w dokumentach.
 
 ## Zmiana gwintu w tej samej operacji
 Po pierwszym utworzeniu przycisk zmienia się na „Zmień gwint”. Zmieniaj rozmiar, rodzinę i wymiary w tym samym formularzu. Kolejne zatwierdzenia aktualizują tę samą cechę. „Nowa bryła” rozpoczyna niezależny element. Po ponownym otwarciu panelu zaznacz wcześniejszy gwint w drzewie i użyj „Edytuj”.

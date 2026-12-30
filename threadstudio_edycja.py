@@ -1,4 +1,5 @@
 """Edycja istniejącej cechy bez zastępowania jej w historii Body."""
+from threadstudio_jezyk import T
 import FreeCAD as App
 from threadstudio_body import sprawdz_body
 from threadstudio_powierzchnia import dodaj_zakres
@@ -9,15 +10,15 @@ from threadstudio_wymiary import Parametry, REPREZENTACJE, rozwiaz
 
 def zrodlo_edycji(obj):
     if obj is None or obj.Document != App.ActiveDocument:
-        raise ValueError("Wybierz gwint w aktywnym dokumencie.")
+        raise ValueError(T("Wybierz gwint w aktywnym dokumencie."))
     proxy = getattr(obj, "Proxy", None)
     if isinstance(proxy, CechaNaWalcu):
         return (obj.getParentGeoFeatureGroup(), obj.Zrodlo, obj.Powierzchnia,
                 rozpoznaj(obj.Zrodlo, obj.Powierzchnia))
     if not isinstance(proxy, CechaGwintu):
-        raise ValueError("Zaznacz cechę Gwint w drzewie modelu.")
+        raise ValueError(T("Zaznacz cechę Gwint w drzewie modelu."))
     if obj.Reprezentacja == REPREZENTACJE[1]:
-        raise ValueError("Starszy profil M. Edytuj go w zakładce Dane, aby zachować geometrię.")
+        raise ValueError(T("Starszy profil M. Edytuj go w zakładce Dane, aby zachować geometrię."))
     return None
 
 
@@ -43,7 +44,7 @@ def wartosci(obj) -> dict:
 def zapisz(obj, stan: dict, p: Parametry, poczatkowe: Parametry, polozenie=None, odsuniecie=0.0, od_poczatku=False):
     wybor = zrodlo_edycji(obj)
     if wartosci(obj) != stan:
-        raise ValueError("Parametry zmieniły się poza panelem. Ponownie wybierz Edytuj.")
+        raise ValueError(T("Parametry zmieniły się poza panelem. Ponownie wybierz Edytuj."))
     nowe = dict(Rodzina=p.rodzina, Rozmiar=p.rozmiar, DlugoscGwintu=p.dlugosc_mm,
                 LuzPromieniowy=p.luz_promieniowy_mm, Lewy=p.lewy)
     if wybor:
@@ -67,14 +68,14 @@ def zapisz(obj, stan: dict, p: Parametry, poczatkowe: Parametry, polozenie=None,
     zmiany = {k:v for k,v in nowe.items() if stan[k] != v}
     body = sprawdz_body(obj)
     if polozenie is not None and (wybor or any(k.startswith("Placement") for k,_ in body.ExpressionEngine)):
-        raise ValueError("Położeniem Body steruje wyrażenie lub zaznaczona powierzchnia.")
+        raise ValueError(T("Położeniem Body steruje wyrażenie lub zaznaczona powierzchnia."))
     przelicz = not zmiany and polozenie is None
     if any(k in zmiany for k, _ in obj.ExpressionEngine):
-        raise ValueError("Zmienione pole ma wyrażenie. Edytuj je w zakładce Dane.")
+        raise ValueError(T("Zmienione pole ma wyrażenie. Edytuj je w zakładce Dane."))
     doc = obj.Document
     koniec = body.Tip
     poprawne = [o for o in obj.InListRecursive if "Invalid" not in o.State]
-    doc.openTransaction("Edycja gwintu " + p.rozmiar)
+    doc.openTransaction(T("Edycja gwintu ") + p.rozmiar)
     try:
         if wybor:
             dodaj_zakres(obj)
@@ -84,22 +85,22 @@ def zapisz(obj, stan: dict, p: Parametry, poczatkowe: Parametry, polozenie=None,
             body.Placement = polozenie
         for k, v in zmiany.items():
             setattr(obj, k, v)
-        if obj.Label == "Gwint " + stan["Rozmiar"]:
-            obj.Label = "Gwint " + p.rozmiar
+        if obj.Label == T("Gwint ") + stan["Rozmiar"]:
+            obj.Label = T("Gwint ") + p.rozmiar
         # Druga nazwa pochodzi z wersji do 0.5.2, kiedy dodatek nazywał się Thread Studio.
-        if not wybor and body.Label in ("Gwintownik — " + stan["Rozmiar"], "Thread Studio — " + stan["Rozmiar"]):
-            body.Label = "Gwintownik — " + p.rozmiar
+        if not wybor and body.Label in (T("Gwintownik — ") + stan["Rozmiar"], "Thread Studio — " + stan["Rozmiar"]):
+            body.Label = T("Gwintownik — ") + p.rozmiar
         if przelicz:
             obj.touch()
         doc.recompute()
         if "Invalid" in obj.State:
-            raise RuntimeError(f"Przeliczenie cechy {obj.Rozmiar} nie powiodło się. {obj.getStatusString()}")
+            raise RuntimeError(T("Przeliczenie cechy {0} nie powiodło się. {1}").format(obj.Rozmiar, obj.getStatusString()))
         sprawdz_body(obj, koniec)
         if body.Tip != koniec or any("Invalid" in o.State for o in poprawne):
-            raise ValueError("Zmiana uszkodziłaby późniejszą operację. Sprawdź jej wymiary.")
+            raise ValueError(T("Zmiana uszkodziłaby późniejszą operację. Sprawdź jej wymiary."))
         for o in (obj, koniec):
             if "Invalid" in o.State or o.Shape.isNull() or not o.Shape.isValid() or len(o.Shape.Solids) != 1:
-                raise ValueError("Nie uzyskano jednej poprawnej bryły. Sprawdź wymiary.")
+                raise ValueError(T("Nie uzyskano jednej poprawnej bryły. Sprawdź wymiary."))
         doc.commitTransaction()
         return obj
     except Exception:

@@ -1,4 +1,5 @@
 """Wymiary podstawowe, milimetry. Bez zależności od FreeCAD."""
+from threadstudio_jezyk import T
 from dataclasses import dataclass
 from math import isfinite
 from pathlib import Path
@@ -56,8 +57,8 @@ METRYCZNE.update({"M42x1": (42,1), "M42x0.75": (42,.75), "M12x0.5": (12,.5),
                   "M25x0.75": (25,.75), "M35x0.75": (35,.75), "M48x0.75": (48,.75)})
 TRAPEZOWE = _trapezowe()
 RODZINY = {"M": METRYCZNE, "G": BSP, "PG": PG, "Tr": TRAPEZOWE}
-NAZWY_RODZIN = (("Metryczny M / MF", "M"), ("Rurowy BSPP / G", "G"),
-                ("Pancerny PG", "PG"), ("Trapezowy Tr", "Tr"))
+NAZWY_RODZIN = ((T("Metryczny M / MF"), "M"), (T("Rurowy BSPP / G"), "G"),
+                (T("Pancerny PG"), "PG"), (T("Trapezowy Tr"), "Tr"))
 DOMYSLNE_ROZMIARY = {"M": "M12", "G": "G 1/2", "PG": "PG 16", "Tr": "Tr16x4"}
 
 
@@ -88,7 +89,7 @@ def wymiary(rodzina: str, rozmiar: str) -> Wymiary:
     try:
         dane = RODZINY[rodzina][rozmiar]
     except KeyError as blad:
-        raise ValueError("Nieznany rozmiar gwintu w wybranej rodzinie.") from blad
+        raise ValueError(T("Nieznany rozmiar gwintu w wybranej rodzinie.")) from blad
     if rodzina in RODZINY_UOGOLNIONE:
         return _wymiary_formy(FORMY[RODZINY_UOGOLNIONE[rodzina].forma], *dane)
     if rodzina == "M":
@@ -153,43 +154,43 @@ def dobierz(p: Parametry, w: Wymiary) -> float:
     granica = (w.granica_wew_mm or w.srednica_mm) + 2*p.luz_promieniowy_mm
     if p.dobor == "scianka":
         if not isfinite(p.scianka_mm) or p.scianka_mm <= 0:
-            raise ValueError("Grubość ścianki musi być dodatnia.")
+            raise ValueError(T("Grubość ścianki musi być dodatnia."))
         if p.operacja == "Rurka":
             if rdzen-2*p.scianka_mm < 0.01:
-                raise ValueError(f"Brak otworu. Zmniejsz ściankę do maks. {(rdzen-0.01)/2:.5f} mm lub wybierz większy gwint.")
+                raise ValueError(T("Brak otworu. Zmniejsz ściankę do maks. {0:.5f} mm lub wybierz większy gwint.").format((rdzen-0.01)/2))
             return rdzen - 2*p.scianka_mm
         return granica + 2*p.scianka_mm
     if p.dobor == "auto":
         if p.operacja == "Rurka":
             if not 0 < p.procent < 100:
-                raise ValueError("Ustaw procent średnicy rdzenia między 0 a 100.")
+                raise ValueError(T("Ustaw procent średnicy rdzenia między 0 a 100."))
             return round(rdzen*p.procent/100,3)
         return round(granica+2*max(2,w.podzialka_mm),3)
-    raise ValueError("Wybierz sposób doboru średnicy.")
+    raise ValueError(T("Wybierz sposób doboru średnicy."))
 
 
 def rozwiaz(p: Parametry) -> Geometria:
     w = wymiary(p.rodzina, p.rozmiar)
     if p.operacja not in OPERACJE or p.reprezentacja not in REPREZENTACJE:
-        raise ValueError("Nieobsługiwana operacja lub reprezentacja.")
+        raise ValueError(T("Nieobsługiwana operacja lub reprezentacja."))
     liczby = (p.wysokosc_mm, p.dlugosc_mm, p.srednica_dodatkowa_mm,
               p.glebokosc_mm, p.luz_promieniowy_mm)
     if not all(isfinite(x) for x in liczby):
-        raise ValueError("Wprowadź skończone wartości liczbowe.")
+        raise ValueError(T("Wprowadź skończone wartości liczbowe."))
     if not 0 < p.dlugosc_mm <= p.wysokosc_mm:
-        raise ValueError(f"Gwint ma {p.dlugosc_mm:g} mm. Ustaw długość od 0,001 do {p.wysokosc_mm:g} mm lub zwiększ wysokość bryły.")
+        raise ValueError(T("Gwint ma {0:g} mm. Ustaw długość od 0,001 do {1:g} mm lub zwiększ wysokość bryły.").format(p.dlugosc_mm, p.wysokosc_mm))
     if not 0 <= p.luz_promieniowy_mm < w.podzialka_mm/4:
-        raise ValueError(f"{p.rozmiar} wymaga luzu od 0 do poniżej {w.podzialka_mm/4:.5g} mm. Zmień luz w ustawieniach.")
+        raise ValueError(T("{0} wymaga luzu od 0 do poniżej {1:.5g} mm. Zmień luz w ustawieniach.").format(p.rozmiar, w.podzialka_mm/4))
     if p.reprezentacja != "Uproszczona":
         if p.reprezentacja == REPREZENTACJE[1] and p.rodzina != "M":
-            raise ValueError("Modelowanie G i PG nie jest jeszcze dostępne.")
-        pole = "wysokość bryły" if p.operacja in ("Walek", "Rurka") else "długość gwintu"
+            raise ValueError(T("Modelowanie G i PG nie jest jeszcze dostępne."))
+        pole = T("wysokość bryły") if p.operacja in ("Walek", "Rurka") else T("długość gwintu")
         if p.dlugosc_mm / w.podzialka_mm > 30:
-            raise ValueError(f"{p.rozmiar} · przekroczono 30 zwojów. Skróć {pole} do {30*w.podzialka_mm:.6g} mm lub wybierz model bez zwojów.")
+            raise ValueError(T("{0} · przekroczono 30 zwojów. Skróć {1} do {2:.6g} mm lub wybierz model bez zwojów.").format(p.rozmiar, pole, 30*w.podzialka_mm))
         if p.dlugosc_mm < w.podzialka_mm:
-            raise ValueError(f"{p.rozmiar} · za mało miejsca na zwój. Zwiększ {pole} do co najmniej {w.podzialka_mm:.6g} mm.")
+            raise ValueError(T("{0} · za mało miejsca na zwój. Zwiększ {1} do co najmniej {2:.6g} mm.").format(p.rozmiar, pole, w.podzialka_mm))
         if p.operacja in ("Walek", "Rurka") and p.dlugosc_mm != p.wysokosc_mm:
-            raise ValueError("Próba gwintu zewnętrznego wymaga pełnej długości.")
+            raise ValueError(T("Próba gwintu zewnętrznego wymaga pełnej długości."))
     dodatkowa = dobierz(p,w)
     luz = 2*p.luz_promieniowy_mm
     if p.operacja in ("Walek", "Rurka"):
@@ -197,7 +198,7 @@ def rozwiaz(p: Parametry) -> Geometria:
         rdzen = w.rdzen_zew_mm - luz
         otwor = dodatkowa if p.operacja == "Rurka" else 0
         if rdzen <= 0 or otwor < 0 or (p.operacja == "Rurka" and otwor <= 0):
-            raise ValueError("Nieprawidłowa średnica rdzenia lub otworu.")
+            raise ValueError(T("Nieprawidłowa średnica rdzenia lub otworu."))
         scianka = (rdzen - otwor)/2
         granica = zew
     else:
@@ -209,25 +210,25 @@ def rozwiaz(p: Parametry) -> Geometria:
         if p.operacja == "Otwor slepy" and not (
             0 < p.dlugosc_mm < p.glebokosc_mm < p.wysokosc_mm
         ):
-            raise ValueError(f"Otwór ma {p.glebokosc_mm:g} mm. Ustaw głębokość większą niż długość gwintu ({p.dlugosc_mm:g} mm) i mniejszą niż wysokość ({p.wysokosc_mm:g} mm).")
+            raise ValueError(T("Otwór ma {0:g} mm. Ustaw głębokość większą niż długość gwintu ({1:g} mm) i mniejszą niż wysokość ({2:g} mm).").format(p.glebokosc_mm, p.dlugosc_mm, p.wysokosc_mm))
     if scianka <= 0:
         if p.operacja == "Rurka":
-            raise ValueError(f"Otwór Ø {otwor:g} mm przebiłby gwint. Ustaw średnicę poniżej {rdzen:.6g} mm lub włącz dobór automatyczny.")
-        raise ValueError(f"Gwint przebiłby ściankę. Ustaw średnicę zewnętrzną powyżej {granica:.6g} mm lub włącz dobór automatyczny.")
+            raise ValueError(T("Otwór Ø {0:g} mm przebiłby gwint. Ustaw średnicę poniżej {1:.6g} mm lub włącz dobór automatyczny.").format(otwor, rdzen))
+        raise ValueError(T("Gwint przebiłby ściankę. Ustaw średnicę zewnętrzną powyżej {0:.6g} mm lub włącz dobór automatyczny.").format(granica))
     faza = 0.0
     rowek = 0.0
     if p.faza:
         # Faza wejściowa 45° przekracza dno o maks. 5% skoku i 10% ścianki.
         faza = (granica-rdzen)/2 + min(0.05*w.podzialka_mm, scianka*0.1)
         if faza >= p.dlugosc_mm or faza >= p.wysokosc_mm:
-            raise ValueError("Zbyt krótki gwint na fazę wejściową. Zwiększ długość.")
+            raise ValueError(T("Zbyt krótki gwint na fazę wejściową. Zwiększ długość."))
     if p.rowek:
         if p.operacja != "Otwor slepy":
-            raise ValueError("Rowek końcowy wymaga otworu ślepego.")
+            raise ValueError(T("Rowek końcowy wymaga otworu ślepego."))
         wolne = p.glebokosc_mm - p.dlugosc_mm
         if not 0 < p.szerokosc_rowka_mm < wolne:
-            raise ValueError(f"Za mało miejsca pod gwintem. Ustaw szerokość rowka poniżej {wolne:g} mm lub pogłęb otwór.")
+            raise ValueError(T("Za mało miejsca pod gwintem. Ustaw szerokość rowka poniżej {0:g} mm lub pogłęb otwór.").format(wolne))
         if not 0 < p.luz_rowka_mm < scianka:
-            raise ValueError(f"Ustaw głębokość rowka od dna zwoju powyżej 0 i poniżej {scianka:.5g} mm.")
+            raise ValueError(T("Ustaw głębokość rowka od dna zwoju powyżej 0 i poniżej {0:.5g} mm.").format(scianka))
         rowek = granica + 2*p.luz_rowka_mm
     return Geometria(zew, otwor, rdzen, granica, scianka, faza, rowek)

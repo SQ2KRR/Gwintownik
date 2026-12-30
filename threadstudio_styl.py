@@ -3,10 +3,14 @@
 Jeden arkusz i te same fabryki kontrolek dla wszystkich paneli Gwintownik,
 żeby gwint na bryle, na powierzchni i otwór gwintowany wyglądały jednakowo.
 """
+from threadstudio_jezyk import T
+
 try:
     from PySide import QtWidgets
+    from PySide.QtCore import Qt
 except ImportError:
     from PySide6 import QtWidgets
+    from PySide6.QtCore import Qt
 
 NAZWA_PANELU = "ThreadStudioPanel"
 
@@ -18,7 +22,7 @@ STYL = (
     "#ThreadStudioPanel QPushButton#utworz:disabled {background: palette(button); color: palette(mid); border-color: palette(mid);}"
     "#ThreadStudioPanel QLabel#wymiary {border-left: 3px solid #D69B6A; padding: 6px; background: #253443; color: #F2F6FB; border-radius: 5px;}"
     "#ThreadStudioPanel QLabel#zrodlo {border: 1px dashed #D69B6A; padding: 6px; border-radius: 5px;}"
-    "#ThreadStudioPanel QPushButton#wybor {padding: 6px; border: 1px solid palette(mid); border-radius: 6px;}"
+    "#ThreadStudioPanel QPushButton#wybor {padding: 6px 3px; border: 1px solid palette(mid); border-radius: 6px;}"
     "#ThreadStudioPanel QPushButton#wybor:checked {background: #314252; color: #FFE0C4; border: 1px solid #D69B6A; font-weight: bold;}"
     "#ThreadStudioPanel QPushButton#wybor:hover {border-color: #D69B6A;}"
     "#ThreadStudioPanel QToolButton#sekcja {background:#293847; color:#F1F4F7; border-radius:5px; padding:6px; text-align:left;}"
@@ -27,10 +31,18 @@ STYL = (
 )
 
 
+def zwezaj(pole):
+    """Najdłuższa pozycja listy nie rozpycha panelu; po rozwinięciu widać ją całą."""
+    pole.setSizeAdjustPolicy(QtWidgets.QComboBox.AdjustToMinimumContentsLengthWithIcon)
+    pole.setMinimumContentsLength(12)
+    pole.view().setTextElideMode(Qt.ElideNone)
+    return pole
+
+
 def lista(wartosci):
-    pole = QtWidgets.QComboBox()
+    pole = zwezaj(QtWidgets.QComboBox())
     for nazwa, kod in wartosci:
-        pole.addItem(nazwa, kod)
+        pole.addItem(T(nazwa), kod)
     return pole
 
 
@@ -61,7 +73,7 @@ def para_wyboru(nazwy, rodzic, po_kliknieciu):
     rzad.setSpacing(4)
     przyciski = []
     for nazwa in nazwy:
-        przycisk = QtWidgets.QPushButton(nazwa)
+        przycisk = QtWidgets.QPushButton(T(nazwa))
         przycisk.setObjectName("wybor")
         przycisk.setCheckable(True)
         przycisk.setAutoExclusive(True)

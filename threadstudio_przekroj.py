@@ -1,4 +1,5 @@
 """Poglądowy przekrój osiowy z profilem aktualnej rodziny."""
+from threadstudio_jezyk import T
 try:
     from PySide import QtCore, QtGui, QtWidgets
 except ImportError:
@@ -9,25 +10,25 @@ from threadstudio_wymiary import wymiary, REPREZENTACJE
 
 # Zdjęcie przykładu dla rodziny; rodziny bez własnego zdjęcia biorą zdjęcie najbliższego zastosowania.
 ZDJECIA = {
-    "M": ("przyklady/sruba.jpg", "Śruba metryczna"),
-    "PG": ("przyklady/dlawik.jpg", "Dławik kablowy"),
-    "G": ("zdjecia/rury.jpg", "Złączki rurowe"),
-    "Tr": ("zdjecia/tr.jpg", "Śruba napędowa"),
-    "UN": ("zdjecia/jic.jpg", "Złącze hydrauliczne JIC"),
-    "ACME": ("zdjecia/acme.jpg", "Śruba ACME"),
-    "STUB": ("zdjecia/acme.jpg", "Śruba trapezowa calowa"),
-    "S": ("zdjecia/napedy.jpg", "Napęd śrubowy"),
-    "Rd": ("zdjecia/napedy.jpg", "Gwint okrągły"),
-    "Kw": ("zdjecia/napedy.jpg", "Napęd śrubowy"),
+    "M": ("przyklady/sruba.jpg", T("Śruba metryczna")),
+    "PG": ("przyklady/dlawik.jpg", T("Dławik kablowy")),
+    "G": ("zdjecia/rury.jpg", T("Złączki rurowe")),
+    "Tr": ("zdjecia/tr.jpg", T("Śruba napędowa")),
+    "UN": ("zdjecia/jic.jpg", T("Złącze hydrauliczne JIC")),
+    "ACME": ("zdjecia/acme.jpg", T("Śruba ACME")),
+    "STUB": ("zdjecia/acme.jpg", T("Śruba trapezowa calowa")),
+    "S": ("zdjecia/napedy.jpg", T("Napęd śrubowy")),
+    "Rd": ("zdjecia/napedy.jpg", T("Gwint okrągły")),
+    "Kw": ("zdjecia/napedy.jpg", T("Napęd śrubowy")),
 }
-ZDJECIE_DOMYSLNE = ("przyklady/sruba.jpg", "Śruba")
+ZDJECIE_DOMYSLNE = ("przyklady/sruba.jpg", T("Śruba"))
 
 
 class Przekroj(QtWidgets.QWidget):
     def __init__(self):
         super().__init__()
         self.setFixedHeight(130)
-        self.setToolTip("Przekrój poglądowy. Miedź wskazuje stronę gwintowaną. Wymiary nie są w skali.")
+        self.setToolTip(T("Przekrój poglądowy. Miedź wskazuje stronę gwintowaną. Wymiary nie są w skali."))
         self.dane = None
         self.plik = None
         self.foto = QtWidgets.QPushButton(self)
@@ -42,7 +43,7 @@ class Przekroj(QtWidgets.QWidget):
     def zdjecie(self, p):
         nazwa, opis = ZDJECIA.get(p.rodzina, ZDJECIE_DOMYSLNE)
         if p.rozmiar == "M42x1":
-            nazwa, opis = "zdjecia/foto_m42.jpg", "Mocowanie M42"
+            nazwa, opis = "zdjecia/foto_m42.jpg", T("Mocowanie M42")
         if nazwa == self.plik:
             return
         self.plik, self.opis = nazwa, opis
@@ -58,7 +59,7 @@ class Przekroj(QtWidgets.QWidget):
             obraz = obraz.copy(100,65,136,90)
         self.obraz = obraz
         self.foto.setIcon(QtGui.QIcon(obraz))
-        self.foto.setToolTip(opis + " · przykład zastosowania, rozmiar niepotwierdzony. Kliknij, aby powiększyć.")
+        self.foto.setToolTip(opis + T(" · przykład zastosowania, rozmiar niepotwierdzony. Kliknij, aby powiększyć."))
         self.foto.setAccessibleName(self.foto.toolTip())
 
     def powieksz(self):
@@ -68,7 +69,7 @@ class Przekroj(QtWidgets.QWidget):
         obraz = QtWidgets.QLabel()
         obraz.setPixmap(self.pelny_obraz.scaled(480,330,QtCore.Qt.KeepAspectRatio,QtCore.Qt.SmoothTransformation))
         uklad.addWidget(obraz)
-        uklad.addWidget(QtWidgets.QLabel("Przykład zastosowania · rozmiar na zdjęciu niepotwierdzony"))
+        uklad.addWidget(QtWidgets.QLabel(T("Przykład zastosowania · rozmiar na zdjęciu niepotwierdzony")))
         okno.exec() if hasattr(okno,"exec") else okno.exec_()
 
     def ustaw(self, p, powierzchnia=False):
@@ -141,7 +142,7 @@ class Przekroj(QtWidgets.QWidget):
             q.setFont(font)
             q.setPen(kolor("#F2F6FB"))
             q.drawText(0,45,f"P {w.podzialka_mm:.3f} mm · {w.kat_deg:g}°")
-            podpis = "Otwór ślepy" if slepy else "Otwór przelotowy" if wew and not powierzchnia else "Wewnętrzny" if wew else "Zewnętrzny"
+            podpis = T("Otwór ślepy") if slepy else T("Otwór przelotowy") if wew and not powierzchnia else T("Wewnętrzny") if wew else T("Zewnętrzny")
             q.drawText(0,61,podpis)
             q.setPen(kolor("#FFC28E"))
             q.drawText(139,55,self.opis + "  +")

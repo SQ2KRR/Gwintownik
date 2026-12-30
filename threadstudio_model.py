@@ -1,4 +1,5 @@
 """Parametryczna cecha Part Design. Wymaga FreeCAD i Part."""
+from threadstudio_jezyk import T
 import FreeCAD as App
 import Part
 from threadstudio_body import sprawdz_body
@@ -9,13 +10,13 @@ from threadstudio_wymiary import (
 )
 
 OPCJE = {
-    "DoborSrednicy": ("String","dobor","Reguła doboru średnicy w panelu"),
-    "GruboscScianki": ("Length","scianka_mm","Od dna zwoju, przed rowkiem"),
-    "ProcentRdzenia": ("Float","procent","Udział średnicy rdzenia w procentach"),
-    "AutoFaza": ("Bool","faza","Faza 45° na wejściu od górnego czoła"),
-    "Rowek": ("Bool","rowek","Podcięcie końcowe otworu ślepego"),
-    "SzerokoscRowka": ("Length","szerokosc_rowka_mm","Szerokość osiowa podcięcia"),
-    "LuzRowka": ("Length","luz_rowka_mm","Głębokość promieniowa poniżej dna zwoju"),
+    "DoborSrednicy": ("String","dobor",T("Reguła doboru średnicy w panelu")),
+    "GruboscScianki": ("Length","scianka_mm",T("Od dna zwoju, przed rowkiem")),
+    "ProcentRdzenia": ("Float","procent",T("Udział średnicy rdzenia w procentach")),
+    "AutoFaza": ("Bool","faza",T("Faza 45° na wejściu od górnego czoła")),
+    "Rowek": ("Bool","rowek",T("Podcięcie końcowe otworu ślepego")),
+    "SzerokoscRowka": ("Length","szerokosc_rowka_mm",T("Szerokość osiowa podcięcia")),
+    "LuzRowka": ("Length","luz_rowka_mm",T("Głębokość promieniowa poniżej dna zwoju")),
 }
 
 
@@ -44,7 +45,7 @@ def wykonczenie(wynik,p,g):
         narzedzie=Part.makeCylinder(g.srednica_rowka_mm/2,p.szerokosc_rowka_mm,v(0,0,start))
         wynik=wynik.cut(narzedzie)
         if wynik.isNull() or not 0 < wynik.Volume < przed or not wynik.isValid():
-            raise RuntimeError("Nie udało się wyciąć rowka. Zmień jego szerokość.")
+            raise RuntimeError(T("Nie udało się wyciąć rowka. Zmień jego szerokość."))
     if g.faza_mm:
         przed=wynik.Volume
         f=g.faza_mm
@@ -70,9 +71,9 @@ def wykonczenie(wynik,p,g):
                 wynik=proba
                 break
         else:
-            raise RuntimeError("Nie udało się wykonać fazy 45°. Zmień długość gwintu.")
+            raise RuntimeError(T("Nie udało się wykonać fazy 45°. Zmień długość gwintu."))
     if len(wynik.Solids)!=1:
-        raise RuntimeError("Wykończenie rozdzieliłoby bryłę. Sprawdź ściankę.")
+        raise RuntimeError(T("Wykończenie rozdzieliłoby bryłę. Sprawdź ściankę."))
     return wynik
 
 
@@ -149,13 +150,13 @@ def _bryla(p,podzial):
         profil = Part.makePolygon(punkty + punkty[:1])
         narzedzie = Part.Wire(sciezka.Edges).makePipeShell([profil], True, True)
         if narzedzie.isNull() or not narzedzie.isValid() or len(narzedzie.Solids) != 1:
-            raise RuntimeError("Nie udało się utworzyć prawidłowej helisy.")
+            raise RuntimeError(T("Nie udało się utworzyć prawidłowej helisy."))
         # Przycinamy również przy pełnej długości: próby OCCT wykazały
         # pusty wynik albo brak ubytku materiału bez tego kroku.
         zakres = Part.makeCylinder(g.zew_mm/2 + skok, p.dlugosc_mm, v(0,0,z0))
         narzedzie = narzedzie.common(zakres)
         if narzedzie.isNull() or not narzedzie.isValid() or len(narzedzie.Solids) != 1:
-            raise RuntimeError("Nie udało się ograniczyć narzędzia do zakresu gwintu.")
+            raise RuntimeError(T("Nie udało się ograniczyć narzędzia do zakresu gwintu."))
         objetosc_przed = wynik.Volume
         ubytek = ubytek_zwojow(zarys,g.rdzen_mm,g.granica_gwintu_mm,skok,p.dlugosc_mm)
         oczekiwana = objetosc_przed-ubytek
@@ -184,10 +185,10 @@ def _bryla(p,podzial):
                 continue
         if blad_wykonczenia:
             raise blad_wykonczenia
-        raise RuntimeError("Kontrola geometrii gwintu nie powiodła się. Sprawdź długość i średnicę. Wynik odrzucono.")
+        raise RuntimeError(T("Kontrola geometrii gwintu nie powiodła się. Sprawdź długość i średnicę. Wynik odrzucono."))
     wynik = wynik.removeSplitter()
     if wynik.isNull() or not wynik.isValid() or len(wynik.Solids) != 1 or wynik.Volume <= 0:
-        raise RuntimeError("Operacja nie dała jednej prawidłowej bryły.")
+        raise RuntimeError(T("Operacja nie dała jednej prawidłowej bryły."))
     return wykonczenie(wynik,p,g)
 
 
@@ -204,10 +205,10 @@ class CechaGwintu:
         dodaj("App::PropertyLength", "Wysokosc", p.wysokosc_mm)
         dodaj("App::PropertyLength", "DlugoscGwintu", p.dlugosc_mm)
         dodaj("App::PropertyLength", "SrednicaDodatkowa", p.srednica_dodatkowa_mm,
-              "Średnica otworu rurki albo średnica zewnętrzna tulei.")
+              T("Średnica otworu rurki albo średnica zewnętrzna tulei."))
         dodaj("App::PropertyLength", "GlebokoscOtworu", p.glebokosc_mm)
         dodaj("App::PropertyLength", "LuzPromieniowy", p.luz_promieniowy_mm,
-              "Kompensacja jednej powierzchni promieniowej, nie klasa tolerancji.")
+              T("Kompensacja jednej powierzchni promieniowej, nie klasa tolerancji."))
         dodaj("App::PropertyBool", "Lewy", p.lewy)
         dodaj("App::PropertyEnumeration", "Reprezentacja", list(REPREZENTACJE))
         obj.Reprezentacja = p.reprezentacja
@@ -233,22 +234,22 @@ class CechaGwintu:
 def utworz(p, dokument=None, polozenie=None):
     rozwiaz(p)
     doc = dokument or App.ActiveDocument or App.newDocument("ThreadStudio")
-    doc.openTransaction("Gwintownik: " + p.rozmiar)
+    doc.openTransaction(T("Gwintownik: ") + p.rozmiar)
     try:
         body = doc.addObject("PartDesign::Body", "BrylaGwintowana")
         if polozenie is not None:
             body.Placement = polozenie
-        body.Label = "Gwintownik — " + p.rozmiar
+        body.Label = T("Gwintownik — ") + p.rozmiar
         obj = body.newObject("PartDesign::FeaturePython", "Gwint")
-        obj.Label = "Gwint " + p.rozmiar
+        obj.Label = T("Gwint ") + p.rozmiar
         CechaGwintu(obj, p)
         if App.GuiUp:
             obj.ViewObject.Proxy = 0
         doc.recompute()
         if "Invalid" in obj.State:
-            raise RuntimeError(f"Przeliczenie cechy {obj.Rozmiar} nie powiodło się. {obj.getStatusString()}")
+            raise RuntimeError(T("Przeliczenie cechy {0} nie powiodło się. {1}").format(obj.Rozmiar, obj.getStatusString()))
         if obj.Shape.isNull() or not obj.Shape.isValid() or len(obj.Shape.Solids) != 1:
-            raise RuntimeError("FreeCAD nie utworzył poprawnej bryły.")
+            raise RuntimeError(T("FreeCAD nie utworzył poprawnej bryły."))
         body.Tip = obj
         sprawdz_body(obj, obj)
         if App.GuiUp:

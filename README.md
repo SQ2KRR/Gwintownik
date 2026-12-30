@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik 0.7
+# Gwintownik 0.8
 
 **Polski** · [English](README.en.md) · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Wybierasz gwint z katalogu, a dodatek tworzy go jako nową bryłę albo na wskaz
 
 | Wersja | Stan | Wymagania | Licencja |
 |:---:|:---:|:---:|:---:|
-| 0.7 | rozwojowa | FreeCAD 26.3 | [MIT](LICENSE) |
+| 0.8 | rozwojowa | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Pobierz wersję 0.7](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-0.7.zip)
+### [⬇ Pobierz wersję 0.8](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-0.8.zip)
 
 <table>
 <tr>
@@ -45,7 +45,7 @@ Wybierasz gwint z katalogu, a dodatek tworzy go jako nową bryłę albo na wskaz
 
 1. Otwórz model z bryłą. Panel z zakładką **Gwint wewnętrzny** pojawi się sam.
 2. Kliknij miejsce otworu na ścianie albo zaznacz szkic z okręgami.
-3. Wybierz rodzinę, rozmiar i model. Do druku 3D służy model **Ze zwojami FDM**.
+3. Wybierz rodzinę, rozmiar i model. Do druku 3D służy model **Ze zwojami · luz pod druk FDM**.
 4. Naciśnij **Utwórz otwór**. Wydrukuj małą próbkę i skręć ją ze śrubą, zanim wydrukujesz całą część.
 
 ## Zanim użyjesz

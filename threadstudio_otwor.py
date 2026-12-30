@@ -6,6 +6,7 @@ i ustawiamy w każdym stanowisku. Usuwamy wyłącznie materiał.
 Cecha jest odejmowana (FeatureSubtractivePython): AddSubShape niesie narzędzie,
 które Szyk kołowy, Szyk liniowy, Odbicie i Transformacja wielokrotna powielają.
 """
+from threadstudio_jezyk import T
 import math
 import FreeCAD as App
 import Part
@@ -80,12 +81,12 @@ def bryla_zwojow(g, rodzina, lewy):
     punkty = [V(r, 0, t - p) for r, t in zarys.punkty]
     narzedzie = Part.Wire(sciezka.Edges).makePipeShell([Part.makePolygon(punkty + punkty[:1])], True, True)
     if narzedzie.isNull() or not narzedzie.isValid() or len(narzedzie.Solids) != 1:
-        raise RuntimeError("Nie udało się utworzyć helisy zwojów.")
+        raise RuntimeError(T("Nie udało się utworzyć helisy zwojów."))
     # Przycięcie zakresu jak w gwincie na bryle: bez niego OCCT gubi ubytek.
     zakres = Part.makeCylinder(g.granica_mm / 2 + p, dlugosc + p, V(0, 0, -p))
     narzedzie = narzedzie.common(zakres)
     if narzedzie.isNull() or not narzedzie.isValid() or len(narzedzie.Solids) != 1:
-        raise RuntimeError("Nie udało się ograniczyć zwojów do długości gwintu.")
+        raise RuntimeError(T("Nie udało się ograniczyć zwojów do długości gwintu."))
     return narzedzie
 
 
@@ -127,7 +128,7 @@ def _natnij_zwoje(ksztalt, zwoje, wiercenie, polozenie, minimum):
             continue
         if _poprawna(proba) and tylko_wiercenie - proba.Volume >= minimum:
             return proba, kat
-    raise RuntimeError("Nie udało się naciąć zwojów. Zmień długość gwintu lub rozmiar.")
+    raise RuntimeError(T("Nie udało się naciąć zwojów. Zmień długość gwintu lub rozmiar."))
 
 
 def _kat_osi_u(polozenie, kierunek):
@@ -168,7 +169,7 @@ def wytnij_jeden(ksztalt, st, p):
     else:
         wynik, narzedzie = ksztalt.cut(wiercenie), wiercenie
     if not _poprawna(wynik) or wynik.Volume >= ksztalt.Volume - 1e-9:
-        raise RuntimeError("Otwór nie trafia w materiał lub rozdziela bryłę.")
+        raise RuntimeError(T("Otwór nie trafia w materiał lub rozdziela bryłę."))
     return wynik, narzedzie
 
 
@@ -179,7 +180,7 @@ def wytnij_z_narzedziem(ksztalt, wsk, p, du=0.0, dv=0.0):
         narzedzia.append(narzedzie)
     wynik = wynik.removeSplitter()
     if not _poprawna(wynik):
-        raise RuntimeError("Otwór uszkodziłby bryłę.")
+        raise RuntimeError(T("Otwór uszkodziłby bryłę."))
     return wynik, Part.makeCompound(narzedzia)
 
 
@@ -209,7 +210,7 @@ def zapisz_parametry(obj, p: ParametryOtworu):
 def _dodaj_polozenia(obj):
     if "Polozenia" not in obj.PropertiesList:
         obj.addProperty("App::PropertyPlacementList", "Polozenia", GRUPA,
-                        "Środki na czole i osie w głąb materiału, układ Body")
+                        T("Środki na czole i osie w głąb materiału, układ Body"))
 
 
 def zapisz_wskazanie(obj, wsk: Wskazanie):
@@ -236,11 +237,11 @@ class CechaOtworu:
     def __init__(self, obj, zrodlo, wsk: Wskazanie, p: ParametryOtworu):
         def dodaj(typ, nazwa, opis=""):
             obj.addProperty("App::Property" + typ, nazwa, GRUPA, opis)
-        dodaj("Link", "Zrodlo", "Bryła przed otworem")
-        dodaj("Link", "Szkic", "Okręgi lub punkty wyznaczające środki otworów")
-        dodaj("IntegerList", "Indeksy", "Wybrane elementy szkicu; puste = wszystkie")
-        dodaj("Distance", "PrzesuniecieU", "Korekta w płaszczyźnie ściany")
-        dodaj("Distance", "PrzesuniecieV", "Korekta w płaszczyźnie ściany")
+        dodaj("Link", "Zrodlo", T("Bryła przed otworem"))
+        dodaj("Link", "Szkic", T("Okręgi lub punkty wyznaczające środki otworów"))
+        dodaj("IntegerList", "Indeksy", T("Wybrane elementy szkicu; puste = wszystkie"))
+        dodaj("Distance", "PrzesuniecieU", T("Korekta w płaszczyźnie ściany"))
+        dodaj("Distance", "PrzesuniecieV", T("Korekta w płaszczyźnie ściany"))
         for nazwa, typ, _ in POLA:
             dodaj(typ, nazwa)
         for nazwa, lista in WYLICZENIA.items():
@@ -274,14 +275,14 @@ def podstawa(body):
     for obj in reversed(grupa[:koniec + 1]):
         if obj.isDerivedFrom("PartDesign::Feature") and obj.Shape.Solids:
             return obj
-    raise ValueError("Body nie ma jeszcze bryły. Najpierw wyciągnij kształt.")
+    raise ValueError(T("Body nie ma jeszcze bryły. Najpierw wyciągnij kształt."))
 
 
 def _sprawdz_wynik(obj):
     if "Invalid" in obj.State:
-        raise RuntimeError(f"Przeliczenie otworu nie powiodło się. {obj.getStatusString()}")
+        raise RuntimeError(T("Przeliczenie otworu nie powiodło się. {0}").format(obj.getStatusString()))
     if not _poprawna(obj.Shape):
-        raise RuntimeError("FreeCAD nie utworzył jednej poprawnej bryły.")
+        raise RuntimeError(T("FreeCAD nie utworzył jednej poprawnej bryły."))
 
 
 def _pokaz(obj, ukryj):
@@ -297,7 +298,7 @@ def sprawdz_zrodlo(wsk: Wskazanie):
     """Nowy otwór wycinamy w ostatniej bryle Body; kliknięcie musi trafić w nią."""
     baza = podstawa(wsk.body)
     if wsk.szkic is None and wsk.obiekt is not baza:
-        raise ValueError(f"Kliknij ścianę widocznej bryły {baza.Label}, ostatniej cechy Body.")
+        raise ValueError(T("Kliknij ścianę widocznej bryły {0}, ostatniej cechy Body.").format(baza.Label))
     return baza
 
 
@@ -305,10 +306,10 @@ def utworz_otwor(wsk: Wskazanie, p: ParametryOtworu, du=0.0, dv=0.0):
     body = wsk.body
     baza = sprawdz_zrodlo(wsk)
     doc = body.Document
-    doc.openTransaction("Gwintownik: otwór " + p.rozmiar)
+    doc.openTransaction(T("Gwintownik: otwór ") + p.rozmiar)
     try:
         obj = body.newObject(TYP, "OtworGwintowany")
-        obj.Label = "Otwór " + p.rozmiar
+        obj.Label = T("Otwór ") + p.rozmiar
         CechaOtworu(obj, baza, wsk, p)
         obj.PrzesuniecieU, obj.PrzesuniecieV = du, dv
         if App.GuiUp:
@@ -329,23 +330,23 @@ def zapisz_otwor(obj, p: ParametryOtworu, du, dv, nowe_wskazanie=None):
     """Zmiana tej samej cechy; późniejsze operacje muszą pozostać poprawne."""
     body = sprawdz_body(obj)
     if nowe_wskazanie is not None and nowe_wskazanie.body is not body:
-        raise ValueError("Nowe położenie musi leżeć w tym samym Body.")
+        raise ValueError(T("Nowe położenie musi leżeć w tym samym Body."))
     poprawne = [o for o in obj.InListRecursive if "Invalid" not in o.State]
     doc = obj.Document
-    doc.openTransaction("Zmiana otworu " + p.rozmiar)
+    doc.openTransaction(T("Zmiana otworu ") + p.rozmiar)
     try:
         obj = _odnow(obj, body)
         if nowe_wskazanie is not None:
             zapisz_wskazanie(obj, nowe_wskazanie)
         zapisz_parametry(obj, p)
         obj.PrzesuniecieU, obj.PrzesuniecieV = du, dv
-        if obj.Label.startswith("Otwór "):
-            obj.Label = "Otwór " + p.rozmiar
+        if obj.Label.startswith(T("Otwór ")):
+            obj.Label = T("Otwór ") + p.rozmiar
         obj.touch()
         doc.recompute()
         _sprawdz_wynik(obj)
         if any("Invalid" in o.State for o in poprawne):
-            raise ValueError("Zmiana uszkodziłaby późniejszą operację. Sprawdź jej wymiary.")
+            raise ValueError(T("Zmiana uszkodziłaby późniejszą operację. Sprawdź jej wymiary."))
         doc.commitTransaction()
         return obj
     except Exception:
@@ -364,8 +365,7 @@ def _odnow(obj, body):
         return obj
     if body.Tip is not obj or any(o is not body for o in obj.InList):
         App.Console.PrintWarning(
-            f"{obj.Label}: otwór z wersji 0.5 nie współpracuje z szykami. "
-            "Utwórz go ponownie albo usuń późniejsze cechy i zapisz zmianę.\n")
+            T("{0}: otwór z wersji 0.5 nie współpracuje z szykami. Utwórz go ponownie albo usuń późniejsze cechy i zapisz zmianę.\n").format(obj.Label))
         return obj
     nowy = body.newObject(TYP, "OtworGwintowany")
     CechaOtworu(nowy, obj.Zrodlo, wskazanie(obj), parametry(obj))

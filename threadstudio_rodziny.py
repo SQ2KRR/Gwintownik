@@ -3,6 +3,7 @@
 M, G, PG i Tr mają zarysy historyczne w threadstudio_profile i tu nie występują,
 żeby zapisane dokumenty przeliczały się identycznie.
 """
+from threadstudio_jezyk import T
 from dataclasses import dataclass
 from pathlib import Path
 import json
@@ -90,4 +91,5 @@ def ostrzezenie(rodzina, rozmiar):
     opis = DANE["status_danych"].get(status, status)
     if status == "potwierdzone":
         return ""
-    return f"{r.norma} · dane: {status.replace('_', ' ')}. {opis} {r.uwaga}".strip()
+    return T("{0} · dane: {1}. {2} {3}").format(
+        r.norma, T(status.replace("_", " ")), T(opis), T(r.uwaga)).strip()

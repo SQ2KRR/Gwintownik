@@ -2,6 +2,7 @@
 
 Układ lokalny otworu: początek na czole materiału, oś +Z w głąb materiału.
 """
+from threadstudio_jezyk import T, przecinek
 from dataclasses import dataclass
 from math import isfinite, radians, tan
 from threadstudio_wymiary import METRYCZNE, wymiary
@@ -96,7 +97,7 @@ def _z_tabeli(tabela, p, co):
     klucz = nominalny(p.rodzina, p.rozmiar)
     if klucz not in tabela:
         dostepne = ", ".join(tabela)
-        raise ValueError(f"{co}: tylko gwinty M ({dostepne}).")
+        raise ValueError(T("{0}: tylko gwinty M ({1}).").format(co, dostepne))
     return tabela[klucz]
 
 
@@ -113,9 +114,9 @@ def _sprawdz_liczby(p: ParametryOtworu):
     liczby = (p.dlugosc_mm, p.glebokosc_mm, p.szerokosc_podciecia_mm,
               p.luz_podciecia_mm, p.luz_promieniowy_mm)
     if not all(isfinite(x) for x in liczby):
-        raise ValueError("Wprowadź skończone wartości liczbowe.")
+        raise ValueError(T("Wprowadź skończone wartości liczbowe."))
     if p.typ not in TYPY or p.model not in MODELE or p.dno not in DNA:
-        raise ValueError("Nieobsługiwany typ otworu, model lub dno.")
+        raise ValueError(T("Nieobsługiwany typ otworu, model lub dno."))
 
 
 def _zakres(p: ParametryOtworu, grubosc_mm: float):
@@ -123,19 +124,19 @@ def _zakres(p: ParametryOtworu, grubosc_mm: float):
     if p.typ == "Przelotowy":
         dlugosc = grubosc_mm if p.gwint_na_wylot else p.dlugosc_mm
         if not 0 < dlugosc <= grubosc_mm + 1e-6:
-            raise ValueError(f"Materiał ma {grubosc_mm:.3f} mm. Ustaw długość gwintu do tej wartości.")
+            raise ValueError(T("Materiał ma {0:.3f} mm. Ustaw długość gwintu do tej wartości.").format(grubosc_mm))
         return dlugosc, grubosc_mm
     if not p.glebokosc_mm < grubosc_mm:
-        raise ValueError(f"Materiał ma tu {grubosc_mm:.3f} mm. Zmniejsz głębokość otworu lub wybierz Przelotowy.")
+        raise ValueError(T("Materiał ma tu {0:.3f} mm. Zmniejsz głębokość otworu lub wybierz Przelotowy.").format(grubosc_mm))
     if p.model in ZWOJE and not 0 < p.dlugosc_mm <= p.glebokosc_mm:
-        raise ValueError(f"Gwint ({p.dlugosc_mm:g} mm) nie zmieści się w otworze {p.glebokosc_mm:g} mm. Pogłęb otwór.")
+        raise ValueError(T("Gwint ({0:g} mm) nie zmieści się w otworze {1:g} mm. Pogłęb otwór.").format(p.dlugosc_mm, p.glebokosc_mm))
     return min(p.dlugosc_mm, p.glebokosc_mm), p.glebokosc_mm
 
 
 def _luz(p, w):
     luz = max(p.luz_promieniowy_mm, luz_fdm(w.podzialka_mm)) if p.model == "Ze zwojami FDM" else p.luz_promieniowy_mm
     if not 0 <= luz < w.podzialka_mm / 4:
-        raise ValueError(f"{p.rozmiar} wymaga luzu od 0 do poniżej {w.podzialka_mm/4:.5g} mm.")
+        raise ValueError(T("{0} wymaga luzu od 0 do poniżej {1:.5g} mm.").format(p.rozmiar, w.podzialka_mm/4))
     return luz
 
 
@@ -146,7 +147,7 @@ def _wiercenie(p, w, luz):
         return wiertlo(p.rodzina, p.rozmiar) + 2 * luz
     if p.model == "Pod wkręt w tworzywo":
         if p.rodzina != "M":
-            raise ValueError("Pod wkręt w tworzywo: tylko gwinty M.")
+            raise ValueError(T("Pod wkręt w tworzywo: tylko gwinty M."))
         return round(0.85 * w.srednica_mm, 2)
     if p.model == "Wkładka termiczna":
         return wkladka(p)[0]
@@ -162,23 +163,22 @@ def _srednice(p: ParametryOtworu):
 
 def _sprawdz_zwoje(dlugosc, podzialka, rozmiar):
     if dlugosc < podzialka:
-        raise ValueError(f"{rozmiar} · gwint krótszy niż jeden zwój. Wydłuż go do {podzialka:g} mm.")
+        raise ValueError(T("{0} · gwint krótszy niż jeden zwój. Wydłuż go do {1:g} mm.").format(rozmiar, podzialka))
     if dlugosc / podzialka > MAKS_ZWOJOW:
-        raise ValueError(f"{rozmiar} · ponad {MAKS_ZWOJOW} zwojów. Skróć gwint do {MAKS_ZWOJOW*podzialka:g} mm "
-                         "lub wyłącz „Gwint na całej grubości”.")
+        raise ValueError(T("{0} · ponad {1} zwojów. Skróć gwint do {2:g} mm lub wyłącz „Gwint na całej grubości”.").format(rozmiar, MAKS_ZWOJOW, MAKS_ZWOJOW*podzialka))
 
 
 def _podciecie(p, dlugosc, glebokosc, granica, zwoje):
     if not p.podciecie or not zwoje:
         return 0.0, 0.0
     if p.typ != "Nieprzelotowy":
-        raise ValueError("Podcięcie wymaga otworu nieprzelotowego.")
+        raise ValueError(T("Podcięcie wymaga otworu nieprzelotowego."))
     if p.szerokosc_podciecia_mm <= 0:
-        raise ValueError("Ustaw dodatnią szerokość podcięcia.")
+        raise ValueError(T("Ustaw dodatnią szerokość podcięcia."))
     if dlugosc + p.szerokosc_podciecia_mm > glebokosc + 1e-6:
-        raise ValueError(f"Brak miejsca na podcięcie. Pogłęb otwór do {dlugosc + p.szerokosc_podciecia_mm:g} mm.")
+        raise ValueError(T("Brak miejsca na podcięcie. Pogłęb otwór do {0:g} mm.").format(dlugosc + p.szerokosc_podciecia_mm))
     if not 0 < p.luz_podciecia_mm < 2:
-        raise ValueError("Ustaw głębokość podcięcia pod dnem zwoju od 0 do 2 mm.")
+        raise ValueError(T("Ustaw głębokość podcięcia pod dnem zwoju od 0 do 2 mm."))
     return granica + 2 * p.luz_podciecia_mm, p.szerokosc_podciecia_mm
 
 
@@ -189,13 +189,13 @@ def _gniazdo(p, glebokosc):
     s, m = _z_tabeli(NAKRETKI, p, "Gniazdo nakrętki")
     wysokosc = m + 2 * LUZ_GNIAZDA_MM
     if wysokosc >= glebokosc:
-        raise ValueError(f"Nakrętka ma {m:g} mm. Za mało materiału pod gniazdem: potrzeba ponad {wysokosc:g} mm.")
+        raise ValueError(T("Nakrętka ma {0:g} mm. Za mało materiału pod gniazdem: potrzeba ponad {1:g} mm.").format(m, wysokosc))
     return s + 2 * LUZ_GNIAZDA_MM, wysokosc
 
 
 def _sprawdz_wkladke(p, glebokosc):
     if p.model == "Wkładka termiczna" and glebokosc < wkladka(p)[1]:
-        raise ValueError(f"Wkładka {p.rozmiar} ma {wkladka(p)[1]:g} mm. Pogłęb otwór lub weź materiał grubszy.")
+        raise ValueError(T("Wkładka {0} ma {1:g} mm. Pogłęb otwór lub weź materiał grubszy.").format(p.rozmiar, wkladka(p)[1]))
 
 
 def _faza(p, otwor, granica, dlugosc):
@@ -205,7 +205,7 @@ def _faza(p, otwor, granica, dlugosc):
     gwintowany = p.model in MODELE[:3]      # zwoje teraz albo po gwintowniku
     srednica = max(granica * 1.05, granica + 0.2) if gwintowany else otwor + 0.8
     if p.model in ZWOJE and (srednica - otwor) / 2 >= dlugosc:
-        raise ValueError("Za krótki gwint na fazę wejściową. Wydłuż gwint lub wyłącz fazę.")
+        raise ValueError(T("Za krótki gwint na fazę wejściową. Wydłuż gwint lub wyłącz fazę."))
     return srednica
 
 
@@ -229,20 +229,20 @@ def rozwiaz_otwor(p: ParametryOtworu, grubosc_mm: float) -> GeometriaOtworu:
 
 
 def opis(g: GeometriaOtworu, p: ParametryOtworu) -> str:
-    fmt = lambda v: f"{v:.3f}".replace(".", ",")
+    fmt = lambda v: przecinek(f"{v:.3f}")
     if g.zwoje:
-        wiersze = [f"Wiercenie Ø {fmt(g.otwor_mm)} mm   ·   {p.rozmiar} × {fmt(g.podzialka_mm)}",
-                   f"Gwint {fmt(g.dlugosc_mm)} mm   ·   otwór {fmt(g.glebokosc_mm)} mm"]
+        wiersze = [T("Wiercenie Ø {0} mm   ·   {1} × {2}").format(fmt(g.otwor_mm), p.rozmiar, fmt(g.podzialka_mm)),
+                   T("Gwint {0} mm   ·   otwór {1} mm").format(fmt(g.dlugosc_mm), fmt(g.glebokosc_mm))]
         if p.model == "Ze zwojami FDM":
-            wiersze.append(f"Luz FDM {fmt((g.granica_mm - wymiary(p.rodzina, p.rozmiar).srednica_mm) / 2)} mm na stronę")
+            wiersze.append(T("Luz FDM {0} mm na stronę").format(fmt((g.granica_mm - wymiary(p.rodzina, p.rozmiar).srednica_mm) / 2)))
     else:
-        wiersze = [f"{p.model} {p.rozmiar}   ·   otwór Ø {fmt(g.otwor_mm)} × {fmt(g.glebokosc_mm)} mm"]
+        wiersze = [T("{0} {1}   ·   otwór Ø {2} × {3} mm").format(T(p.model), p.rozmiar, fmt(g.otwor_mm), fmt(g.glebokosc_mm))]
     if p.model == "Wkładka termiczna":
-        wiersze.append(f"Wkładka ruthex · długość {fmt(wkladka(p)[1])} mm")
+        wiersze.append(T("Wkładka ruthex · długość {0} mm").format(fmt(wkladka(p)[1])))
     if g.gniazdo_s_mm:
-        wiersze.append(f"Gniazdo 6-kąt S {fmt(g.gniazdo_s_mm)} × {fmt(g.gniazdo_h_mm)} mm (z luzem)")
+        wiersze.append(T("Gniazdo 6-kąt S {0} × {1} mm (z luzem)").format(fmt(g.gniazdo_s_mm), fmt(g.gniazdo_h_mm)))
     if g.faza_mm:
-        wiersze.append(f"Faza Ø {fmt(g.faza_mm)} × 90°")
+        wiersze.append(T("Faza Ø {0} × 90°").format(fmt(g.faza_mm)))
     if g.podciecie_mm:
-        wiersze.append(f"Podcięcie Ø {fmt(g.podciecie_mm)} × {fmt(g.szerokosc_podciecia_mm)} mm")
+        wiersze.append(T("Podcięcie Ø {0} × {1} mm").format(fmt(g.podciecie_mm), fmt(g.szerokosc_podciecia_mm)))
     return "\n".join(wiersze)

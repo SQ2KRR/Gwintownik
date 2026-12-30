@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 0.8 — 30.12.2026
+
+- Interfejs po angielsku i rosyjsku. Dodatek bierze język z FreeCAD, a w menu **Gwintownik → Język / Language** możesz wybrać inny.
+- Długie nazwy rodzin gwintów nie rozpychają już panelu.
+- Projekty zapisane wcześniej otwierają się bez zmian w każdym języku.
+
 ## 0.7 — 30.12.2026
 
 - Dodatek można zainstalować i aktualizować z menedżera dodatków FreeCAD. Adres repozytorium podajesz raz w ustawieniach menedżera.

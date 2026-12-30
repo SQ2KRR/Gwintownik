@@ -2,6 +2,7 @@
 
 Śruba (miedź) u dołu, nakrętka (grafit) u góry, w skali jednego skoku na ⅓ szerokości.
 """
+from threadstudio_jezyk import T
 from threadstudio_profile import zarys_narzedzia, kontur
 from threadstudio_rodziny import RODZINY_UOGOLNIONE, status_pozycji
 from threadstudio_wymiary import wymiary
@@ -9,8 +10,8 @@ from threadstudio_wymiary import wymiary
 ROZMIAR = 300
 SKOKI = 3
 MIEDZ, GRAFIT, TLO, TEKST = "#D69B6A", "#5B6B7B", "#202832", "#F2F6FB"
-NAZWY_STATUSU = {"potwierdzone": "dane potwierdzone", "wyprowadzone": "wzory z normy",
-                 "zrodlo_wtorne": "tabele producentów", "przyblizone": "przybliżony",
+NAZWY_STATUSU = {"potwierdzone": T("dane potwierdzone"), "wyprowadzone": "wzory z normy",
+                 "zrodlo_wtorne": T("tabele producentów"), "przyblizone": T("przybliżony"),
                  "eksperymentalne": "eksperymentalny", "do_odbioru": "do odbioru"}
 
 

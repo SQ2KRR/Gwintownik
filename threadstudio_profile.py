@@ -6,6 +6,7 @@ z threadstudio_rodziny — boki zakotwiczone na średnicy podziałowej, łuki st
 w dnie i na wierzchołku, boki niesymetryczne.
 Punkt zarysu to (promień, przesunięcie osiowe t).
 """
+from threadstudio_jezyk import T
 from dataclasses import dataclass
 from math import atan2, cos, isfinite, pi, radians, sin, tan
 from threadstudio_rodziny import forma_rodziny
@@ -25,27 +26,27 @@ class Zarys:
 def zarys_narzedzia(podzialka, kat, rdzen, granica, wewnetrzny, rodzina):
     """Punkty (promień, przesunięcie osiowe), z zakładem w pustą przestrzeń."""
     if not all(isfinite(x) for x in (podzialka, kat, rdzen, granica)):
-        raise ValueError("Nieskończony parametr zarysu.")
+        raise ValueError(T("Nieskończony parametr zarysu."))
     forma = forma_rodziny(rodzina)
     if forma is not None:
         return zarys_formy(forma, podzialka, rdzen, granica, wewnetrzny)
     if not (podzialka > 0 and 0 < kat < 180 and 0 < rdzen < granica):
-        raise ValueError("Nieprawidłowe wymiary zarysu.")
+        raise ValueError(T("Nieprawidłowe wymiary zarysu."))
     eps = podzialka * .02
     r1 = rdzen / 2 - (eps if wewnetrzny else 0)
     r2 = granica / 2 + (0 if wewnetrzny else eps)
     if r1 <= 0:
-        raise ValueError("Narzędzie przekracza oś gwintu.")
+        raise ValueError(T("Narzędzie przekracza oś gwintu."))
     # Płaskie dna: model przybliżony; docelowo łuki i tolerancje normowe.
     pol_dna = podzialka * (.125 if rodzina == "Tr" else (1/16 if wewnetrzny else 1/12))
     bok = (r2-r1)*tan(radians(kat/2))
     if rodzina == "PG":
         pol_dna = min(pol_dna, (podzialka*.49-bok)*.8)
     if pol_dna <= 0:
-        raise ValueError("Brak miejsca na dno profilu.")
+        raise ValueError(T("Brak miejsca na dno profilu."))
     pol_otwarcia = pol_dna + bok
     if 2*pol_otwarcia >= podzialka:
-        raise ValueError("Zarys przecina sąsiedni zwój.")
+        raise ValueError(T("Zarys przecina sąsiedni zwój."))
     pol1, pol2 = (pol_otwarcia, pol_dna) if wewnetrzny else (pol_dna, pol_otwarcia)
     return Zarys(((r1,-pol1),(r2,-pol2),(r2,pol2),(r1,pol1)), (r1+r2)/2, podzialka)
 
@@ -53,13 +54,13 @@ def zarys_narzedzia(podzialka, kat, rdzen, granica, wewnetrzny, rodzina):
 def trapezowe_wymiary(d, p):
     """Wymiary podstawowe Tr; ograniczony zakres podziałek z tabeli luzu ac."""
     if not all(isfinite(x) for x in (d,p)) or not 0 < p < d:
-        raise ValueError("Nieprawidłowy rozmiar Tr.")
+        raise ValueError(T("Nieprawidłowy rozmiar Tr."))
     luzy = {1.5:.15, 2:.25, 3:.25, 4:.25, 5:.25, 6:.5, 7:.5, 8:.5, 9:.5, 10:.5, 12:.5}
     if p not in luzy:
-        raise ValueError("Podziałka Tr poza zakresem zweryfikowanego modelu próbnego.")
+        raise ValueError(T("Podziałka Tr poza zakresem zweryfikowanego modelu próbnego."))
     ac = luzy[p]
     if d <= p+2*ac:
-        raise ValueError("Rdzeń Tr ma niedodatnią średnicę.")
+        raise ValueError(T("Rdzeń Tr ma niedodatnią średnicę."))
     return d-p-2*ac, d-p, d+2*ac
 
 
@@ -88,7 +89,7 @@ def zarys_formy(forma, podzialka, rdzen, granica, wewnetrzny):
     """Wielokąt narzędzia: otwarcie → wierzchołek → bok → dno → bok → wierzchołek → otwarcie."""
     p = podzialka
     if not (p > 0 and 0 < rdzen < granica):
-        raise ValueError("Nieprawidłowe wymiary zarysu.")
+        raise ValueError(T("Nieprawidłowe wymiary zarysu."))
     r_p, dno, wierzch, otwarcie, r_dna, r_wierz = _uklad(forma, p, rdzen, granica, wewnetrzny)
     lewa, prawa = _boki(forma, p, r_p, wewnetrzny)
     granica_boku = LIMIT_BOKU * p
@@ -96,9 +97,9 @@ def zarys_formy(forma, podzialka, rdzen, granica, wewnetrzny):
     # dałby powierzchnię pokrywającą się z walcem, a OCCT gubi wtedy część ubytku (próba Rd).
     naroznik = (wierzch + otwarcie) / 2 if r_wierz > 0 else wierzch
     if lewa(dno) + prawa(dno) <= 1e-6 * p:
-        raise ValueError("Zarys za głęboki: boki przecinają się przed dnem.")
+        raise ValueError(T("Zarys za głęboki: boki przecinają się przed dnem."))
     if max(lewa(naroznik), prawa(naroznik)) >= granica_boku:
-        raise ValueError("Zarys przecina sąsiedni zwój.")
+        raise ValueError(T("Zarys przecina sąsiedni zwój."))
     punkty, promienie = _wielokat(lewa, prawa, dno, naroznik, otwarcie, r_dna, r_wierz, granica_boku)
     # Łuki stykające się w dnie (Whitworth) zostawiają krawędź ~1e-6 P; OCCT nie przeciąga
     # takiego zarysu po helisie (MakeSolid: NotDone). Scalamy punkty bliższe niż 1e-4 P.
