@@ -502,5 +502,6 @@
  "Śruba trapezowa calowa": "Дюймовый трапецеидальный винт",
  "Źródła niespójne albo zarys uproszczony; opis w polu uwaga.": "Источники расходятся или профиль упрощён; см. примечание.",
  "Źródła rozbieżne: tabela HUG podaje Ø zewn. śruby d + 0,1P, rdzeń d − P; tu d nominalne = Ø zewn. śruby, rdzeń d − 1,1P.": "Источники расходятся: таблица HUG даёт наружный Ø винта d + 0,1P, стержень d − P; здесь номинальный d — наружный Ø винта, стержень d − 1,1P.",
- "Źródło musi być jedną poprawną bryłą.": "Источник должен быть одним корректным телом."
+ "Źródło musi być jedną poprawną bryłą.": "Источник должен быть одним корректным телом.",
+ "Gwinty do druku 3D · {0}": "Резьбы для 3D-печати · {0}"
 }

@@ -7,6 +7,7 @@ try:
 except ImportError:
     from PySide6 import QtWidgets, QtCore
 import threadstudio_styl as styl
+import threadstudio_wyglad as okna
 from threadstudio_body import zakoncz
 from threadstudio_wymiary import RODZINY, NAZWY_RODZIN, DOMYSLNE_ROZMIARY, wymiary
 from threadstudio_otwor_wymiary import (
@@ -179,7 +180,6 @@ class PanelOtworu(QtWidgets.QWidget):
     def __init__(self, wsk=None, edytowany=None):
         super().__init__(Gui.getMainWindow())
         self.setObjectName(styl.NAZWA_PANELU)
-        self.setStyleSheet(styl.STYL)
         self.setMinimumWidth(330)
         self.wsk, self.nowe_wskazanie = wsk, None
         self.edytowany = self.ostatni_wynik = edytowany
@@ -208,7 +208,7 @@ class PanelOtworu(QtWidgets.QWidget):
         glowny.setSpacing(7)
         self.naglowek = QtWidgets.QLabel(T("Otwór gwintowany"))
         self.naglowek.setObjectName("naglowek")
-        glowny.addLayout(styl.naglowek_z_jezykiem(self.naglowek))
+        glowny.addWidget(self.naglowek)
         glowny.addWidget(self._przewijanie(), 1)
         self._stopka(glowny)
         self._polacz()
@@ -228,9 +228,7 @@ class PanelOtworu(QtWidgets.QWidget):
         formularz.setFieldGrowthPolicy(QtWidgets.QFormLayout.AllNonFixedFieldsGrow)
         uklad.addLayout(formularz)
         self._pola(formularz)
-        self.podglad = QtWidgets.QLabel()
-        self.podglad.setObjectName("wymiary")
-        self.podglad.setWordWrap(True)
+        self.podglad = styl.OpisWymiarow()
         uklad.addWidget(self.podglad)
         self._sekcja_polozenia(uklad)
         self._sekcja_ustawien(uklad)
@@ -342,7 +340,7 @@ class PanelOtworu(QtWidgets.QWidget):
         zamknij = QtWidgets.QPushButton(T("Zamknij panel"))
         zamknij.clicked.connect(self.zamknij)
         self.przycisk = QtWidgets.QPushButton(T("Utwórz otwór"))
-        self.przycisk.setObjectName("utworz")
+        okna.glowny(self.przycisk)
         self.przycisk.clicked.connect(self.utworz)
         rzad.addWidget(zamknij)
         rzad.addWidget(self.przycisk)

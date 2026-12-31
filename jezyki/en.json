@@ -502,5 +502,6 @@
  "Śruba trapezowa calowa": "Inch trapezoidal screw",
  "Źródła niespójne albo zarys uproszczony; opis w polu uwaga.": "Sources differ or the profile is simplified; see the note.",
  "Źródła rozbieżne: tabela HUG podaje Ø zewn. śruby d + 0,1P, rdzeń d − P; tu d nominalne = Ø zewn. śruby, rdzeń d − 1,1P.": "Sources differ: the HUG table gives a screw outer Ø of d + 0.1P and a core of d − P; here the nominal d is the screw outer Ø and the core is d − 1.1P.",
- "Źródło musi być jedną poprawną bryłą.": "The source must be one valid solid."
+ "Źródło musi być jedną poprawną bryłą.": "The source must be one valid solid.",
+ "Gwinty do druku 3D · {0}": "Threads for 3D printing · {0}"
 }

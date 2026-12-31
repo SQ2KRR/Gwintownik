@@ -3,7 +3,7 @@
 Jeden arkusz i te same fabryki kontrolek dla wszystkich paneli Gwintownik,
 żeby gwint na bryle, na powierzchni i otwór gwintowany wyglądały jednakowo.
 """
-from threadstudio_jezyk import T, przycisk_jezyka
+from threadstudio_jezyk import T
 
 try:
     from PySide import QtWidgets
@@ -14,21 +14,16 @@ except ImportError:
 
 NAZWA_PANELU = "ThreadStudioPanel"
 
-STYL = (
-    "#ThreadStudioPanel QLabel#naglowek {font-weight: 650; font-size: 18px;}"
-    "#ThreadStudioPanel QPushButton#utworz {border: 1px solid #E3AE83;"
-    "background: #E3AE83; color: #24201D; font-weight: bold; border-radius: 6px; padding: 8px;}"
-    "#ThreadStudioPanel QPushButton#utworz:hover {background: #F2C6A0;}"
-    "#ThreadStudioPanel QPushButton#utworz:disabled {background: palette(button); color: palette(mid); border-color: palette(mid);}"
-    "#ThreadStudioPanel QLabel#wymiary {border-left: 3px solid #D69B6A; padding: 6px; background: #253443; color: #F2F6FB; border-radius: 5px;}"
-    "#ThreadStudioPanel QLabel#zrodlo {border: 1px dashed #D69B6A; padding: 6px; border-radius: 5px;}"
-    "#ThreadStudioPanel QPushButton#wybor {padding: 6px 3px; border: 1px solid palette(mid); border-radius: 6px;}"
-    "#ThreadStudioPanel QPushButton#wybor:checked {background: #314252; color: #FFE0C4; border: 1px solid #D69B6A; font-weight: bold;}"
-    "#ThreadStudioPanel QPushButton#wybor:hover {border-color: #D69B6A;}"
-    "#ThreadStudioPanel QToolButton#sekcja {background:#293847; color:#F1F4F7; border-radius:5px; padding:6px; text-align:left;}"
-    "#ThreadStudioPanel QToolButton#sekcja:checked {color:#FFC28E;}"
-    "#ThreadStudioPanel QComboBox, #ThreadStudioPanel QDoubleSpinBox {min-height: 25px;}"
-)
+
+def wlasny(k):
+    """Elementy, których nie opisuje wspólny arkusz (threadstudio_wyglad.py)."""
+    return f"""
+QLabel#naglowek {{ font-weight: 600; }}
+QLabel#wymiary {{ border-left: 3px solid {k['akcent']}; padding: 6px 8px; background: {k['zaglebienie']}; border-radius: 4px; }}
+QLabel#zrodlo {{ border: 1px dashed {k['akcent']}; padding: 6px 8px; border-radius: 4px; }}
+QToolButton#sekcja {{ text-align: left; font-weight: 600; border-color: {k['linia']}; }}
+QToolButton#sekcja:checked {{ background: {k['podniesienie']}; }}
+"""
 
 
 def zwezaj(pole):
@@ -39,12 +34,21 @@ def zwezaj(pole):
     return pole
 
 
-def naglowek_z_jezykiem(tytul):
-    """Wiersz nagłówka: tytuł panelu i przycisk języka, wspólny dla dodatków SQ2KRR."""
-    rzad = QtWidgets.QHBoxLayout()
-    rzad.addWidget(tytul, 1)
-    rzad.addWidget(przycisk_jezyka(), 0, Qt.AlignTop)
-    return rzad
+class OpisWymiarow(QtWidgets.QLabel):
+    """Ramka z wymiarami; pusta znika, zamiast zostawiać pasek bez treści."""
+
+    def __init__(self):
+        super().__init__()
+        self.setObjectName("wymiary")
+        self.setWordWrap(True)
+        self.hide()
+
+    def setText(self, tekst):
+        super().setText(tekst)
+        self.setVisible(bool(tekst))
+
+    def clear(self):
+        self.setText("")
 
 
 def lista(wartosci):

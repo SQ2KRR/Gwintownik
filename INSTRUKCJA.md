@@ -1,4 +1,4 @@
-# Gwintownik 1.0
+# Gwintownik 1.1
 Skopiuj katalog Gwintownik z archiwum instalacyjnego do folderu Mod użytkownika FreeCAD. Uruchom ponownie FreeCAD i wybierz Gwintownik. Pracuj na kopiach dokumentów.
 
 Dostępne są 43 rozmiary M/MF, 10 G, 10 PG i 73 Tr. Tryb uproszczony tworzy gładką bryłę z metadanymi. Fizyczne zarysy są próbne. Przy zerowej kompensacji pary G i Tr wykazują kolizje w przekroju. Żadna rodzina nie ma potwierdzonego pasowania ani pełnej zgodności normowej.

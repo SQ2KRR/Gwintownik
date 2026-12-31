@@ -1,5 +1,6 @@
 """Poglądowy przekrój osiowy z profilem aktualnej rodziny."""
 from threadstudio_jezyk import T
+from threadstudio_wyglad import barwy
 try:
     from PySide import QtCore, QtGui, QtWidgets
 except ImportError:
@@ -33,7 +34,7 @@ class Przekroj(QtWidgets.QWidget):
         self.plik = None
         self.foto = QtWidgets.QPushButton(self)
         self.foto.setCursor(QtCore.Qt.PointingHandCursor)
-        self.foto.setStyleSheet("QPushButton {background:#fff; border: 1px solid #536576; border-radius:6px; padding:0;} QPushButton:hover {border:2px solid #FFC28E;}")
+        self.foto.setStyleSheet("QPushButton {background: #fff; padding: 0;}")   # zdjęcia mają białe tło w każdym motywie
         self.foto.clicked.connect(self.powieksz)
 
     def resizeEvent(self, zdarzenie):
@@ -99,9 +100,10 @@ class Przekroj(QtWidgets.QWidget):
         q = QtGui.QPainter(self)
         try:
             q.setRenderHint(QtGui.QPainter.Antialiasing)
+            k = barwy()
             kolor = QtGui.QColor
             q.setPen(QtCore.Qt.NoPen)
-            q.setBrush(kolor("#202832"))
+            q.setBrush(kolor(k['zaglebienie']))
             q.drawRoundedRect(self.rect(), 8, 8)
             q.translate(12, 61)
             q.setClipRect(0,-40,122,80)
@@ -122,12 +124,12 @@ class Przekroj(QtWidgets.QWidget):
                 if slepy:
                     kontur += [QtCore.QPointF(0,0), QtCore.QPointF(start,0)]
                 q.setPen(QtCore.Qt.NoPen)
-                q.setBrush(kolor("#8295A8"))
+                q.setBrush(kolor(k['skala']))
                 q.drawPolygon(QtGui.QPolygonF(kontur))
-                q.setPen(QtGui.QPen(kolor("#FFC28E"), 1.8))
+                q.setPen(QtGui.QPen(kolor(k['akcent']), 1.8))
                 q.drawPolyline(QtGui.QPolygonF(linia))
                 q.restore()
-            q.setPen(QtGui.QPen(kolor("#D0DFED"), 0.8, QtCore.Qt.DashLine))
+            q.setPen(QtGui.QPen(kolor(k['tekst_drugi']), 0.8, QtCore.Qt.DashLine))
             q.drawLine(0,0,120,0)
             q.setClipping(False)
             q.translate(0,0)
@@ -135,16 +137,16 @@ class Przekroj(QtWidgets.QWidget):
             font.setPixelSize(15)
             font.setBold(True)
             q.setFont(font)
-            q.setPen(kolor("#FFC28E"))
+            q.setPen(kolor(k['akcent']))
             q.drawText(0,-39,p.rozmiar.replace("x","×"))
             font.setPixelSize(12)
             font.setBold(False)
             q.setFont(font)
-            q.setPen(kolor("#F2F6FB"))
+            q.setPen(kolor(k['tekst']))
             q.drawText(0,45,f"P {w.podzialka_mm:.3f} mm · {w.kat_deg:g}°")
             podpis = T("Otwór ślepy") if slepy else T("Otwór przelotowy") if wew and not powierzchnia else T("Wewnętrzny") if wew else T("Zewnętrzny")
             q.drawText(0,61,podpis)
-            q.setPen(kolor("#FFC28E"))
+            q.setPen(kolor(k['akcent']))
             q.drawText(139,55,self.opis + "  +")
         finally:
             q.end()

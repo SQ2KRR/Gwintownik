@@ -3,9 +3,10 @@ from threadstudio_jezyk import T, przecinek
 import os
 import FreeCADGui as Gui
 import FreeCAD as App
-from threadstudio_diagnostyka import raport
+from threadstudio_diagnostyka import WERSJA, raport
 from threadstudio_przekroj import Przekroj
 import threadstudio_styl as styl
+import threadstudio_wyglad as okna
 from threadstudio_rodziny import ostrzezenie
 try:
     from PySide import QtWidgets, QtCore
@@ -38,7 +39,6 @@ class Panel(QtWidgets.QWidget):
         self.reczny_otwor = False
         self.wykonuje = False
         self.setObjectName("ThreadStudioPanel")
-        self.setStyleSheet(styl.STYL)
         uklad = QtWidgets.QVBoxLayout(self)
         uklad.setContentsMargins(12,8,12,10)
         uklad.setSpacing(7)
@@ -46,7 +46,7 @@ class Panel(QtWidgets.QWidget):
         # Rodzaj wybiera pasek nawigacji, panel pokazuje tylko jego warianty.
         opis.setObjectName("naglowek")
         opis.setWordWrap(True)
-        uklad.addLayout(styl.naglowek_z_jezykiem(opis))
+        uklad.addWidget(opis)
         przewijanie = QtWidgets.QScrollArea()
         przewijanie.setFrameShape(QtWidgets.QFrame.NoFrame)
         przewijanie.setWidgetResizable(True)
@@ -246,9 +246,7 @@ class Panel(QtWidgets.QWidget):
         uklad.addWidget(self.przelacz_rozszerzone)
         uklad.addWidget(self.rozszerzone)
         self.rozszerzone.hide()
-        self.podglad = QtWidgets.QLabel()
-        self.podglad.setObjectName("wymiary")
-        self.podglad.setWordWrap(True)
+        self.podglad = styl.OpisWymiarow()
         uklad.insertWidget(1,self.podglad)
         uklad.addStretch()
         self.status = QtWidgets.QLabel()
@@ -275,7 +273,7 @@ class Panel(QtWidgets.QWidget):
         przyciski = QtWidgets.QHBoxLayout()
         anuluj = QtWidgets.QPushButton(T("Zamknij panel"))
         self.przycisk = QtWidgets.QPushButton(T("Utwórz gwint"))
-        self.przycisk.setObjectName("utworz")
+        okna.glowny(self.przycisk)
         przyciski.addWidget(anuluj)
         przyciski.addWidget(self.przycisk)
         glowny.addLayout(przyciski)
@@ -808,12 +806,6 @@ def _dok():
     if _DOK is None:
         _DOK = QtWidgets.QDockWidget("Gwintownik", okno)
         _DOK.setObjectName("ThreadStudioDock")
-        # Prawy inspektor STUDIO; drzewo modelu pozostaje po lewej.
-        _DOK.setAllowedAreas(QtCore.Qt.RightDockWidgetArea)
-        okno.addDockWidget(QtCore.Qt.RightDockWidgetArea, _DOK)
-    if _DOK.isFloating() or okno.dockWidgetArea(_DOK) != QtCore.Qt.RightDockWidgetArea:
-        _DOK.setFloating(False)
-        okno.addDockWidget(QtCore.Qt.RightDockWidgetArea, _DOK)
     return _DOK
 
 
@@ -907,18 +899,19 @@ def osadz(panel):
     dok = _dok()
     kontener = QtWidgets.QWidget()
     kontener.setObjectName(styl.NAZWA_PANELU)
-    kontener.setStyleSheet(styl.STYL)
     uklad = QtWidgets.QVBoxLayout(kontener)
     uklad.setContentsMargins(0, 0, 0, 0)
-    uklad.addLayout(_nawigacja(panel))
+    uklad.addWidget(okna.Naglowek("Gwintownik", T("Gwinty do druku 3D · {0}").format(WERSJA), Path(__file__).with_name("thread.svg")))
+    nawigacja = _nawigacja(panel)
+    nawigacja.setContentsMargins(12, 2, 12, 0)
+    uklad.addLayout(nawigacja)
     uklad.addWidget(panel, 1)
     poprzedni = dok.widget()
     dok.setWidget(kontener)
     if poprzedni is not None and poprzedni is not kontener:
         poprzedni.deleteLater()
-    dok.show()
-    dok.raise_()
-    Gui.getMainWindow().resizeDocks([dok], [365], QtCore.Qt.Horizontal)
+    okna.ubierz(kontener, styl.wlasny)
+    okna.pokaz_dok(dok)
     return panel
 
 

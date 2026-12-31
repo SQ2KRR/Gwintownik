@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik 1.0
+# Gwintownik 1.1
 
 **Polski** · [English](README.en.md) · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Wybierasz gwint z katalogu, a dodatek tworzy go jako nową bryłę albo na wskaz
 
 | Wersja | Stan | Wymagania | Licencja |
 |:---:|:---:|:---:|:---:|
-| 1.0 | rozwojowa | FreeCAD 26.3 | [MIT](LICENSE) |
+| 1.1 | rozwojowa | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Pobierz wersję 1.0](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-1.0.zip)
+### [⬇ Pobierz wersję 1.1](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-1.1.zip)
 
 <table>
 <tr>
