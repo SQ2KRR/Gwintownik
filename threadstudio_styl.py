@@ -3,7 +3,7 @@
 Jeden arkusz i te same fabryki kontrolek dla wszystkich paneli Gwintownik,
 żeby gwint na bryle, na powierzchni i otwór gwintowany wyglądały jednakowo.
 """
-from threadstudio_jezyk import T
+from threadstudio_jezyk import T, przycisk_jezyka
 
 try:
     from PySide import QtWidgets
@@ -37,6 +37,14 @@ def zwezaj(pole):
     pole.setMinimumContentsLength(12)
     pole.view().setTextElideMode(Qt.ElideNone)
     return pole
+
+
+def naglowek_z_jezykiem(tytul):
+    """Wiersz nagłówka: tytuł panelu i przycisk języka, wspólny dla dodatków SQ2KRR."""
+    rzad = QtWidgets.QHBoxLayout()
+    rzad.addWidget(tytul, 1)
+    rzad.addWidget(przycisk_jezyka(), 0, Qt.AlignTop)
+    return rzad
 
 
 def lista(wartosci):

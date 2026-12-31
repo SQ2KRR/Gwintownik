@@ -208,7 +208,7 @@ class PanelOtworu(QtWidgets.QWidget):
         glowny.setSpacing(7)
         self.naglowek = QtWidgets.QLabel(T("Otwór gwintowany"))
         self.naglowek.setObjectName("naglowek")
-        glowny.addWidget(self.naglowek)
+        glowny.addLayout(styl.naglowek_z_jezykiem(self.naglowek))
         glowny.addWidget(self._przewijanie(), 1)
         self._stopka(glowny)
         self._polacz()

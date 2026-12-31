@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik 0.9
+# Gwintownik 1.0
 
 [Polski](README.md) · **English** · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Choose a thread from the catalogue and the add-on creates it as a new body or on
 
 | Version | Status | Requires | Licence |
 |:---:|:---:|:---:|:---:|
-| 0.9 | in development | FreeCAD 26.3 | [MIT](LICENSE) |
+| 1.0 | in development | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Download version 0.9](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-0.9.zip)
+### [⬇ Download version 1.0](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-1.0.zip)
 
 <table>
 <tr>

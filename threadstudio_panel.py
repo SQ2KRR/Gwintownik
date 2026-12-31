@@ -46,7 +46,7 @@ class Panel(QtWidgets.QWidget):
         # Rodzaj wybiera pasek nawigacji, panel pokazuje tylko jego warianty.
         opis.setObjectName("naglowek")
         opis.setWordWrap(True)
-        uklad.addWidget(opis)
+        uklad.addLayout(styl.naglowek_z_jezykiem(opis))
         przewijanie = QtWidgets.QScrollArea()
         przewijanie.setFrameShape(QtWidgets.QFrame.NoFrame)
         przewijanie.setWidgetResizable(True)

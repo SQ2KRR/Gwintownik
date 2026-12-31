@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 1.0 — 31.12.2026
+
+- **Przycisk języka z flagą w nagłówku panelu.** Do wyboru: Auto (jak FreeCAD), polski, angielski i rosyjski. Wygląda tak samo we wszystkich dodatkach SQ2KRR.
+- Wybór języka jest wspólny: zmiana w jednym dodatku działa w pozostałych. Program proponuje ponowne uruchomienie FreeCAD, żeby cały interfejs zmienił się naraz.
+- Numer 1.0 wynika z zasady numeracji: po 0.9 jest 1.0. Modele gwintów są takie same jak w 0.9.
+
 ## 0.9 — 30.12.2026
 
 - Napis „Brak normy” przy gwincie prostokątnym jest przetłumaczony na angielski i rosyjski.
