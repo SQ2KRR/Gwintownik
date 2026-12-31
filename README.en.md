@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik 1.1
+# Gwintownik (Threads) 1.2
 
 [Polski](README.md) · **English** · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Choose a thread from the catalogue and the add-on creates it as a new body or on
 
 | Version | Status | Requires | Licence |
 |:---:|:---:|:---:|:---:|
-| 1.1 | in development | FreeCAD 26.3 | [MIT](LICENSE) |
+| 1.2 | in development | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Download version 1.1](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-1.1.zip)
+### [⬇ Download version 1.2](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-1.2.zip)
 
 <table>
 <tr>
@@ -39,7 +39,7 @@ Choose a thread from the catalogue and the add-on creates it as a new body or on
 
 1. Remove the old `ThreadStudio` folder from `Mod` if it is there. Run `App.getUserAppDataDir()` in the FreeCAD Python console to find the data folder.
 2. Extract the package into `Mod`. You should get `Mod/Gwintownik/InitGui.py`.
-3. Restart FreeCAD and select the **Gwintownik** workbench.
+3. Restart FreeCAD and select the **Gwintownik (Threads)** workbench.
 
 ## First steps
 

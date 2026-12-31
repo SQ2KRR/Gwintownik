@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 1.2 — 31.12.2026
+
+- Po angielsku i rosyjsku obok polskiej nazwy jest dopisek, co dodatek robi: **Gwintownik (Threads)**. Widać go na liście środowisk, w menu i na stronie projektu. Po polsku nazwa jest bez zmian.
+- Gwinty są takie same jak w 1.1.
+
 ## 1.1 — 31.12.2026
 
 - Modele gwintów są takie same jak w 1.0.
