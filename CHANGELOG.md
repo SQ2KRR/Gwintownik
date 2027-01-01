@@ -1,5 +1,18 @@
 # Historia zmian
 
+## 2.0 — 1.01.2027
+
+Numer 2.0, bo zmienia się obsługa panelu i dochodzi dokumentacja modelu. Gwinty są takie same jak w 1.2.
+
+- **Panel jak w pozostałych dodatkach.** Pod nagłówkiem jest przełącznik **Prosty | Zaawansowany**. Prosty pokazuje ponumerowane kroki i najważniejsze wymiary, zaawansowany wszystko. Żadna opcja nie zniknęła, a wartości ustawione w trybie zaawansowanym zostają.
+- **Wybór z rysunkami.** Krok 1 to trzy obrazki: otwór gwintowany, gwint zewnętrzny, tuleja lub nakrętka. Lista rodzin pokazuje zarys każdego gwintu.
+- **Co robi to ustawienie?** Pasek nad przyciskami opisuje pole, na którym stoi mysz albo kursor. Działa także przy wyłączonych dymkach i daje się zwinąć.
+- **Każde pole i przycisk ma opis.** Pilnuje tego test.
+- **Dokumentacja…** Nowy przycisk opisuje gotowy gwint albo otwór: widok modelu, lista części, wnętrze w przekroju, wymiary i uwagi przed drukiem. Zapiszesz ją w PDF albo w jednym pliku HTML.
+- **Główny przycisk** stoi pierwszy i ma całą szerokość panelu, pomocnicze są pod nim.
+- **Poprawka:** po angielsku i rosyjsku nie dało się nagwintować istniejącego walca, bo właściwość dostawała przetłumaczoną nazwę.
+- Sprawdzono w FreeCAD 26.3 pod Linuksem, w oknie na wirtualnym ekranie. Nie sprawdzono w Windows, we Flatpaku ani w starszych wersjach FreeCAD. Niczego nie wydrukowano.
+
 ## 1.2 — 31.12.2026
 
 - Po angielsku i rosyjsku obok polskiej nazwy jest dopisek, co dodatek robi: **Gwintownik (Threads)**. Widać go na liście środowisk, w menu i na stronie projektu. Po polsku nazwa jest bez zmian.

@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik (Threads) 1.2
+# Gwintownik (Threads) 2.0
 
 **Polski** · [English](README.en.md) · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Wybierasz gwint z katalogu, a dodatek tworzy go jako nową bryłę albo na wskaz
 
 | Wersja | Stan | Wymagania | Licencja |
 |:---:|:---:|:---:|:---:|
-| 1.2 | rozwojowa | FreeCAD 26.3 | [MIT](LICENSE) |
+| 2.0 | rozwojowa | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Pobierz wersję 1.2](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-1.2.zip)
+### [⬇ Pobierz wersję 2.0](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-2.0.zip)
 
 <table>
 <tr>
@@ -30,6 +30,7 @@ Wybierasz gwint z katalogu, a dodatek tworzy go jako nową bryłę albo na wskaz
 - Regulowany luz i warianty otworów do druku FDM
 - Gniazda nakrętek i wkładek termicznych
 - Ilustrowany katalog zastosowań: 633 pozycje
+- Tryb prosty i zaawansowany, opis każdego ustawienia oraz dokumentacja modelu z widokiem, przekrojem i wymiarami, do PDF albo HTML
 
 ## Instalacja
 

@@ -55,6 +55,24 @@ def _nowa_tuleja():
     pokaz_panel(wewnetrzny=True)
 
 
+# Opis każdego pola: dymek po najechaniu i pole „Co robi to ustawienie?”. Klucz to nazwa pola w panelu.
+OPISY_POL = {
+    "cofnij": T("Usuwa ostatnio dodany punkt. Pozostałe punkty zostają na miejscu."),
+    "rodzina": T("Rodzaj gwintu: metryczny, rurowy, calowy i inne. Od rodziny zależy lista rozmiarów i kształt zarysu."),
+    "rozmiar": T("Rozmiar gwintu z wybranej rodziny. Program podstawia do niego średnice i podziałkę."),
+    "model": T("Co powstaje w otworze: zwoje w modelu, gładki otwór pod gwintownik albo wkręt, gniazdo wkładki lub nakrętki. "
+               "Opis każdej pozycji jest po rozwinięciu listy."),
+    "na_wylot": T("Gwint przez całą grubość ścianki. Wyłącz, żeby podać krótszą długość gwintu."),
+    "dlugosc": T("Długość części otworu z gwintem, liczona od czoła ściany."),
+    "glebokosc": T("Głębokość całego otworu nieprzelotowego. Musi być większa od długości gwintu, żeby śruba nie oparła się o dno."),
+    "dno": T("Kształt dna otworu nieprzelotowego: stożek jak po wiertle albo płaskie dno, które łatwiej wydrukować."),
+    "szerokosc": T("Szerokość rowka za gwintem, mierzona wzdłuż osi otworu."),
+    "luz_podciecia": T("O ile rowek jest głębszy od dna zwoju. Dzięki temu śruba wkręca się do końca gwintu."),
+    "du": T("Przesuwa wszystkie otwory wzdłuż osi U ściany. Wartość ujemna przesuwa w drugą stronę."),
+    "dv": T("Przesuwa wszystkie otwory wzdłuż osi V ściany. Wartość ujemna przesuwa w drugą stronę."),
+    "lewy": T("Gwint lewy: wkręca się w lewo. Zostaw wyłączone dla zwykłych śrub."),
+}
+
 PODPOWIEDZ = (T("LPM: dodaj punkt · przeciągnij czerwony punkt, aby go przesunąć · "
               "klik w punkt bez ruchu: usuń · krawędź okręgu: jego środek"))
 
@@ -212,6 +230,7 @@ class PanelOtworu(QtWidgets.QWidget):
         glowny.addWidget(self._przewijanie(), 1)
         self._stopka(glowny)
         self._polacz()
+        styl.opisz(self, OPISY_POL)
 
     def _przewijanie(self):
         przewijanie = QtWidgets.QScrollArea()
@@ -245,6 +264,7 @@ class PanelOtworu(QtWidgets.QWidget):
         self.wskaz = QtWidgets.QPushButton(T("Zmień punkty"))
         self.wskaz.setToolTip(T("LPM na ścianie dodaje punkt, LPM na czerwonym punkcie go usuwa."))
         self.cofnij = QtWidgets.QPushButton(T("Cofnij punkt"))
+        self.opis_zrodla.setToolTip(T("Skąd program bierze położenie otworów: z punktów klikniętych na ścianie albo z okręgów zaznaczonego szkicu."))
         self.edytuj_szkic = QtWidgets.QPushButton(T("Edytuj szkic"))
         self.edytuj_szkic.setToolTip(T("Przesuń okrąg w szkicu; otwór podąży za nim."))
         for przycisk in (self.wskaz, self.cofnij, self.edytuj_szkic):
@@ -254,10 +274,12 @@ class PanelOtworu(QtWidgets.QWidget):
         return uklad
 
     def _pola(self, f):
-        pasek, self.typy = styl.para_wyboru(TYPY, self, self.odswiez)
+        pasek, self.typy = styl.para_wyboru(TYPY, self, self.odswiez, (
+            T("Otwór przez całą ściankę. Śruba może wyjść z drugiej strony."),
+            T("Otwór o podanej głębokości, z dnem. Druga strona ścianki zostaje cała.")))
         self.typy[1].setChecked(True)
         f.addRow(pasek)
-        self.rodzina = styl.lista(NAZWY_RODZIN)
+        self.rodzina = styl.lista_rodzin(NAZWY_RODZIN)
         self.rozmiar = styl.zwezaj(QtWidgets.QComboBox())
         f.addRow(T("Rodzina"), self.rodzina)
         f.addRow(T("Rozmiar"), self.rozmiar)
@@ -336,17 +358,16 @@ class PanelOtworu(QtWidgets.QWidget):
         self.postep.setRange(0, 0)
         self.postep.setTextVisible(False)
         self.postep.hide()
-        rzad = QtWidgets.QHBoxLayout()
         zamknij = QtWidgets.QPushButton(T("Zamknij panel"))
+        zamknij.setToolTip(T("Chowa panel Gwintownika. Otwory już utworzone zostają w dokumencie."))
         zamknij.clicked.connect(self.zamknij)
         self.przycisk = QtWidgets.QPushButton(T("Utwórz otwór"))
+        self.przycisk.setToolTip(T("Tworzy otwory gwintowane we wskazanych punktach albo zapisuje zmiany edytowanego otworu."))
         okna.glowny(self.przycisk)
         self.przycisk.clicked.connect(self.utworz)
-        rzad.addWidget(zamknij)
-        rzad.addWidget(self.przycisk)
-        for widzet in (self.status, self.postep):
-            glowny.addWidget(widzet)
-        glowny.addLayout(rzad)
+        self.status.setToolTip(T("Stan otworu: co program dobrał, czego brakuje albo co poprawić."))
+        from threadstudio_dokumentacja import przycisk_dokumentacji
+        styl.stopka(glowny, self.status, self.postep, (zamknij, przycisk_dokumentacji(self)), self.przycisk)
 
     def _polacz(self):
         self.wskaz.clicked.connect(self.przelacz_wskazywanie)

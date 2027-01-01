@@ -1,7 +1,7 @@
 """Diagnostyka na żądanie. Nie zapisuje historii ani danych dokumentu."""
 from threadstudio_jezyk import T
 
-WERSJA = "1.2"
+WERSJA = "2.0"
 
 
 def raport(p, status: str, wersja: str, powierzchnia: bool) -> str:

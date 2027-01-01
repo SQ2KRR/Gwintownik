@@ -181,9 +181,9 @@ class CechaNaWalcu:
             obj.addProperty(typ,n,"Gwintownik")
             setattr(obj,n,v)
         dodaj("App::PropertyLink","Zrodlo",zrodlo)
-        dodaj("App::PropertyString",T("Powierzchnia"),nazwa)
+        dodaj("App::PropertyString","Powierzchnia",nazwa)
         dodaj("App::PropertyFloatList","Sygnatura",_sygnatura(w))
-        for n in ("Zrodlo",T("Powierzchnia"),"Sygnatura"):
+        for n in ("Zrodlo","Powierzchnia","Sygnatura"):
             obj.setEditorMode(n,1)
         dodaj("App::PropertyString","Rodzina",rodzina)
         dodaj("App::PropertyString","Rozmiar",rozmiar)

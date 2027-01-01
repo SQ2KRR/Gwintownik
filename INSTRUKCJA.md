@@ -1,7 +1,14 @@
-# Gwintownik 1.2
+# Gwintownik 2.0
 Skopiuj katalog Gwintownik z archiwum instalacyjnego do folderu Mod użytkownika FreeCAD. Uruchom ponownie FreeCAD i wybierz Gwintownik. Pracuj na kopiach dokumentów.
 
 Dostępne są 43 rozmiary M/MF, 10 G, 10 PG i 73 Tr. Tryb uproszczony tworzy gładką bryłę z metadanymi. Fizyczne zarysy są próbne. Przy zerowej kompensacji pary G i Tr wykazują kolizje w przekroju. Żadna rodzina nie ma potwierdzonego pasowania ani pełnej zgodności normowej.
+
+## Panel: tryb prosty, zaawansowany i dokumentacja (od 2.0)
+Pod nagłówkiem panelu jest przełącznik **Prosty | Zaawansowany**. Prosty pokazuje dwa ponumerowane kroki: co gwintujesz (trzy obrazki) oraz wymiary i opcje. Zaawansowany dodaje korektę położenia, luz promieniowy, kierunek gwintu i diagnostykę. Ustawienia schowane w trybie prostym zachowują wartości.
+
+Pasek **Co robi to ustawienie?** nad przyciskami opisuje pole, na którym stoi mysz albo kursor. Działa także wtedy, gdy dymki są wyłączone przyciskiem **?**, i daje się zwinąć.
+
+Przycisk **Dokumentacja…** opisuje gwint albo otwór, który panel właśnie utworzył albo edytuje: widok modelu, lista części, wnętrze w przekroju, wymiary i uwagi przed drukiem. Okno zapisuje ją w PDF albo w jednym pliku HTML. Rysunki pochodzą z modelu CAD, nie są zdjęciami.
 
 ## Język
 Panel, polecenia i komunikaty są po polsku, angielsku i rosyjsku. Dodatek bierze język z ustawień FreeCAD; w innych językach pokazuje angielski. Stały wybór: menu Gwintownik → Język / Language, potem ponowne uruchomienie FreeCAD. Nazwy właściwości w zakładce Dane zostają po polsku, bo są zapisane w dokumentach.

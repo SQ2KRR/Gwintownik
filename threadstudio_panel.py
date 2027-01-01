@@ -7,6 +7,7 @@ from threadstudio_diagnostyka import WERSJA, raport
 from threadstudio_przekroj import Przekroj
 import threadstudio_styl as styl
 import threadstudio_wyglad as okna
+from threadstudio_panel_wspolny import Galeria, Krok, OpisOpcji, PrzelacznikTrybu, naglowek_kroku, ponumeruj
 from threadstudio_rodziny import ostrzezenie
 try:
     from PySide import QtWidgets, QtCore
@@ -26,6 +27,44 @@ try:
     from PySide import QtGui
 except ImportError:
     from PySide6 import QtGui
+
+# Opis każdego pola: dymek po najechaniu i pole „Co robi to ustawienie?”. Klucz to nazwa pola w panelu.
+OPISY_POL = {
+    "rodzina": T("Rodzaj gwintu: metryczny, rurowy, calowy i inne. Od rodziny zależy lista rozmiarów i kształt zarysu."),
+    "rozmiar": T("Rozmiar gwintu z wybranej rodziny. Program podstawia do niego średnice i podziałkę."),
+    "grupa": T("Zawęża katalog do jednej dziedziny, na przykład fotografii, hydrauliki albo elektroniki."),
+    "szukaj": T("Szuka w katalogu po oznaczeniu albo nazwie. Wystarczy kawałek, na przykład PG16."),
+    "lista_specjalna": T("Pozycje katalogu pasujące do wyszukiwania. Dwuklik ustawia gwint w panelu."),
+    "opis_specjalny": T("Opis wybranej pozycji katalogu: zastosowanie, norma i stan danych."),
+    "wybierz_specjalny": T("Przenosi rodzinę i rozmiar wybranej pozycji do panelu. Pozostałe wymiary możesz potem zmienić."),
+    "wysokosc": T("Wysokość całej bryły wzdłuż osi gwintu."),
+    "dlugosc": T("Długość części z gwintem, liczona od czoła bryły."),
+    "scianka": T("Grubość ścianki mierzona promieniowo od dna zwoju. Im grubsza, tym większa średnica bryły."),
+    "procent": T("Średnica otworu w rurce jako część średnicy rdzenia gwintu. Mniejsza wartość zostawia grubszą ściankę."),
+    "dodatkowa": T("Średnica podana ręcznie: otworu w rurce albo zewnętrzna tulei."),
+    "glebokosc": T("Głębokość otworu ślepego. Musi być większa od długości gwintu, żeby śruba nie oparła się o dno."),
+    "szerokosc": T("Szerokość rowka za gwintem, mierzona wzdłuż osi."),
+    "luz_rowka": T("O ile rowek jest głębszy od dna zwoju. Dzięki temu śruba wkręca się do końca gwintu."),
+    "odsuniecie": T("Odległość początku gwintu od wybranego końca walca."),
+    "strona": T("Od którego końca walca liczyć odsunięcie gwintu."),
+    "zapamietaj": T("Zapamiętuje obecny sposób doboru średnicy jako początkowy dla nowych gwintów tego rodzaju."),
+    "cala": T("Gwint przez całą długość tulei. Wyłącz, żeby podać krótszą długość gwintu."),
+    "lewy": T("Gwint lewy: wkręca się w lewo. Zostaw wyłączone dla zwykłych śrub."),
+    "reprezentacja": T("Ze zwojami: prawdziwy gwint do druku. Bez zwojów: gładki walec o średnicy gwintu, szybki w przeliczaniu."),
+    "raport": T("Pokazuje wymiary, które program wyliczył z obecnych ustawień, bez tworzenia bryły."),
+    "status": T("Stan gwintu: co program dobrał, czego brakuje albo co poprawić."),
+    "przekroj": T("Poglądowy przekrój przez oś: śruba i nakrętka z zarysem wybranej rodziny."),
+    "zakladki": T("Standardowe: rodzina i rozmiar z list. Katalog: gotowe gwinty według zastosowania."),
+}
+OPISY_RODZAJOW = {
+    "Zewnętrzny": T("Gwint na zewnątrz bryły, jak na śrubie."),
+    "Wewnętrzny": T("Gwint w otworze, jak w nakrętce."),
+    "Walec": T("Pełna bryła: wałek z gwintem albo walec z gwintowanym otworem ślepym."),
+    "Rura": T("Bryła z otworem na wylot: rurka z gwintem zewnętrznym albo tuleja z wewnętrznym."),
+}
+OPISY_OSI = (T("Przesunięcie Body wzdłuż osi X."), T("Przesunięcie Body wzdłuż osi Y."), T("Przesunięcie Body wzdłuż osi Z."),
+             T("Obrót Body wokół osi Z."), T("Obrót Body wokół osi Y."), T("Obrót Body wokół osi X."))
+
 
 class Panel(QtWidgets.QWidget):
     def __init__(self, zaznaczenie=None, wewnetrzny=False):
@@ -68,7 +107,7 @@ class Panel(QtWidgets.QWidget):
             (T("Wałek — zewnętrzny"), T("Rurka — zewnętrzny"),
              T("Tuleja — wewnętrzny"), T("Walec — otwór ślepy")), OPERACJE))
         self.operacja.setCurrentIndex(1)
-        self.rodzina = lista(NAZWY_RODZIN)
+        self.rodzina = styl.lista_rodzin(NAZWY_RODZIN)
         self.rozmiar = styl.zwezaj(QtWidgets.QComboBox())
         self.wysokosc = liczba(12)
         self.dlugosc = liczba(12)
@@ -120,6 +159,7 @@ class Panel(QtWidgets.QWidget):
                 przycisk.setObjectName("wybor")
                 przycisk.setCheckable(True)
                 przycisk.setAutoExclusive(True)
+                przycisk.setToolTip(OPISY_RODZAJOW[nazwa])
                 przycisk.clicked.connect(self.wybierz_operacje)
                 para.append(przycisk)
                 rzad.addWidget(przycisk)
@@ -210,9 +250,11 @@ class Panel(QtWidgets.QWidget):
                 pole.setDecimals(5)
                 if i>=3:
                     pole.setSuffix("°")
+                pole.setToolTip(OPISY_OSI[i])
                 self.osie.append(pole)
                 pola.addRow(nazwa,pole)
             reset = QtWidgets.QPushButton(T("Wyzeruj położenie"))
+            reset.setToolTip(T("Ustawia wszystkie przesunięcia i obroty Body na zero."))
             reset.clicked.connect(self.wyzeruj)
             pola.addRow(reset)
             opis_osi = QtWidgets.QLabel(T("Względem rodzica Body. Obrót Z–Y–X według konwencji FreeCAD (yaw, pitch, roll)."))
@@ -270,13 +312,15 @@ class Panel(QtWidgets.QWidget):
         self.raport = QtWidgets.QPushButton(T("Sprawdź bieżące ustawienia"))
         rozszerzone.addRow(self.raport)
         self.raport.clicked.connect(self.pokaz_diagnostyke)
-        przyciski = QtWidgets.QHBoxLayout()
         anuluj = QtWidgets.QPushButton(T("Zamknij panel"))
+        anuluj.setToolTip(T("Chowa panel Gwintownika. Gwinty już utworzone zostają w dokumencie."))
         self.przycisk = QtWidgets.QPushButton(T("Utwórz gwint"))
+        self.przycisk.setToolTip(T("Tworzy bryłę z gwintem, gwintuje zaznaczoną powierzchnię albo zapisuje zmiany edytowanego gwintu."))
         okna.glowny(self.przycisk)
-        przyciski.addWidget(anuluj)
-        przyciski.addWidget(self.przycisk)
-        glowny.addLayout(przyciski)
+        from threadstudio_dokumentacja import przycisk_dokumentacji
+        glowny.removeWidget(self.status)
+        glowny.removeWidget(self.postep)
+        styl.stopka(glowny, self.status, self.postep, (anuluj, przycisk_dokumentacji(self)), self.przycisk)
         anuluj.clicked.connect(self.zamknij_panel)
         self.przycisk.clicked.connect(self.utworz_bryle)
         self.zakladki.currentChanged.connect(self.dopasuj_zakladke)
@@ -328,6 +372,7 @@ class Panel(QtWidgets.QWidget):
                 self.rozmiar.setCurrentText(nazwa)
             self.przycisk.setText(T("Gwintuj powierzchnię"))
             self.odswiez()
+        styl.opisz(self, OPISY_POL)
 
     def wyzeruj(self):
         for pole in self.osie:
@@ -606,8 +651,8 @@ class Panel(QtWidgets.QWidget):
         pelny = pelny or (tuleja and self.cala.isChecked())
         self.etykieta_dlugosci.setVisible(not pelny)
         self.dlugosc.setVisible(not pelny)
-        self.wysokosc.setToolTip(T("Gwint na całej wysokości. W ustawieniach możesz skrócić gwint.") if tuleja else T("Gwint na całej wysokości bryły.") if pelny else "")
-        self.dlugosc.setToolTip(T("Gwint obejmuje całą wysokość bryły.") if pelny else "")
+        self.wysokosc.setToolTip(T("Gwint na całej wysokości. W ustawieniach możesz skrócić gwint.") if tuleja else T("Gwint na całej wysokości bryły.") if pelny else OPISY_POL["wysokosc"])
+        self.dlugosc.setToolTip(T("Gwint obejmuje całą wysokość bryły.") if pelny else OPISY_POL["dlugosc"])
         if pelny:
             self.dlugosc.blockSignals(True)
             self.dlugosc.setValue(self.wysokosc.value())
@@ -870,30 +915,70 @@ def _rodzaj_panelu(panel):
     return "wew" if panel.operacja.currentData() in ("Tuleja", "Otwor slepy") else "zew"
 
 
+RODZAJE = (
+    ("wew", T("Otwór gwintowany"), T("Gwint w istniejącej bryle: kliknij punkty na ścianie albo zaznacz szkic z okręgami. "
+                                     "Zaznaczona ściana istniejącego otworu: gwint na niej."), "gwint_wewnetrzny.svg"),
+    ("zew", T("Gwint zewnętrzny"), T("Zaznaczony wałek: gwint na nim. Bez zaznaczenia: nowa śruba, wałek albo rurka z gwintem."),
+     "gwint_zewnetrzny.svg"),
+    ("tuleja", T("Tuleja lub nakrętka"), T("Nowa bryła z gwintem wewnętrznym: tuleja, nakrętka albo walec z otworem ślepym."), "tuleja.svg"),
+)
+def _ustawienia():
+    return App.ParamGet("User parameter:BaseApp/Preferences/Mod/Gwintownik")
+
+
+def _rozwin_rodzaje(tak):
+    """Lista rodzajów jest rozwinięta, dopóki użytkownik czegoś nie wybierze; potem wybór widać w nagłówku kroku."""
+    _ustawienia().SetBool("RodzajeRozwiniete", tak)
+
+
+def _rodzaj_w_galerii(panel):
+    if isinstance(panel, Panel) and panel.zaznaczenie is None and panel.operacja.currentData() in ("Tuleja", "Otwor slepy"):
+        return "tuleja"
+    return _rodzaj_panelu(panel)
+
+
+def _wybierz_rodzaj(panel, rodzaj):
+    _rozwin_rodzaje(False)
+    dzialanie = {"wew": gwint_wewnetrzny, "zew": gwint_zewnetrzny, "tuleja": lambda: pokaz_panel(wewnetrzny=True)}[rodzaj]
+    _wykonaj(panel, dzialanie)
+
+
 def _nawigacja(panel):
-    pasek = QtWidgets.QHBoxLayout()
-    pasek.setSpacing(4)
-    rodzaj = _rodzaj_panelu(panel)
-    przyciski = (
-        (T("Gwint wewnętrzny"), "wew", T("Otwory gwintowane: kliknij punkty na ścianach lub zaznacz szkic z okręgami. "
-                                    "Zaznaczona ściana istniejącego otworu: gwint na niej."), gwint_wewnetrzny),
-        (T("Gwint zewnętrzny"), "zew", T("Zaznaczony wałek: gwint na nim. Bez zaznaczenia: nowa bryła z gwintem."),
-         gwint_zewnetrzny),
-        (T("Edytuj"), "", T("Zaznacz cechę Gwint lub Otwór w drzewie albo edytuj ostatni wynik."), lambda: _edytuj(panel)),
-    )
-    for nazwa, klucz, podpowiedz, dzialanie in przyciski:
-        guzik = QtWidgets.QPushButton(T(nazwa))
-        guzik.setObjectName("wybor")
-        guzik.setCheckable(bool(klucz))
-        guzik.setChecked(klucz == rodzaj)
-        guzik.setToolTip(podpowiedz)
-        guzik.clicked.connect(lambda _=False, d=dzialanie: _wykonaj(panel, d))
-        pasek.addWidget(guzik, 2 if klucz else 1)
-    return pasek
+    """Krok pierwszy: co gwintujesz. Lista z rysunkami jak w pozostałych dodatkach, a obok edycja gotowego gwintu."""
+    krok = Krok(T("Co gwintujesz"), _ustawienia().GetBool("RodzajeRozwiniete", True),
+                T("Rodzaj gwintu. Po wyborze lista się zwija; kliknij nagłówek, żeby ją rozwinąć."))
+    galeria = Galeria([(klucz, nazwa, opis, os.path.join(IKONY, plik)) for klucz, nazwa, opis, plik in RODZAJE], (108, 64))
+    wybrany = _rodzaj_w_galerii(panel)
+    galeria.ustaw(wybrany)
+    galeria.wybrano.connect(lambda rodzaj: _wybierz_rodzaj(panel, rodzaj))
+    edytuj = QtWidgets.QPushButton(T("Edytuj zaznaczony gwint"))
+    edytuj.setToolTip(T("Zaznacz cechę Gwint lub Otwór w drzewie albo edytuj ostatni wynik."))
+    edytuj.clicked.connect(lambda *_: _wykonaj(panel, lambda: _edytuj(panel)))
+    krok.dodaj(galeria, edytuj)
+    krok.podsumuj(next(nazwa for klucz, nazwa, _, _ in RODZAJE if klucz == wybrany))
+    krok.przelaczono.connect(_rozwin_rodzaje)
+    return krok
+
+
+def ustaw_tryb(kontener, zaawansowany):
+    """Tryb prosty chowa sekcje ustawień zaawansowanych i numeruje kroki; ich wartości zostają bez zmian."""
+    _ustawienia().SetBool("Zaawansowany", zaawansowany)
+    for sekcja in kontener.findChildren(QtWidgets.QToolButton, "sekcja"):
+        if not zaawansowany:
+            sekcja.setChecked(False)
+        sekcja.setVisible(zaawansowany)
+    ponumeruj(kontener.kroki, not zaawansowany)
+
+
+def _pod_przewijanie(panel, widzet):
+    """Wstawia widżet pod przewijaną część panelu, nad stanem i przyciskami."""
+    uklad = panel.layout()
+    numer = next(i for i in range(uklad.count()) if isinstance(uklad.itemAt(i).widget(), QtWidgets.QScrollArea))
+    uklad.insertWidget(numer + 1, widzet)
 
 
 def osadz(panel):
-    """Umieść panel z paskiem nawigacji w prawym doku STUDIO."""
+    """Umieść panel w prawym doku: nagłówek, tryb, krok z wyborem rodzaju, krok z wymiarami, opis opcji."""
     from threadstudio_panel_otworu import sprzatnij
     sprzatnij()
     dok = _dok()
@@ -901,16 +986,29 @@ def osadz(panel):
     kontener.setObjectName(styl.NAZWA_PANELU)
     uklad = QtWidgets.QVBoxLayout(kontener)
     uklad.setContentsMargins(0, 0, 0, 0)
+    uklad.setSpacing(0)
     uklad.addWidget(okna.Naglowek("Gwintownik", T("Gwinty do druku 3D · {0}").format(WERSJA), Path(__file__).with_name("thread.svg")))
-    nawigacja = _nawigacja(panel)
-    nawigacja.setContentsMargins(12, 2, 12, 0)
-    uklad.addLayout(nawigacja)
+    tryb = PrzelacznikTrybu(_ustawienia().GetBool("Zaawansowany", False),
+                            T("Najważniejsze wymiary gwintu. Korekta położenia, luzy i diagnostyka są schowane i zachowują wartości."),
+                            T("Wszystkie ustawienia: także korekta położenia, luz promieniowy, kierunek gwintu i diagnostyka."))
+    rodzaje = _nawigacja(panel)
+    wymiary_i_opcje = naglowek_kroku(T("Wymiary i opcje"), T("Rozmiar gwintu, długości i wykończenie wybranego rodzaju."))
+    kontener.kroki = (rodzaje, wymiary_i_opcje)
+    gora = QtWidgets.QVBoxLayout()
+    gora.setContentsMargins(12, 8, 12, 0)
+    gora.setSpacing(4)
+    for element in (tryb, rodzaje, wymiary_i_opcje):
+        gora.addWidget(element)
+    uklad.addLayout(gora)
     uklad.addWidget(panel, 1)
+    _pod_przewijanie(panel, OpisOpcji(kontener))
     poprzedni = dok.widget()
     dok.setWidget(kontener)
     if poprzedni is not None and poprzedni is not kontener:
         poprzedni.deleteLater()
     okna.ubierz(kontener, styl.wlasny)
+    tryb.toggled.connect(lambda zaawansowany: ustaw_tryb(kontener, zaawansowany))
+    ustaw_tryb(kontener, tryb.isChecked())
     okna.pokaz_dok(dok)
     return panel
 

@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik (Threads) 1.2
+# Gwintownik (Threads) 2.0
 
 [Polski](README.md) · **English** · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Choose a thread from the catalogue and the add-on creates it as a new body or on
 
 | Version | Status | Requires | Licence |
 |:---:|:---:|:---:|:---:|
-| 1.2 | in development | FreeCAD 26.3 | [MIT](LICENSE) |
+| 2.0 | in development | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Download version 1.2](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-1.2.zip)
+### [⬇ Download version 2.0](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-2.0.zip)
 
 <table>
 <tr>
@@ -30,6 +30,7 @@ Choose a thread from the catalogue and the add-on creates it as a new body or on
 - Adjustable clearance and hole variants for FDM printing
 - Nut pockets and heat-set insert seats
 - Illustrated catalogue of applications with 633 entries
+- Simple and advanced mode, a description of every setting, and model documentation with a view, a section and dimensions, saved as PDF or HTML
 
 ## Installation
 

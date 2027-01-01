@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik (Резьбы) 1.2
+# Gwintownik (Резьбы) 2.0
 
 [Polski](README.md) · [English](README.en.md) · **Русский**
 
@@ -11,9 +11,9 @@
 
 | Версия | Состояние | Требования | Лицензия |
 |:---:|:---:|:---:|:---:|
-| 1.2 | в разработке | FreeCAD 26.3 | [MIT](LICENSE) |
+| 2.0 | в разработке | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Скачать версию 1.2](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-1.2.zip)
+### [⬇ Скачать версию 2.0](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-2.0.zip)
 
 <table>
 <tr>
@@ -30,6 +30,7 @@
 - Регулируемый зазор и варианты отверстий для FDM-печати
 - Гнёзда под гайки и термовставки
 - Иллюстрированный каталог применений: 633 позиции
+- Простой и расширенный режим, описание каждого параметра и документация модели с видом, разрезом и размерами, в PDF или HTML
 
 ## Установка
 
