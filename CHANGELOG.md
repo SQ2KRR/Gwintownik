@@ -1,5 +1,13 @@
 # Historia zmian
 
+## 2.1 — 02.01.2027
+
+Numer 2.1, bo dochodzą dwa języki. Gwinty są takie same jak w 2.0.
+
+- **Niemiecki i francuski** w całym dodatku: panel, podpowiedzi, katalog, komunikaty i dokumentacja modelu. Razem jest pięć języków, a wybiera się je przyciskiem z flagą.
+- W nazwie dodatku jest dopisek po niemiecku i francusku: **Gwintownik (Gewinde)** i **Gwintownik (Filetages)**.
+- Tłumaczeń nie sprawdzał jeszcze nikt, dla kogo to język ojczysty. Poprawki są mile widziane w zgłoszeniach.
+
 ## 2.0 — 1.01.2027
 
 Numer 2.0, bo zmienia się obsługa panelu i dochodzi dokumentacja modelu. Gwinty są takie same jak w 1.2.

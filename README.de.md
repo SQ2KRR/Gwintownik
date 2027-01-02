@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik (Gewinde) 2.0
+# Gwintownik (Gewinde) 2.1
 
 [Polski](README.md) · [English](README.en.md) · **Deutsch** · [Français](README.fr.md) · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Wähle ein Gewinde aus dem Katalog, und das Add-on erzeugt es als neuen Körper 
 
 | Version | Stand | Voraussetzungen | Lizenz |
 |:---:|:---:|:---:|:---:|
-| 2.0 | in Entwicklung | FreeCAD 26.3 | [MIT](LICENSE) |
+| 2.1 | in Entwicklung | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Herunterladen: Version 2.0](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-2.0.zip)
+### [⬇ Herunterladen: Version 2.1](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-2.1.zip)
 
 <table>
 <tr>
@@ -40,21 +40,20 @@ Wähle ein Gewinde aus dem Katalog, und das Add-on erzeugt es als neuen Körper 
 
 1. Entferne den alten Ordner `ThreadStudio` aus `Mod`, falls er vorhanden ist. Führe `App.getUserAppDataDir()` in der Python-Konsole von FreeCAD aus, um den Datenordner zu finden.
 2. Entpacke das Paket nach `Mod`. Es entsteht `Mod/Gwintownik/InitGui.py`.
-3. Starte FreeCAD neu und wähle den Arbeitsbereich **Gwintownik (Threads)**.
+3. Starte FreeCAD neu und wähle den Arbeitsbereich **Gwintownik (Gewinde)**.
 
 ## Erste Schritte
 
-1. Öffne ein Modell mit einem Körper. Das Panel öffnet sich im Reiter **Internal thread**.
+1. Öffne ein Modell mit einem Körper. Das Panel öffnet sich im Reiter **Innengewinde**.
 2. Klicke die Lochposition auf einer Fläche an oder wähle eine Skizze mit Kreisen.
-3. Wähle Familie, Größe und Modell. Für den 3D-Druck nimmst du **With turns · clearance for FDM printing**.
-4. Klicke auf **Create hole**. Drucke ein kleines Probestück und teste es mit einer Schraube, bevor du das ganze Teil druckst.
+3. Wähle Familie, Größe und Modell. Für den 3D-Druck nimmst du **Mit Gewindegängen · Spiel für FDM-Druck**.
+4. Klicke auf **Loch erstellen**. Drucke ein kleines Probestück und teste es mit einer Schraube, bevor du das ganze Teil druckst.
 
 ## Vor der Verwendung
 
 - Dies ist eine Entwicklungsversion. Für keine Gewindefamilie sind Passung oder volle Normkonformität bestätigt.
 - Paarungen G und Tr überschneiden sich bei Spiel null. Drucke zuerst ein Probestück.
 - Nicht für Verbindungen unter Druck, mit Lebensmittelkontakt oder mit Sicherheitsfunktion verwenden.
-- Die Oberfläche dieser Version gibt es auf Englisch, Polnisch und Russisch. Eine deutsche Oberfläche ist geplant; bis dahin stehen hier die englischen Bezeichnungen der Schaltflächen.
 
 ## Dokumentation
 

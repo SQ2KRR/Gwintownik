@@ -1,7 +1,7 @@
 <!-- Ten plik tworzy SQ2KRR/standard/zbuduj.py. Zmieniaj dane w SQ2KRR/standard/projekty/Gwintownik.json. -->
 <p align="center"><img src="grafiki/naglowek.webp" width="100%" alt="Gwintownik"></p>
 
-# Gwintownik (Filetages) 2.0
+# Gwintownik (Filetages) 2.1
 
 [Polski](README.md) · [English](README.en.md) · [Deutsch](README.de.md) · **Français** · [Русский](README.ru.md)
 
@@ -11,9 +11,9 @@ Choisissez un filetage dans le catalogue et l'extension le crée comme nouveau c
 
 | Version | État | Prérequis | Licence |
 |:---:|:---:|:---:|:---:|
-| 2.0 | en développement | FreeCAD 26.3 | [MIT](LICENSE) |
+| 2.1 | en développement | FreeCAD 26.3 | [MIT](LICENSE) |
 
-### [⬇ Télécharger la version 2.0](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-2.0.zip)
+### [⬇ Télécharger la version 2.1](https://github.com/SQ2KRR/Gwintownik/raw/main/wydania/Gwintownik-2.1.zip)
 
 <table>
 <tr>
@@ -40,21 +40,20 @@ Choisissez un filetage dans le catalogue et l'extension le crée comme nouveau c
 
 1. Supprimez l'ancien dossier `ThreadStudio` de `Mod` s'il s'y trouve. Exécutez `App.getUserAppDataDir()` dans la console Python de FreeCAD pour trouver le dossier de données.
 2. Décompressez le paquet dans `Mod`. Vous devez obtenir `Mod/Gwintownik/InitGui.py`.
-3. Redémarrez FreeCAD et choisissez l'atelier **Gwintownik (Threads)**.
+3. Redémarrez FreeCAD et choisissez l'atelier **Gwintownik (Filetages)**.
 
 ## Premiers pas
 
-1. Ouvrez un modèle contenant un solide. Le panneau s'ouvre sur l'onglet **Internal thread**.
+1. Ouvrez un modèle contenant un solide. Le panneau s'ouvre sur l'onglet **Filetage intérieur**.
 2. Cliquez la position du trou sur une face, ou sélectionnez une esquisse contenant des cercles.
-3. Choisissez la famille, la taille et le modèle. Pour l'impression 3D, prenez **With turns · clearance for FDM printing**.
-4. Cliquez sur **Create hole**. Imprimez un petit échantillon et essayez-le avec une vis avant d'imprimer toute la pièce.
+3. Choisissez la famille, la taille et le modèle. Pour l'impression 3D, prenez **Avec filets · jeu pour impression FDM**.
+4. Cliquez sur **Créer le trou**. Imprimez un petit échantillon et essayez-le avec une vis avant d'imprimer toute la pièce.
 
 ## Avant l'utilisation
 
 - C'est une version de développement. Aucune famille de filetages n'a d'ajustement confirmé ni de conformité complète à une norme.
 - Les paires G et Tr interfèrent avec un jeu nul. Imprimez d'abord un échantillon.
 - Ne convient pas aux raccords sous pression, au contact alimentaire ni aux assemblages de sécurité.
-- L'interface de cette version existe en anglais, polonais et russe. Une interface française est prévue ; en attendant, cette page donne les noms anglais des boutons.
 
 ## Documentation
 
