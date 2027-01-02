@@ -3,7 +3,7 @@
 
 # Gwintownik (Threads) 2.0
 
-[Polski](README.md) · **English** · [Русский](README.ru.md)
+[Polski](README.md) · **English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md)
 
 **Parametric threads in FreeCAD, including threads for 3D printing.**
 

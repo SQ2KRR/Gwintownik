@@ -3,7 +3,7 @@
 
 # Gwintownik (Резьбы) 2.0
 
-[Polski](README.md) · [English](README.en.md) · **Русский**
+[Polski](README.md) · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Русский**
 
 **Параметрические резьбы в FreeCAD, в том числе для 3D-печати.**
 

@@ -3,7 +3,7 @@
 
 # Gwintownik (Threads) 2.0
 
-**Polski** · [English](README.en.md) · [Русский](README.ru.md)
+**Polski** · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Русский](README.ru.md)
 
 **Gwinty parametryczne w FreeCAD, także do druku 3D.**
 
